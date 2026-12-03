@@ -41,7 +41,7 @@ Wikipedia dient nur als Einstieg: Die Einzelnachweise der Artikel werden als Kan
 ## 2. Ergebnisse in Zahlen
 
 <!-- summary:start -->
-_Erzeugt mit `node scripts/research/summarize.mjs` – 2026-11-08._
+_Erzeugt mit `node scripts/research/summarize.mjs` – 2026-12-03._
 
 ### Abdeckung der Standorte ohne eigene Quelle
 
@@ -106,10 +106,10 @@ Weitere 69 Länder mit weniger als 4 solchen Standorten: 111 Standorte, davon 62
 | BSR-FY2023-Treffer | 153 |
 | BSR nur FY2019 (Statusfrage) | 2 |
 | Wikidata-Objekt gefunden | 265 |
-| Wikidata-Position > 2 km entfernt | 102 |
+| Wikidata-Position > 2 km entfernt | 98 |
 | Wikidata: Schließungs-/Auflösungsdatum | 10 |
-| OSM: militärisches Objekt ≤ 1 km | 110 |
-| OSM: militärisches Objekt 1–3 km | 17 |
+| OSM: militärisches Objekt ≤ 1 km | 142 |
+| OSM: militärisches Objekt 1–3 km | 30 |
 | OSM: nichts im Umkreis von 3 km | 14 |
 
 ### Gefundene Widersprüche (22 Standorte)
