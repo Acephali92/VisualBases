@@ -7,6 +7,7 @@
  *
  *   SITE_URL=https://example.org/ node scripts/prerender.mjs
  */
+import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -83,6 +84,25 @@ ${(b.notes ?? []).slice(0, 4).map((n) => `<p>${esc(n)}</p>`).join('\n')}
  * Branded 404 page. GitHub Pages serves it for every unknown path at any depth, so all links are absolute.
  * A shared link to a site that no longer exists (b/<id>.html) is sent to the atlas search for that id.
  */
+/**
+ * Content-Security-Policy for a static page (audit 2026-12-19, N1). GitHub Pages sends no headers, so it
+ * goes into a meta tag. Inline scripts are allowed by their hash only; JSON-LD is data, not executed.
+ */
+export function withCsp(html) {
+  const hashes = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`);
+  const policy = [
+    "default-src 'self'",
+    `script-src ${hashes.length ? hashes.join(' ') : "'none'"}`,
+    "style-src 'self' 'unsafe-inline'",
+    // the 404 page links its icon absolutely, because it is served under any path
+    `img-src 'self' data: ${new URL(SITE).origin}`,
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+  ].join('; ');
+  return html.replace('<meta charset="utf-8">', `<meta charset="utf-8">\n<meta http-equiv="Content-Security-Policy" content="${policy}">`);
+}
+
 export function notFoundPage() {
   return `<!doctype html>
 <html lang="de">
@@ -185,13 +205,13 @@ async function main() {
   if (pruned) console.log(`  removed ${pruned} image files with unsettled rights from dist`);
   const bases = JSON.parse(await fs.readFile(path.join(DIST, 'data/bases.json'), 'utf8'));
   await fs.mkdir(path.join(DIST, 'b'), { recursive: true });
-  for (const b of bases) await fs.writeFile(path.join(DIST, 'b', `${b.id}.html`), page(b));
+  for (const b of bases) await fs.writeFile(path.join(DIST, 'b', `${b.id}.html`), withCsp(page(b)));
 
   // one page per host country and per territory (keeps c/GL.html, c/PR.html … of earlier versions)
   const byCountry = new Map();
   for (const b of bases) for (const cc of new Set([b.host.country, b.host.territory].filter(Boolean))) byCountry.set(cc, [...(byCountry.get(cc) ?? []), b]);
   await fs.mkdir(path.join(DIST, 'c'), { recursive: true });
-  for (const [cc, list] of byCountry) await fs.writeFile(path.join(DIST, 'c', `${cc}.html`), countryPage(cc, list));
+  for (const [cc, list] of byCountry) await fs.writeFile(path.join(DIST, 'c', `${cc}.html`), withCsp(countryPage(cc, list)));
 
   const today = new Date().toISOString().slice(0, 10);
   const urls = [`${SITE}`, ...[...byCountry.keys()].map((cc) => `${SITE}c/${cc}.html`), ...bases.map((b) => `${SITE}b/${b.id}.html`)];
@@ -203,7 +223,7 @@ ${urls.map((u) => `  <url><loc>${esc(u)}</loc><lastmod>${lastmod.get(u) ?? today
 `;
   await fs.writeFile(path.join(DIST, 'sitemap.xml'), sitemap);
   await fs.writeFile(path.join(DIST, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${SITE}sitemap.xml\n`);
-  await fs.writeFile(path.join(DIST, '404.html'), notFoundPage());
+  await fs.writeFile(path.join(DIST, '404.html'), withCsp(notFoundPage()));
   console.log(`✔ prerendered ${bases.length} base pages, ${byCountry.size} country pages, 404.html, sitemap.xml, robots.txt (${SITE})`);
 }
 

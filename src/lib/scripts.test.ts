@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { SITE_TYPES, FEATURES } from './taxonomy';
 // @ts-expect-error – plain ESM build scripts without type declarations
 import { parseDate, parseNewsPage } from '../../scripts/import-news.mjs';
 // @ts-expect-error – plain ESM build scripts without type declarations
@@ -181,6 +182,18 @@ describe('404 page', () => {
     const script = html.split('<script>')[1].split('</script>')[0];
     expect(() => new Function(script)).not.toThrow();
   });
+  it('static pages carry a CSP that allows their inline script by hash only', async () => {
+    // @ts-expect-error – plain ESM build script without type declarations
+    const { notFoundPage, withCsp } = await import('../../scripts/prerender.mjs');
+    // @ts-expect-error – Node built-ins are untyped here (no @types/node dependency)
+    const { createHash } = await import('node:crypto');
+    const html: string = withCsp(notFoundPage());
+    const csp = html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/)![1];
+    const script = html.split('<script>')[1].split('</script>')[0];
+    expect(csp).toContain(`script-src 'sha256-${createHash('sha256').update(script).digest('base64')}'`);
+    expect(csp.split('; ').find((d) => d.startsWith('script-src'))).not.toContain('unsafe');
+    expect(withCsp('<meta charset="utf-8"><p>x</p>')).toContain("script-src 'none'");
+  });
 });
 
 describe('launch check', () => {
@@ -222,8 +235,13 @@ describe('exports', () => {
     expect(geo.metadata.schema).toBe('visualbases-taxonomy-v2');
     expect(geo.metadata.attribution).toContain('visualbases.org');
     expect(geo.features).toHaveLength(geo.metadata.count);
+    // Büchel as example; the expected values come from the record itself, so a change on
+    // visualbases.org cannot block the weekly data import
     const f = geo.features.find((x: { id: string }) => x.id === 'buechel-nato-air-base');
-    expect(f.properties).toMatchObject({ siteType: 'shared-base', status: 'active', host: { country: 'DE' }, features: ['airfield', 'nuclear-sharing'] });
+    const p = f.properties as { siteType: string; status: string; host: { country: string }; features: string[] };
+    expect(SITE_TYPES.map((t) => t.id)).toContain(p.siteType);
+    expect(p.host.country).toMatch(/^[A-Z]{2}$/);
+    expect(p.features.length).toBeGreaterThan(0);
     expect(f.properties.lat).toBeUndefined();
     expect(fs.readFileSync('public/data/LICENSE.txt', 'utf8')).toContain('CC BY 4.0');
 
@@ -232,8 +250,10 @@ describe('exports', () => {
     expect(head).toEqual(expect.arrayContaining(['id', 'host_country', 'host_territory', 'site_type', 'status', 'stationing_nations', 'co_users', 'infrastructure', 'civil_use', 'functions', 'arrangements', 'themes', 'activities', 'evidence', 'corrections', 'issues']));
     expect(csv.length - 1).toBe(geo.metadata.count);
     const row = csv.find((l) => l.startsWith('buechel-nato-air-base,'))!.split(',');
-    expect(row[head.indexOf('infrastructure')]).toBe('airfield');
-    expect(row[head.indexOf('arrangements')]).toBe('nuclear-sharing');
+    const ofKind = (kind: string) => p.features.filter((x) => FEATURES.find((t) => t.id === x)!.kind === kind).join(';');
+    expect(row[head.indexOf('infrastructure')]).toBe(ofKind('infrastructure'));
+    expect(row[head.indexOf('arrangements')]).toBe(ofKind('arrangement'));
+    expect(row[head.indexOf('site_type')]).toBe(p.siteType);
 
     const tax = JSON.parse(fs.readFileSync('public/data/taxonomy.json', 'utf8'));
     expect(tax.siteType.map((t: { id: string }) => t.id)).toContain('shared-base');

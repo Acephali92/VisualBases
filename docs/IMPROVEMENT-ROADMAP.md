@@ -62,7 +62,7 @@ Stand: 2026-12-19 (Zusammenführung der parallel entstandenen Stände: Paketplan
 
 ### 1.2 Verbesserungsideen (keine Fehler)
 
-2D-Kartenmodus · Clustering und Heatmap · Zeit- und Qualitätsfilter · Länder- und Standortvergleich · Profile als Dossier mit Sprungnavigation · PDF/PNG-Export · englische statische Seiten mit `hreflang` · Meta-CSP · Lazy-Loading der Routen · Designsystem-Komponenten · Änderungsprotokoll der Daten im Update-PR.
+2D-Kartenmodus · Clustering und Heatmap · Zeit- und Qualitätsfilter · Länder- und Standortvergleich · Profile als Dossier mit Sprungnavigation · PDF/PNG-Export · englische statische Seiten mit `hreflang` · Lazy-Loading der Routen · Designsystem-Komponenten · Änderungsprotokoll der Daten im Update-PR.
 
 ## 2. Maßnahmen
 
@@ -98,7 +98,7 @@ Stand: 2026-12-19 (Zusammenführung der parallel entstandenen Stände: Paketplan
 | P2-7 | Daten | F17 | Änderungsprotokoll der Daten im Update-PR (neue, geänderte, entfernte Standorte) | Projektpflege | `update-data.yml`, neues Skript | S | – | PR-Text listet Änderungen | ⏳ |
 | P2-8 | UI | Idee | Kleine Designsystem-Komponenten (Button, Chip, Card, Section) aus vorhandenem CSS | Wartbarkeit | `src/components/ui/*` | M | Refactoring-Risiko → schrittweise | keine visuellen Regressionen (Screenshots) | ⏳ |
 | P3-1 | Atlas | Idee | Heatmap-Ebene für Konzentrationen | Präsentation | `map.ts` | S | Fehldeutung als „Anzahl Soldaten“ | Legende erklärt die Bedeutung | ⏳ |
-| P3-2 | Sicherheit | Idee | Meta-CSP (GitHub Pages erlaubt keine Header) | – | `index.html` | S | bricht ggf. Worker oder Tiles | Smoke-Test grün | ⏳ |
+| P3-2 | Sicherheit | Idee | Meta-CSP (GitHub Pages erlaubt keine Header) | – | `index.html`, `scripts/prerender.mjs` | S | bricht ggf. Worker oder Tiles | Smoke-Test grün, Worker, Satellitenkacheln und Weiterleitung im Browser geprüft | ✅ 2026-12-19 |
 | P3-3 | i18n | Idee | Weitere Sprachen, Übersetzungen nachladen | international | `i18n` | M | – | – | ⏳ |
 
 ## 3. Datenmodell für Phase II (entschieden: eigene Aussagen-Datei)

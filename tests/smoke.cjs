@@ -20,7 +20,8 @@ const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'];
 /** axe violations of the current page, as readable lines */
 async function axeViolations(page) {
-  await page.addScriptTag({ content: AXE });
+  // evaluated through DevTools, so the page's Content-Security-Policy (inline scripts blocked) still applies to the page itself
+  await page.evaluate(AXE);
   const v = await page.evaluate(async (tags) => (await window.axe.run(document, { runOnly: tags })).violations.map((x) => ({ id: x.id, impact: x.impact, nodes: x.nodes.map((n) => n.target.join(' ')) })), AXE_TAGS);
   return v.map((x) => `axe ${x.id} (${x.impact}): ${x.nodes.slice(0, 3).join(' ; ')}${x.nodes.length > 3 ? ` … ${x.nodes.length} nodes` : ''}`);
 }

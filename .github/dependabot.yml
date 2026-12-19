@@ -1,0 +1,13 @@
+# Hält die auf Commit-Hashes festgelegten GitHub Actions aktuell (Audit 2026-12-19, N1):
+# Dependabot schlägt neue Versionen als Pull Request vor, Hash und Versionskommentar zusammen.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']
+    commit-message:
+      prefix: 'Actions'

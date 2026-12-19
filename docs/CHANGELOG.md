@@ -2,6 +2,19 @@
 
 Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [Unreleased] – Audit-Nachzug: Import robust, Sicherheit (2026-12-19)
+
+Offene Punkte aus dem [Audit 2026-12-19](audit-2026-12-19.md) (N1, N2 und die Lehre aus K4).
+
+### Geändert
+- **Korrekturen, die visualbases.org selbst übernommen hat, blockieren den Import nicht mehr.** Steht der Wert eines Claims schon so in `bases.json` (bei `remove`: ist er schon weg), meldet die Validierung jetzt die Warnung `claim-obsolete` statt des Fehlers `claim-apply`. Vorher hätte genau das den wöchentlichen Import gestoppt, etwa wenn visualbases.org auf eine Rückfrage hin Sarajevo oder Kabul korrigiert. Das Ergebnis ist in beiden Fällen dasselbe. Neu ist der Fehler `claim-duplicate` für dieselbe Aussage in zwei angenommenen Claims.
+- **Tests hängen nicht mehr an einzelnen Einträgen von visualbases.org.** Die namentlich geprüften Beispiele (Argentia, Büchel, Lualualei, BA 188, Creech, Koblenz → Büchel …) laufen auf 24 Einträgen, die am 2026-12-19 eingefroren wurden (`src/lib/fixtures/frozen-records.json`), mit den echten Claims und Recherchen. Am Live-Bestand prüfen die Tests nur noch Regeln, die für jeden Bestand gelten müssen. Gegenprobe im Probelauf: geänderte Merkmale, Positionen und Status bei allen 24 Einträgen sowie von der Quelle selbst korrigierte Claims lassen alle Tests grün.
+- **Fehlgeschlagener Daten-Import öffnet ein Issue** („Daten-Import fehlgeschlagen“, weitere Fehlschläge kommentieren es). Der Import war vier Wochen lang unbemerkt gescheitert.
+
+### Sicherheit
+- **Content-Security-Policy** als Meta-Tag (GitHub Pages sendet keine Header). In der App sind nur eigene Skripte erlaubt; Verbindungen gehen nur an die Satellitenkacheln (EOX) und an Nominatim. Auf den statischen Seiten (`b/`, `c/`, `404.html`) ist jedes Inline-Skript nur über seinen Hash erlaubt. Geprüft: Smoke-Test, Worker, Service Worker, Satellitenkacheln, Weiterleitung, Entwicklungsserver.
+- **GitHub Actions auf Commit-Hashes festgelegt**, mit Versionskommentar; Dependabot schlägt monatlich Updates vor (`.github/dependabot.yml`). Die Hashes sind dieselben Commits, auf die die bisherigen Tags zeigen.
+
 ## [Unreleased] – Zusammenführung (2026-12-19)
 
 Die Arbeit aus PR #12 bis #16 war in gestapelte Zwischen-Branches gemergt worden und fehlte auf `main` und der Live-Seite ([Audit 2026-12-19](audit-2026-12-19.md), K1). Sie ist jetzt mit dem parallel entstandenen Paketplan aus PR #17 zusammengeführt.
