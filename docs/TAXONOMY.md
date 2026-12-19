@@ -164,7 +164,7 @@ Der Filter arbeitet auf Gruppen (eine Übungsserie wie DEFENDER-Europe, eine Ope
 - `overseas-base` nur mit Gebiet und nur mit Präsenzen des Gebietsstaats (`rule-overseas`);
 - `domestic-global` nur mit Präsenz des Gastlands selbst (`rule-domestic`);
 - `origin.terms` ist Pflicht; unbekannte Begriffe von visualbases.org werden gemeldet (`term-unmapped`), damit neues Vokabular nach einem Import auffällt;
-- Korrekturen (`data/claims.json`) brauchen Quelle, Aussage DE/EN, gültige Werte und Entscheidungsdatum; eine Korrektur, die nicht mehr passt (z. B. weil die Quelle inzwischen korrigiert wurde), ist ein Fehler (`claim-apply`).
+- Korrekturen (`data/claims.json`) brauchen Quelle, Aussage DE/EN, gültige Werte und Entscheidungsdatum; eine Korrektur, die die Quelle inzwischen selbst vorgenommen hat, ist eine Warnung (`claim-obsolete`); eine, die aus anderem Grund nicht passt, ist ein Fehler (`claim-apply`).
 
 **Prüfhinweise** (`issues`, Warnungen im Datenqualitätsbericht, im Profil sichtbar): `multiple-site-types`, `no-site-type`, `site-type-from-status`, `foreign-without-foreign-presence`, `nation-missing`, `continent-check`, `review-on-origin`, `position-unverified`, `out-of-scope-candidate`.
 

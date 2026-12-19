@@ -111,9 +111,16 @@ describe('geographic checks in the validator', () => {
     const r = validate({ bases, corrections, claims: claimsFile.claims, research: { sources: researchSources, checks }, countries: loadCountries() });
     expect(r.errors).toEqual([]);
     expect(warnRules(r)).not.toContain('coords-country');
-    // …while the raw import still carries them (Libreville, Ayanganna, Sarajevo)
+    // …while the raw import may still carry them: each one is settled by an accepted claim or a
+    // confirmed entry (on 2026-12-19: Libreville, Ayanganna, Sarajevo). No fixed list, so that
+    // a correction on visualbases.org does not block the weekly import.
     const raw = validate({ bases, countries: loadCountries() });
-    expect(raw.warnings.filter((w: { rule: string }) => w.rule === 'coords-country').map((w: { id: string }) => w.id).sort()).toEqual(['camp-ayanganna', 'librevillegabon', 'sarajevo-military-airport']);
+    const settledBy = new Set([
+      ...claimsFile.claims.filter((c) => c.status === 'accepted' && ['position', 'host', 'region'].includes(c.field)).map((c) => c.base),
+      ...(corrections.positions ?? []).map((c: { id: string }) => c.id),
+    ]);
+    const rawIds = raw.warnings.filter((w: { rule: string }) => w.rule === 'coords-country').map((w: { id: string }) => w.id);
+    expect(rawIds.filter((id: string) => !settledBy.has(id))).toEqual([]);
   });
 
   it('lets a confirmed entry state the precision without moving the point', () => {

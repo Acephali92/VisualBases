@@ -70,10 +70,15 @@ export function mappedTerm(t) {
 /** schema of data/claims.json */
 export function validateClaims(claims, byId, err, warn = () => {}) {
   const seen = new Set();
+  const statements = new Map();
   for (const c of claims) {
     const where = `claim "${c.id}"`;
     if (!c.id || seen.has(c.id)) err('claim-id', `${where}: missing or duplicate id`, c.base);
     seen.add(c.id);
+    // the same statement twice is an authoring error (an obsolete claim is only a warning, see resolve.mjs)
+    const key = JSON.stringify([c.base, c.field, c.op, c.field === 'presenceForm' ? c.value?.nation : c.value]);
+    if (c.status === 'accepted' && statements.has(key)) err('claim-duplicate', `${where}: same statement as claim "${statements.get(key)}"`, c.base);
+    if (c.status === 'accepted') statements.set(key, c.id);
     if (!byId.has(c.base)) err('claim-base', `${where}: unknown base "${c.base}"`, c.base);
     if (!CLAIM_FIELDS.includes(c.field)) err('claim-field', `${where}: unknown field "${c.field}"`, c.base);
     if (!['set', 'add', 'remove'].includes(c.op)) err('claim-op', `${where}: unknown op "${c.op}"`, c.base);
