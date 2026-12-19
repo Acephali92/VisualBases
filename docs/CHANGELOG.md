@@ -2,6 +2,22 @@
 
 Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
+## [Unreleased] – Zusammenführung (2026-12-19)
+
+Die Arbeit aus PR #12 bis #16 war in gestapelte Zwischen-Branches gemergt worden und fehlte auf `main` und der Live-Seite ([Audit 2026-12-19](audit-2026-12-19.md), K1). Sie ist jetzt mit dem parallel entstandenen Paketplan aus PR #17 zusammengeführt.
+
+### Geändert
+- **Doppelte Umsetzungen zusammengeführt** (Grundlage jeweils `main`): Urteile je Aussagegruppe über `src/lib/verdicts.ts` (die zweite Fassung `verdictFor` entfällt, die Recherche-Übersicht zählt Widersprüche jetzt durchgehend je Gruppe); Globus-Rotation über `src/lib/spin.ts`; axe im Smoke-Test in der Routenprüfung von `main`; Ansichten werden nachgeladen, Methodik-, Impressum- und Datenschutzseite als eigene Ansichten.
+- **Quellen-Warnungen nach Belegstufe:** `sources-none` und `sources-wikipedia-only` folgen der Belegstufe einschließlich Recherche (Paket B); der Bericht zeigt Belegstufe, die Rohangaben von visualbases.org, Geografie und den Verlauf. Warnungen 431 → 216.
+- **Daten:** 9 Claims der Geo-Recherche (Positionen, Libreville-Region) zu den 40 Präsenzart-Claims von `main`; BA 188 Dschibuti mit Urteil je Gruppe.
+- **Globus-Rotation:** Das Laufzeitbudget zählt Echtzeit und beträgt 30 s (vorher 60 s mit höchstens 100 ms je Frame – auf langsamen Geräten und unter Lighthouse lief die Rotation dadurch ein Vielfaches länger).
+- **Smoke-Test:** drei Durchgänge (Deutsch Desktop und Mobil, Englisch Desktop) mit je einem Browser-Kontext, also wie ein wiederkehrender Besuch mit installiertem Service Worker; 90 Prüfungen.
+
+### Behoben
+- **Geteilte Standort-Links bei wiederkehrenden Besuchern:** Der Service Worker beantwortete jede Navigation mit `index.html`, auch `b/<id>.html` und `c/<cc>.html`. Deren relative Asset-Pfade zeigten dann ins Leere – wer die App schon kannte, sah bei einem geteilten Link eine leere Seite. Der Rückfall gilt jetzt nur für die Startadresse (`navigateFallbackAllowlist`).
+- **Daten-Import scheiterte seit 2026-11-23** an zwei Tests, die am Live-Datenbestand hingen (Audit K4): Der Migrationstest prüft Einzelwerte nur noch für Beiträge, die seit der Migration unverändert sind (plus Mindestanteil gegen Datenverlust), der Entfernungstest Platz 1 und die Reihenfolge.
+- 404-Seite mit `<main>`; `launch:check` rechnet das Alter des Berichts in Kalendertagen.
+
 ## [Unreleased] – Roadmap Paket C: Zugänglichkeit und Performance (F25, P1-5, P1-8, P1-4)
 
 ### Behoben
@@ -44,6 +60,53 @@ Format angelehnt an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/).
 
 ### Geändert
 - `claim-expect-missing` gilt nicht für `presenceForm` (visualbases.org nennt keine Präsenzart, es gibt keinen Ausgangswert).
+
+## [Unreleased] – Launch-Vorbereitung
+
+### Geändert
+- **Bildrechte:** Jedes Bild hat einen Rechtestatus (`free-licence` · `google-earth` · `own-archive` · `unclear`). 30 Bilder Dritter mit ungeklärter Lizenz (Kampagnen-Logos, Redner-Porträts, Flickr- und Commons-Übernahmen ohne Lizenzangabe, Screenshots und Dokumente Dritter) werden **nicht mehr veröffentlicht** und auch nicht mit ausgeliefert, bis sie geklärt sind. Die OSM-Kartenausschnitte tragen jetzt ihre Lizenz. Liste und Freigabeweg: [DATA-SOURCES.md](DATA-SOURCES.md).
+- **Barrierefreiheit:** axe-core (WCAG 2.1 A/AA) prüft im Smoke-Test 16 Seiten auf Deutsch (Desktop und Mobil) und Englisch (Desktop), 48 Prüfungen; behoben: Sprachumschalter und Kennzahlen-Link (Label in Name).
+- **Eigene 404-Seite** (zweisprachig, absolute Links): Ein geteilter Link auf einen Standort, den es nicht mehr gibt, führt zur Atlas-Suche nach diesem Namen.
+
+### Hinzugefügt
+- **Seite „Methodik & Datenqualität“** (`#/quality`): wie die Daten entstehen und geprüft werden, Kennzahlen mit Verlauf (aus `docs/data-quality-history.json`, veröffentlicht als `data/quality.json`), Genauigkeit der Positionen, **öffentliches Korrekturprotokoll** (alle angewandten Korrekturen mit Begründung, Quelle und Datum) und offene Prüfhinweise.
+- **Impressum und Datenschutzerklärung** (`#/impressum`, `#/datenschutz`), verlinkt im Seitenfuß und auf „Über & Daten“. Die Datenschutzerklärung beschreibt, was die App tatsächlich tut (keine Cookies, kein Tracking; GitHub Pages, EOX nur bei Satellitenansicht, Nominatim nur bei Suche; lokale Einstellungen). Die Impressum-Angaben stehen zentral in `src/lib/legal.ts` und fehlen noch.
+- **Ladezeit und Stabilität:**
+  - **Geteilter Standort-Link:** Das Profil erscheint, bevor die Karten-Engine startet, und das Panel öffnet sich ohne Layoutverschiebung (Animation per `transform` statt Höhe). Titel- und Vergleichsbilder laden in passender Größe (`srcset`). Lighthouse mobil: Performance 17 → 44, LCP 8,6 → 5,6 s, CLS 0,34 → 0.
+  - **Startseite:** Der Globus dreht nur, solange der Startbereich sichtbar und der Tab aktiv ist, insgesamt höchstens 30 s. Danach kommt die Seite zur Ruhe (Akku; Lighthouse misst jetzt: Performance 51, Barrierefreiheit, Best Practices, SEO je 100).
+- **`npm run launch:check`:** prüft Impressum, Datenvalidierung, ausgeblendete Bilder in Daten und Build sowie das Alter des Qualitätsberichts; erinnert an die GitHub-Einstellungen.
+
+## [Unreleased] – Audit des Datenqualitätsmanagements, Paket 4 (Quellen und Bericht)
+
+### Hinzugefügt
+- **Urteil je Aussagegruppe** in `data/research/sources.json` (`verdicts`): Eine Quelle kann die Präsenz belegen und der Nation widersprechen. Umgestellt: BA 188 Dschibuti (Präsenz belegt, Nation widersprochen), Shamsi (Präsenz und Nation belegt, Status widersprochen). `precision` für Lagebelege.
+- **Bericht:** Abschnitt „Geografie“ (unabhängige Lagebelege, Genauigkeit, Abweichungen), Abschnitt „Entwicklung“ gegenüber dem letzten Lauf mit `docs/data-quality-history.json` (Ausgangsstand 2026-11-07 nachgerechnet), Standorte mit widersprochener Aussage, Markierung der Warnungen, die später blockieren sollen.
+
+### Geändert
+- Eine geprüfte, stützende Recherchequelle zählt als Quelle: `sources-none`/`sources-wikipedia-only` entfallen für 200 Standorte (Warnungen 420 → 220).
+
+## [Unreleased] – Importer: genauere Koordinate aus dem Beitrag
+
+### Geändert
+- Bei groben Kartenlinks (Zoomstufe ≤ 11) übernimmt der Importer eine nahe, genaue und eindeutige Koordinate aus dem Text oder einem Google-Earth-Link des Beitrags (`refineCoordinates`, Feld `positionFrom`, CSV-Spalte `position_from`). Wirkt beim nächsten Import: laut Probelauf 20 Positionen, darunter 13 Übungsplätze und Großanlagen; `data/bases.json` ist in diesem Schritt unverändert.
+
+## [Unreleased] – Recherche der Geo-Warnungen
+
+Alle 25 geografischen Warnungen aus Paket 3 recherchiert (OSM/Nominatim, Wikidata, Base Structure Report, Originalbeiträge). Ergebnisse: [DATA-QUALITY.md](DATA-QUALITY.md), Abschnitt „Recherche der Geo-Warnungen“.
+
+### Geändert
+- **Positionen korrigiert** (angenommene Claims mit OSM-Beleg): Robertson Barracks, Bezmer, Money Island, Second Thomas Shoal, Aruba (Flughafen Reina Beatrix), Camp Shaheen, Ouagadougou, Pemba.
+- **Libreville:** Region Zentralafrika statt Westafrika (`libreville-region`).
+- **Ouagadougou** auf den Flughafen gesetzt (Vorschlag angenommen am 2026-11-08), **Pemba** auf die Marinebasis (10 km); Gracias a Dios und Vieques als regional ungefähr gekennzeichnet.
+- 17 Positionen redaktionell bestätigt (`corrections.json`, `confirmed`): falsches Wikidata-Objekt oder -Koordinate, in OSM nicht als militärisch erfasst, Insel fehlt in den Grenzdaten; fünf Einträge, zu denen nur Ort oder Region bekannt ist, sind jetzt als ungefähr gekennzeichnet.
+- Wikidata-Objekte vom Typ „urban area“ zählen als Ort; Objekte, die zugleich Anlage sind, bleiben Anlage. Sammeleinträge werden nicht als „auf See“ gemeldet.
+
+### Hinzugefügt
+- `corrections.json`: Grund `reference-mismatch` und `precision` für bestätigte Positionen (Genauigkeit festhalten, ohne den Punkt zu verschieben).
+- Abgleich aller 365 Originalbeiträge mit den darin genannten Koordinaten (Ergebnis in DATA-QUALITY.md); daraus die Importer-Regel oben.
+
+### Offen
+- Darmstadt Training Center: Lage nicht belegt.
 
 ## [Unreleased] – Audit des Datenqualitätsmanagements, Paket 3 (Geo-Prüfungen)
 

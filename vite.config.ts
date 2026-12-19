@@ -42,6 +42,11 @@ export default defineConfig({
           '**/assets/inter-{cyrillic,cyrillic-ext,greek,greek-ext,vietnamese}-*',
         ],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
+        // The app routes with the hash (#/atlas), so only the start address needs the app shell when offline.
+        // Without this, the service worker answered every navigation with index.html – also the static pages
+        // b/<id>.html and c/<cc>.html of shared links, whose relative asset paths (./assets/…) then pointed into
+        // b/ and failed for every returning visitor (found 2026-12-19).
+        navigateFallbackAllowlist: [/\/$/, /\/index\.html$/],
         runtimeCaching: [
           {
             // hashed build files never change under the same name

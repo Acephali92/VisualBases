@@ -45,10 +45,14 @@ const ROUTES = [
   ['#/space', '.compare'],
   ['#/school', '.task'],
   ['#/about', '.kinds'],
+  ['#/quality', '.log li'],
+  ['#/impressum', '.legal h1'],
+  ['#/datenschutz', '.legal h2'],
   ['#/embed?themes=resistance', '.badge'],
   ['b/ramstein-air-base.html', '.profile h2'],
   ['c/DE.html', '.country h2'],
   ['c/GL.html', '.country h2'],
+  ['404.html', 'h1'],
 ];
 
 /**
@@ -158,9 +162,13 @@ async function nearFlows() {
       await new Promise((r) => setTimeout(r, 200));
     }
     const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-    for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+    // German is the main language of the site (desktop and mobile); English is checked on the desktop width.
+    // One browser context per pass, like a returning visitor: the start page installs the service worker, and the
+    // static pages of shared links (b/, c/) must still work under it.
+    for (const [locale, viewport] of [['de-DE', { width: 1280, height: 800 }], ['de-DE', { width: 390, height: 844 }], ['en-US', { width: 1280, height: 800 }]]) {
+      const context = await browser.newContext({ locale, viewport });
       for (const [route, selector] of ROUTES) {
-        const page = await browser.newPage({ viewport });
+        const page = await context.newPage();
         const errors = [];
         page.on('pageerror', (e) => errors.push(`pageerror: ${e.message}`));
         page.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(`console: ${m.text()}`); });
@@ -170,9 +178,10 @@ async function nearFlows() {
         errors.push(...(await axeViolations(page)));
         const ok = errors.length === 0;
         if (!ok) failed++;
-        console.log(`${ok ? '✔' : '✘'} ${viewport.width}px ${route}${ok ? '' : '\n    ' + errors.join('\n    ')}`);
+        console.log(`${ok ? '✔' : '✘'} ${locale} ${viewport.width}px ${route}${ok ? '' : '\n    ' + errors.join('\n    ')}`);
         await page.close();
       }
+      await context.close();
     }
     await browser.close();
 

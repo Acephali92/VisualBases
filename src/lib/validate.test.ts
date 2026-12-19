@@ -6,7 +6,11 @@ import os from 'node:os';
 // @ts-expect-error – see above
 import path from 'node:path';
 // @ts-expect-error – plain ESM build script without type declarations
-import { validate, validCountry, report, mappedTerm } from '../../scripts/validate-data.mjs';
+import { validate, validCountry, report, mappedTerm, snapshot } from '../../scripts/validate-data.mjs';
+// @ts-expect-error – plain ESM build script without type declarations
+import { evidenceOf, resolveBases } from '../../scripts/lib/resolve.mjs';
+// @ts-expect-error – plain ESM build script without type declarations
+import { rightsOf } from '../../scripts/build-media.mjs';
 // @ts-expect-error – plain ESM build script without type declarations
 import { readJson } from '../../scripts/research/lib.mjs';
 // @ts-expect-error – plain ESM build script without type declarations
@@ -203,8 +207,13 @@ describe('data validation', () => {
       expect(warnRules(r)).not.toContain('claim-upstream-changed');
     });
 
-    it('exports the precision level', () => {
+    it('exports the precision level and the origin of the coordinate', () => {
       expect(CSV_COLUMNS.position_precision({ positionPrecision: 'town' })).toBe('town');
+      expect(CSV_COLUMNS.position_from({})).toBe('map-link');
+      expect(CSV_COLUMNS.position_from({ positionFrom: 'text' })).toBe('text');
+      expect(CSV_COLUMNS.position_from({ corrections: [{ field: 'position' }], positionFrom: 'text' })).toBe('claim');
+      expect(CSV_COLUMNS.position_from({ approx: true })).toBe('manual');
+      expect(CSV_COLUMNS.position_from({ approx: true, positionCheck: { status: 'confirmed', precision: 'town' } })).toBe('map-link');
     });
   });
 
@@ -252,6 +261,74 @@ describe('data validation', () => {
     expect(CSV_COLUMNS.position_check({ positionCheck: { status: 'proposed', issue } })).toBe(`unverified:${issue}`);
     expect(CSV_COLUMNS.position_check({ positionCheck: { status: 'confirmed', issue: 'shared-site' } })).toBe('');
     expect(CSV_COLUMNS.position_check({ positionCheck: { status: 'applied', issue }, approx: true })).toBe('approximate');
+  });
+
+  describe('sources judged per statement group and the report', () => {
+    const src = (p: Record<string, unknown> = {}) => ({ base: 'a', url: 'https://example.org/s', type: 'official', verdict: 'contradicts', method: 'manual', summary: 's', supports: ['presence', 'nation'], accessed: '2026-11-08', ...p });
+
+    it('lets a source support one statement group and contradict another', () => {
+      expect(evidenceOf([src()])).toEqual({ presence: 'disputed', nation: 'disputed' });
+      expect(evidenceOf([src({ verdicts: { presence: 'supports' } })])).toEqual({ presence: 'confirmed', nation: 'disputed' });
+    });
+
+    it('warns about missing sources by evidence level, so a checked research source counts', () => {
+      // a checked source supporting the presence → evidence level "verified": no source warning
+      const r = validate({ bases: [base({ sources: [] })], research: { sources: [src({ verdict: 'supports', supports: ['presence'] })] } });
+      expect(warnRules(r)).not.toContain('sources-none');
+      expect(r.stats.sourceLevels.verified).toBe(1);
+      // a contradicting source makes the record "disputed" – a checked source, but not a confirmation
+      const d = validate({ bases: [base({ sources: [] })], research: { sources: [src()] } });
+      expect(d.stats.sourceLevels.disputed).toBe(1);
+      // nothing at all, or only Wikipedia
+      expect(warnRules(validate({ bases: [base({ sources: [] })] }))).toContain('sources-none');
+      expect(warnRules(validate({ bases: [base({ sources: [], wikipedia: { en: 'https://en.wikipedia.org/wiki/X' } })] }))).toContain('sources-wikipedia-only');
+    });
+
+    it('reports position evidence, separates errors and warnings, and shows the development', () => {
+      const research = { sources: [], checks: { a: { osm: { verdict: 'confirmed', lat: 49.4398, lon: 7.6019 } } } };
+      const r = validate({ bases: [base(), base({ id: 'b', lat: 10 })], research });
+      expect(r.stats.positionEvidence).toMatchObject({ osm: 1, any: 1 });
+      const previous = { ...snapshot(r, '2026-11-01'), warnings: r.warnings.length + 5, positionEvidence: 0 };
+      const text = report(r, '2026-11-08', previous);
+      expect(text).toContain('## Entwicklung seit 2026-11-01');
+      expect(text).toContain('| Position unabhängig belegt | 0 | 1 | +1 |');
+      expect(text).toContain('| Warnungen | ' + (r.warnings.length + 5) + ' | ' + r.warnings.length + ' | -5 |');
+      expect(text).toContain('## Geografie');
+      expect(text).toContain('**Fehler** (blockieren das Deployment)');
+      const dup = validate({ bases: [base({ name: 'Bann Station' }), base({ id: 'c', name: 'Bann Station 2', lat: 49.455 })] });
+      expect(report(dup)).toContain('`duplicate-name-near` (1) – soll später blockieren');
+    });
+  });
+
+  describe('image rights', () => {
+    const img = (p: Record<string, unknown> = {}) => ({ src: 'media/x.webp', thumb: 'media/x-480.webp', credit: 'c', type: 'photo', ...p });
+    const check = (m: Record<string, unknown>) => validate({ bases: [base({ images: [{ url: 'u1', caption: '' }] })], media: { u1: m } });
+
+    it('requires a rights status and a licence name for free licences', () => {
+      expect(rules(check(img()))).toContain('media-rights');
+      expect(rules(check(img({ rights: 'maybe' })))).toContain('media-rights');
+      expect(rules(check(img({ rights: 'free-licence' })))).toContain('media-rights');
+      expect(rules(check(img({ rights: 'free-licence', license: 'CC BY 2.0' })))).not.toContain('media-rights');
+      expect(rules(check(img({ rights: 'own-archive' })))).not.toContain('media-rights');
+      const unclear = check(img({ rights: 'unclear' }));
+      expect(unclear.errors).toEqual([]);
+      expect(warnRules(unclear)).toContain('media-rights-unclear');
+      expect(unclear.stats.imageRights.unclear).toBe(1);
+    });
+
+    it('does not publish images with unsettled rights', () => {
+      const media = { u1: img({ rights: 'own-archive' }), u2: img({ rights: 'unclear', src: 'media/y.webp' }) };
+      const { bases: [b] } = resolveBases([base({ images: [{ url: 'u1', caption: '' }, { url: 'u2', caption: '' }] })], { media });
+      expect(b.images.map((i: { src: string }) => i.src)).toEqual(['media/x.webp']);
+    });
+
+    it('derives only certain rights for new images', () => {
+      expect(rightsOf({ license: 'CC BY-SA 4.0' }).rights).toBe('free-licence');
+      expect(rightsOf({ credit: '© OpenStreetMap contributors · OpenStreetBrowser' })).toMatchObject({ rights: 'free-licence', license: 'ODbL / CC BY-SA 2.0' });
+      expect(rightsOf({ credit: 'Google Earth' }).rights).toBe('google-earth');
+      expect(rightsOf({ credit: 'visualbases.org' }).rights).toBe('unclear');
+      expect(rightsOf({ credit: 'Flickr' }).rights).toBe('unclear');
+    });
   });
 
   it('warns (does not fail) on weak sourcing and on review notes', () => {

@@ -35,6 +35,8 @@ Wikipedia dient nur als Einstieg: Die Einzelnachweise der Artikel werden als Kan
 - Jede eingetragene Quelle wurde **tatsächlich abgerufen und gelesen** (`httpStatus`, `accessed`). Seiten, die den Abruf verweigern (u. a. usafe.af.mil, mod.go.jp, nato.int-Unterseiten), wurden durch andere ersetzt oder weggelassen.
 - `summary` ist eine eigene Kurzfassung, kein Zitat. Unsicherheiten stehen in `note`.
 - Urteile: `supports` (belegt die Aussage), `contradicts` (widerspricht dem Datensatz), `context` (relevant, belegt die Aussage aber nicht). `supports` und `contradicts` gibt es nur nach Handprüfung (`method: manual`); die Validierung erzwingt das.
+- **Urteil je Aussagegruppe** (seit 2026-11-08): Eine Quelle kann die Existenz einer Anlage belegen, ohne Nation oder Lage zu bestätigen. `verdict` gilt für alle in `supports` genannten Gruppen; `verdicts` legt abweichende Urteile fest, z. B. `"verdict": "contradicts", "verdicts": { "presence": "supports", "nation": "contradicts" }` (BA 188 Dschibuti: französische Basis, nicht US). Nur für Gruppen aus `supports`.
+- **Genauigkeit eines Lagebelegs:** Quellen zur Gruppe `position` können `precision` angeben (`site` · `reference` · `town` · `region`), d. h. ob sie die Anlage selbst verorten oder nur den Ort.
 - **Belegt wird, was die Quelle sagt.** Zugangsrechte aus einem Abkommen sind keine dauerhafte Stationierung, eine Übung ist keine Basis, eine Rotation kein fester Standort. Das steht jeweils in `note`.
 - Eigene Schlussfolgerungen sind als solche markiert (z. B. „Kossei = früheres Fort-Lamy“).
 
@@ -47,16 +49,16 @@ _Erzeugt mit `node scripts/research/summarize.mjs` – 2026-11-08._
 
 | Belegstand nach der Recherche | ohne eigene Quelle (291) | davon ganz ohne Quelle (73) |
 | --- | ---: | ---: |
-| Präsenz von Hand belegt | 199 (68 %) | 55 (75 %) |
-| nur Kontext oder Widerspruch | 30 (10 %) | 11 (15 %) |
-| nur ungeprüfte Hinweise | 55 (19 %) | 0 (0 %) |
-| nichts gefunden | 7 (2 %) | 7 (10 %) |
+| Präsenz von Hand belegt | 200 (69 %) | 56 (77 %) |
+| nur Kontext oder Widerspruch | 34 (12 %) | 11 (15 %) |
+| nur ungeprüfte Hinweise | 51 (18 %) | 0 (0 %) |
+| nichts gefunden | 6 (2 %) | 6 (8 %) |
 
 ### Belegte Aussagen (Standorte ohne eigene Quelle)
 
 | Aussage | Standorte mit handgeprüfter stützender Quelle |
 | --- | ---: |
-| presence | 199 (68 %) |
+| presence | 200 (69 %) |
 | nation | 190 (65 %) |
 | position | 1 (0 %) |
 | status | 9 (3 %) |
@@ -70,9 +72,9 @@ _Erzeugt mit `node scripts/research/summarize.mjs` – 2026-11-08._
 | official | 175 | 175 | 154 | 6 | 15 |
 | academic | 2 | 2 | 2 | 0 | 0 |
 | media | 62 | 60 | 46 | 8 | 8 |
-| geodata | 8 | 8 | 0 | 8 | 0 |
+| geodata | 16 | 16 | 0 | 16 | 0 |
 
-Sammler: manual 125, bsr 154 Quelleneinträge; davon 32 noch ungeprüft.
+Sammler: manual 133, bsr 154 Quelleneinträge; davon 32 noch ungeprüft.
 
 ### Nach Gastland (Standorte ohne eigene Quelle)
 
@@ -86,11 +88,11 @@ Sammler: manual 125, bsr 154 Quelleneinträge; davon 32 noch ungeprüft.
 | PL | 10 | 6 | 1 | 1 | 2 |
 | GB | 9 | 9 | 0 | 0 | 0 |
 | CO | 8 | 7 | 0 | 1 | 0 |
-| AF | 7 | 0 | 3 | 4 | 0 |
+| AF | 7 | 0 | 4 | 3 | 0 |
 | AU | 7 | 7 | 0 | 0 | 0 |
 | US | 6 | 5 | 1 | 0 | 0 |
 | BE | 5 | 5 | 0 | 0 | 0 |
-| DJ | 5 | 3 | 1 | 1 | 0 |
+| DJ | 5 | 4 | 0 | 1 | 0 |
 | PK | 5 | 4 | 0 | 1 | 0 |
 | SY | 5 | 3 | 1 | 0 | 1 |
 | BG | 4 | 4 | 0 | 0 | 0 |
@@ -112,12 +114,18 @@ Weitere 69 Länder mit weniger als 4 solchen Standorten: 111 Standorte, davon 62
 | OSM: militärisches Objekt 1–3 km | 17 |
 | OSM: nichts im Umkreis von 3 km | 14 |
 
-### Gefundene Widersprüche (22 Standorte)
+### Gefundene Widersprüche (30 Standorte)
 
 - **Bagram Air Base** (`bagram-air-base`, AF): Status: Bagram has not been a US base since July 2021 (historical).
 - **Camp Marmal / John Pratt, Masar-i Sharif** (`camp-marmal-john-pratt`, AF): Status: Camp Marmal is a former base (since June 2021). It was mainly a German camp – the dataset lists only the US as stationing nation.
+- **Camp Shaheen / Camp Mike Spann, Masar-i Sharif** (`camp-shaheen-camp-mike-spann`, AF): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation.
 - **Kabul ISAF** (`kabul-isaf-headquarters`, AF): Status: the dataset still shows the Kabul ISAF/RS headquarters as an active site – it has been closed since 2021 (historical).
 - **Northwest Cape Exmouth: Naval Comm. Station Holt** (`naval-comm-station-exmouth`, AU): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation.
+- **Robertson Barracks, Northern Territory** (`robertson-barracks`, AU): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation.
+- **Antilles, Aruba: Queen Beatrix International Airport** (`aruba`, AW): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation.
+- **Ouagadougou** (`ouagadougou`, BF): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation.
+- **Bezmer Air Base** (`bezmer-air-base`, BG): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation.
+- **South Chinese Sea, Money Island** (`money-island-south-chinese-sea`, CN): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation.
 - **Pirmasens: US Army Medical Material Center Europe** (`medical-material-center-europe`, DE): Status/position: USAMMCE is no longer in Pirmasens – the entry should move to Kaiserslautern Army Depot or be marked historical.
 - **Base aérienne 188 Colonel Émile Massart** (`base-aerienne-188-djibouti`, DJ): Contradicts the stationing nation: the dataset lists the US, but BA 188 is a French air base. The US presence is the neighbouring Camp Lemonnier.
 - **Guayana: Camp Ayanganna** (`camp-ayanganna`, GY): Contradicts the record: the dataset lists Camp Ayanganna under French Guiana with France as stationing nation. It is the headquarters of Guyana's own armed forces, not a foreign base.
@@ -128,8 +136,10 @@ Weitere 69 Länder mit weniger als 4 solchen Standorten: 111 Standorte, davon 62
 - **Okinawa, Takae: Jungle Warfare Training Center** (`jungle-warfare-training-center`, JP): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation.
 - **Pyeongtaek / Gyeonggi-do: U.S. Army Garrison Humphreys** (`usag-humphreys`, KR): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation.
 - **US Camp Castor** (`us-camp-castor`, ML): Contradicts nation and status: Camp Castor was a German (UN) camp, not a US camp (the dataset calls it "US Camp Castor"), and it has been closed since December 2023.
+- **Pemba Naval Base (Mozambique)** (`pemba-naval-base`, MZ): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation.
 - **Air Base 201, Agadez** (`us-air-base-201`, NE): Status: both US bases in Niger are closed since summer 2024; the dataset still shows them as active. (French forces had already left Niamey at the end of 2023 – not covered by this source.)
 - **Niamey Air Base** (`niamey-air-base`, NE): Status: both US bases in Niger are closed since summer 2024; the dataset still shows them as active. (French forces had already left Niamey at the end of 2023 – not covered by this source.)
+- **Spratly Islands: Second Thomas Shoal** (`secon-thomas-shoal`, PH): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation.
 - **Shamsi Airfield, Washuk / Balochistan** (`shamsi-airfield-pakistan`, PK): Status: US use of Shamsi ended in December 2011 – historical. Confirms the former US use (drone servicing).
 - **Dakar-Quakam: Base aérienne 160** (`base-aerienne-dakar`, SN): Status: the French air base at Dakar-Ouakam and the French base at N'Djamena (Kossei, the former Fort-Lamy air base) are no longer French bases. Identifying Kossei with the dataset entry 'Fort-Lamy' is our own assumption and needs checking.
 - **Al-Tanf** (`al-tanf-syria`, SY): Status: al-Tanf is a former US base since February 2026; the dataset still shows it as active.
@@ -137,9 +147,9 @@ Weitere 69 Länder mit weniger als 4 solchen Standorten: 111 Standorte, davon 62
 - **Fort-Lamy Air Base, N’Djamena (Chad)** (`fort-lamy-ab-djamena`, TD): Status: the French air base at Dakar-Ouakam and the French base at N'Djamena (Kossei, the former Fort-Lamy air base) are no longer French bases. Identifying Kossei with the dataset entry 'Fort-Lamy' is our own assumption and needs checking.
 - **Creech Air Force Base, Nevada** (`creech-air-force-base`, US): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation.
 
-### Weiterhin ohne geprüften Beleg (62 Standorte)
+### Weiterhin ohne geprüften Beleg (57 Standorte)
 
-`al-minhad-ab`, `camp-shaheen-camp-mike-spann`, `herat-unnamed`, `kandahar-airfield`, `masar-i-sharif-communnity`, `ushuaia`, `savaneta-kamp`, `aruba`, `ouagadougou`, `bujumbura-burundi`, `bdf-glen-valley-botswana`, `air-force-301-cameroon`, `pratas-islands-south-china-sea`, `arauca`, `telecom-cape-verde`, `conversion-area-bitburg`, `eichbuck-illesheim`, `tirpitzhafen-kiel`, `oberauerbach-polygone`, `satellite-ground-system-ramstein`, `radio-relay-site-rummelsberg`, `jsdf-base-djibouti`, `boufarik-base`, `nurmsi-airfield-estonia`, `lugar-research-center-georgia`, `camp-century-greenland`, `guam-naval-base`, `gracias-a-dios-honduras`, `training-area-eugen-kvaternik`, `dimona-radar-facility`, `camp-speicher`, `salto-di-quirra-sardinia`, `decimomannu-ab-sardinia`, `vicenza-padova`, `okinawa`, `tachikawa-air-base-tokyo`, `jpn-yonaguni`, `camp-kim-yongsan`, `siauliai-lithuania`, `inezgane-airport`, `krivolak-training-area`, `bamako-mali`, `pemba-naval-base`, `windhoek-namibia`, `dirkou-ab-niger`, `ajf-brunssum`, `masirah-ab`, `iquitos-airport`, `mount-st-rita-naval-link-station`, `secon-thomas-shoal`, `makran-pakistan`, `deblin-irena-air-base`, `21-centralny-poligon-lotniczy`, `nadarzyce-air-base`, `maria-argana-paraguay`, `training-centre-general-popescu`, `five-eyes-station-lerkil`, `forsvarets-radioanstalt-lovon`, `dakar-senegal`, `principe-island-sao-tome`, `unnamed-syria-airfield`, `bizerte-sidi-ahmed-air-base`
+`al-minhad-ab`, `herat-unnamed`, `kandahar-airfield`, `masar-i-sharif-communnity`, `ushuaia`, `savaneta-kamp`, `bujumbura-burundi`, `bdf-glen-valley-botswana`, `air-force-301-cameroon`, `pratas-islands-south-china-sea`, `arauca`, `telecom-cape-verde`, `conversion-area-bitburg`, `eichbuck-illesheim`, `tirpitzhafen-kiel`, `oberauerbach-polygone`, `satellite-ground-system-ramstein`, `radio-relay-site-rummelsberg`, `jsdf-base-djibouti`, `boufarik-base`, `nurmsi-airfield-estonia`, `lugar-research-center-georgia`, `camp-century-greenland`, `guam-naval-base`, `gracias-a-dios-honduras`, `training-area-eugen-kvaternik`, `dimona-radar-facility`, `camp-speicher`, `salto-di-quirra-sardinia`, `decimomannu-ab-sardinia`, `vicenza-padova`, `okinawa`, `tachikawa-air-base-tokyo`, `jpn-yonaguni`, `camp-kim-yongsan`, `siauliai-lithuania`, `inezgane-airport`, `krivolak-training-area`, `bamako-mali`, `windhoek-namibia`, `dirkou-ab-niger`, `ajf-brunssum`, `masirah-ab`, `iquitos-airport`, `mount-st-rita-naval-link-station`, `makran-pakistan`, `deblin-irena-air-base`, `21-centralny-poligon-lotniczy`, `nadarzyce-air-base`, `maria-argana-paraguay`, `training-centre-general-popescu`, `five-eyes-station-lerkil`, `forsvarets-radioanstalt-lovon`, `dakar-senegal`, `principe-island-sao-tome`, `unnamed-syria-airfield`, `bizerte-sidi-ahmed-air-base`
 
 <!-- summary:end -->
 

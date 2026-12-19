@@ -49,6 +49,24 @@ describe('idle rotation (spinner)', () => {
     s.set(true);
     expect(f.pending).toBe(0);
   });
+  it('counts slow frames fully, so the budget is real time even on slow devices', () => {
+    let t = 0;
+    let next = 1;
+    const queue = new Map<number, (t: number) => void>();
+    const clock = { raf: (cb: (t: number) => void) => { queue.set(next, cb); return next++; }, caf: (id: number) => void queue.delete(id), now: () => t };
+    const frame = (ms: number) => { t += ms; const cbs = [...queue.values()]; queue.clear(); for (const cb of cbs) cb(t); };
+    let steps = 0;
+    const s = createSpinner(() => steps++, { maxMs: 1000, clock });
+    s.set(true);
+    for (let i = 0; i < 5; i++) frame(250); // four frames of 250 ms use up 1 s
+    expect(s.done).toBe(true);
+    expect(steps).toBe(3);
+    // a gap over 1 s (tab in the background) is not running time
+    const g = createSpinner(() => {}, { maxMs: 1000, clock });
+    g.set(true);
+    frame(5000);
+    expect(g.done).toBe(false);
+  });
   it('destroy cancels the pending frame', () => {
     const f = fakeClock();
     const s = createSpinner(() => {}, { clock: f.clock });
