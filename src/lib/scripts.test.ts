@@ -196,6 +196,16 @@ describe('404 page', () => {
   });
 });
 
+describe('precache budget', () => {
+  it('counts the entry script and every preloaded chunk as app shell', async () => {
+    // @ts-expect-error – plain ESM build script without type declarations
+    const { shellFiles, precacheEntries } = await import('../../scripts/check-precache.mjs');
+    const html = '<script type="module" crossorigin src="./assets/index-A.js"></script>\n<link rel="modulepreload" crossorigin href="./assets/i18n.svelte-B.js">\n<link rel="modulepreload" crossorigin href="./assets/taxonomy-C.js">\n<link rel="icon" href="./icons/icon.svg">\n<script type="application/ld+json">{}</script>';
+    expect(shellFiles(html)).toEqual(['assets/index-A.js', 'assets/i18n.svelte-B.js', 'assets/taxonomy-C.js']);
+    expect(precacheEntries('[{url:"a.js",revision:null},{url:"b.css",revision:"1"},{url:"a.js",revision:null}]')).toEqual(['a.js', 'b.css']);
+  });
+});
+
 describe('launch check', () => {
   it('requires the legal notice and finds leaked images and an outdated report', async () => {
     const { missingImprintFields } = await import('./legal');

@@ -11,8 +11,17 @@ import path from 'node:path';
 
 /** budget for the precache of the first visit (P0-6: 721 KB); room for data growth, but a map engine (1.1 MB) or the detailed country shapes (0.75 MB) break it */
 export const PRECACHE_BUDGET_KB = 1280;
-/** budget for the app shell (index-*.js: Svelte runtime, router, translations, taxonomy); views are own chunks (P1-8) */
+/** budget for the app shell (Svelte runtime, router, German texts, taxonomy); views and English texts are own chunks (P1-8) */
 export const SHELL_BUDGET_KB = 130;
+
+/**
+ * The app shell is what the browser loads before the app starts: the entry script of index.html and every
+ * chunk it preloads. Counting only index-*.js would miss shared chunks that Rollup splits off.
+ */
+export function shellFiles(indexHtml) {
+  const urls = [...indexHtml.matchAll(/<script[^>]+src="([^"]+\.js)"|<link[^>]+rel="modulepreload"[^>]+href="([^"]+\.js)"/g)].map((m) => m[1] ?? m[2]);
+  return [...new Set(urls.map((u) => u.replace(/^\.\//, '')))];
+}
 
 export function precacheEntries(swSource) {
   return [...new Set([...swSource.matchAll(/url:"([^"]+)"/g)].map((m) => m[1]))];
@@ -22,7 +31,7 @@ export function checkPrecache(dist) {
   const entries = precacheEntries(fs.readFileSync(path.join(dist, 'sw.js'), 'utf8'));
   const files = entries.map((url) => ({ url, kb: fs.statSync(path.join(dist, url)).size / 1024 })).sort((a, b) => b.kb - a.kb);
   const total = files.reduce((n, f) => n + f.kb, 0);
-  const shell = fs.readdirSync(path.join(dist, 'assets')).filter((f) => /^index-.*\.js$/.test(f)).reduce((n, f) => n + fs.statSync(path.join(dist, 'assets', f)).size / 1024, 0);
+  const shell = shellFiles(fs.readFileSync(path.join(dist, 'index.html'), 'utf8')).reduce((n, f) => n + fs.statSync(path.join(dist, f)).size / 1024, 0);
   return { total, files, shell, ok: total <= PRECACHE_BUDGET_KB && shell <= SHELL_BUDGET_KB };
 }
 

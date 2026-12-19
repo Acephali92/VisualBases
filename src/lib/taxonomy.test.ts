@@ -7,6 +7,7 @@ import claimsFile from '../../data/claims.json';
 import researchSources from '../../data/research/sources.json';
 import corrections from '../../data/corrections.json';
 import i18nSource from './i18n.svelte.ts?raw';
+import i18nEnSource from './i18n-en.ts?raw';
 import type { Base, SourceRecord } from './types';
 import { sourceRecord } from './fixtures';
 import frozenRecords from './fixtures/frozen-records.json';
@@ -54,13 +55,13 @@ describe('vocabulary', () => {
 
 describe('translations', () => {
   it('German and English UI dictionaries have the same keys', () => {
-    const block = (name: string) => {
-      const start = i18nSource.indexOf(`const ${name}`);
-      const end = i18nSource.indexOf('\n};', start);
-      return new Set([...i18nSource.slice(start, end).matchAll(/^\s+'([\w.-]+)':/gm)].map((m) => m[1]));
+    const block = (source: string, name: string) => {
+      const start = source.indexOf(`const ${name}`);
+      const end = source.indexOf('\n};', start);
+      return new Set([...source.slice(start, end).matchAll(/^\s+'([\w.-]+)':/gm)].map((m) => m[1]));
     };
-    const de = block('de = {');
-    const en = block('en: Dict = {');
+    const de = block(i18nSource, 'de = {');
+    const en = block(i18nEnSource, 'en: Dict = {');
     expect(de.size).toBeGreaterThan(100);
     expect([...de].filter((k) => !en.has(k))).toEqual([]);
     expect([...en].filter((k) => !de.has(k))).toEqual([]);
