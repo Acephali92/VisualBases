@@ -55,7 +55,7 @@
     </section>
   {:else}
     <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax={questions.length} aria-valuenow={idx + 1} aria-label={t('quiz.progress', { n: idx + 1, total: questions.length })}>
-      {#each questions as _, i}<span class:done={i < idx} class:now={i === idx}></span>{/each}
+      {#each questions as _, i}<span class={{ done: i < idx, now: i === idx }}></span>{/each}
     </div>
     <p class="count">{t('quiz.progress', { n: idx + 1, total: questions.length })}</p>
 
@@ -65,9 +65,7 @@
         {#each q.options as o, i}
           <li>
             <button
-              class="opt"
-              class:right={picked !== null && i === q.answer}
-              class:wrong={picked === i && i !== q.answer}
+              class={['opt', { right: picked !== null && i === q.answer, wrong: picked === i && i !== q.answer }]}
               disabled={picked !== null}
               onclick={() => pick(i)}
             >

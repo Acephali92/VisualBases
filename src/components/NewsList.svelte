@@ -16,7 +16,7 @@
   }
 </script>
 
-<ul class="news" class:compact>
+<ul class={['news', { compact }]}>
   {#each items as n (n.url + n.title)}
     <li>
       <div class="meta">
@@ -29,7 +29,7 @@
       {#if n.bases?.length}
         <div class="bases">
           {#each n.bases as id}
-            {@const b = db.byId.get(id)}
+            {const b = $derived(db.byId.get(id))}
             {#if b}<a class="chip" href={href(`/base/${id}`)}>📍 {b.name}</a>{/if}
           {/each}
         </div>

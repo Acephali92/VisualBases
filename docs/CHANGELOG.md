@@ -14,6 +14,15 @@ Offene Punkte aus dem [Audit 2026-12-19](audit-2026-12-19.md) (N1, N2 und die Le
 ### Sicherheit
 - **Content-Security-Policy** als Meta-Tag (GitHub Pages sendet keine Header). In der App sind nur eigene Skripte erlaubt; Verbindungen gehen nur an die Satellitenkacheln (EOX) und an Nominatim. Auf den statischen Seiten (`b/`, `c/`, `404.html`) ist jedes Inline-Skript nur über seinen Hash erlaubt. Geprüft: Smoke-Test, Worker, Service Worker, Satellitenkacheln, Weiterleitung, Entwicklungsserver.
 - **GitHub Actions auf Commit-Hashes festgelegt**, mit Versionskommentar; Dependabot schlägt monatlich Updates vor (`.github/dependabot.yml`). Die Hashes sind dieselben Commits, auf die die bisherigen Tags zeigen.
+- **Abhängigkeiten aktualisiert (M1):** `npm audit` meldet 0 Lücken (vorher 7, davon 2 kritisch im Entwicklungsserver von Vite). Patch- und Minor-Updates, unter anderem vite 8.4.4, svelte 5.62, maplibre-gl 6.23, vitest, svelte-check, sharp und axe-core. `glob` 15 für `workbox-build` per `overrides`; der von npm vorgeschlagene Fix wäre ein Downgrade von `vite-plugin-pwa` gewesen. Die Precache-Liste des Service Workers ist unverändert.
+
+### Performance
+- **Englische Texte werden nachgeladen.** Svelte ab 5.58 vergrößert den App-Kern um 6–10 KB und hätte das Budget von 130 KB gesprengt. Das englische Wörterbuch (21 KB) wird deshalb erst bei Bedarf geladen: vor dem Start für englische Browser, sonst beim Umschalten. Fehlt die Datei (offline, veraltete Version), bleibt die Seite durchgehend deutsch, auch im `lang`-Attribut. App-Kern 127 → 115 KB.
+- **Budgetprüfung misst den echten App-Kern:** den Einstieg und alle Chunks, die `index.html` vorlädt, nicht nur `index-*.js`. Sonst wäre ein abgespaltener Kern unbemerkt aus der Messung gefallen.
+
+### Wartung
+- **Svelte-Syntax ohne veraltete Formen:** `class:`-Direktiven sind auf `class={[…, { … }]}` umgestellt, `{@const}` auf Deklarations-Tags mit `$derived` (Svelte 5.62). svelte-check: 0 Warnungen (vorher 28). Das erzeugte CSS ist Selektor für Selektor identisch; die Klassen zur Laufzeit sind im Browser geprüft.
+- **Smoke-Test startet den Vorschauserver direkt** statt über `npx`, sodass er am Ende wirklich beendet wird. Seit Vite 8.4 blockiert ein übrig gebliebener Server jeden weiteren Lauf (`vite:command-lock`). Er wartet bis zu 30 s auf den Server und bricht sonst mit einer klaren Meldung ab.
 
 ## [Unreleased] – Zusammenführung (2026-12-19)
 

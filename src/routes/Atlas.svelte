@@ -237,7 +237,7 @@
     <div class="legend-pos"><Legend /></div>
   {/if}
 
-  <aside class="panel" class:open={sheetOpen} aria-label={selected ? selected.name : t('filters.title')}>
+  <aside class={['panel', { open: sheetOpen }]} aria-label={selected ? selected.name : t('filters.title')}>
     <button class="grabber" aria-label={sheetOpen ? t('common.less') : t('common.more')} onclick={() => (sheetOpen = !sheetOpen)}><span></span></button>
 
     {#if selectedId}
@@ -303,7 +303,7 @@
             <div class="chips">
               {#each visibleItems(g, items) as v (v)}
                 <button class="chip" aria-pressed={(filters[g.key] as string[]).includes(v)} onclick={() => toggle(g.key, v)} title={g.dim ? ti(g.dim, v) : ''}>
-                  {#if g.dot}<span class="dot" class:ring={SITE_TYPE[v as keyof typeof SITE_TYPE]?.color === 'aggregate'} style:background={GROUP_COLOR[SITE_TYPE[v as keyof typeof SITE_TYPE]?.color ?? 'other']}></span>{/if}
+                  {#if g.dot}<span class={['dot', { ring: SITE_TYPE[v as keyof typeof SITE_TYPE]?.color === 'aggregate' }]} style:background={GROUP_COLOR[SITE_TYPE[v as keyof typeof SITE_TYPE]?.color ?? 'other']}></span>{/if}
                   {chipLabel(g, v)} <span class="count">{counts[g.key].get(v) ?? 0}</span>
                 </button>
               {/each}
@@ -348,7 +348,7 @@
               {#if b.images?.length}
                 <img class="r-thumb" src={b.images[0].thumb} alt="" loading="lazy" decoding="async" />
               {:else}
-                <span class="r-thumb ph"><span class="dot" class:ring={colorGroup(b) === 'aggregate'} style:background={GROUP_COLOR[colorGroup(b)]}></span></span>
+                <span class="r-thumb ph"><span class={['dot', { ring: colorGroup(b) === 'aggregate' }]} style:background={GROUP_COLOR[colorGroup(b)]}></span></span>
               {/if}
               <span class="r-main">
                 <span class="r-name">{b.name}</span>

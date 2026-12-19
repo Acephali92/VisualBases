@@ -204,7 +204,7 @@
         <p class="km"><span>{kmText(first.km)}</span> km</p>
         <p class="pre">{t('near.crow')} · {t('near.from', { place: placeName })}:</p>
         <a class="target" href={href(`/base/${first.base.id}`)}>
-          <span class="dot" class:ring={colorGroup(first.base) === 'aggregate'} style:background={GROUP_COLOR[colorGroup(first.base)]}></span>
+          <span class={['dot', { ring: colorGroup(first.base) === 'aggregate' }]} style:background={GROUP_COLOR[colorGroup(first.base)]}></span>
           <span>
             <b>{first.base.name}</b>
             <small>{t('near.host')}: {flag(first.base.host.country)} {hostName(first.base)} · {tl('siteType', first.base.siteType)}</small>
@@ -223,10 +223,10 @@
         <h2>{t('near.more')}</h2>
         <ol class="ranking">
           {#each ranked as r (r.base.id)}
-            <li data-id={r.base.id} data-km={r.km} class:first={r.rank === 1}>
+            <li class={{ first: r.rank === 1 }} data-id={r.base.id} data-km={r.km}>
               <a href={href(`/base/${r.base.id}`)}>
                 <span class="rank" aria-label={t('near.rank')}>{r.rank}</span>
-                <span class="dot" class:ring={colorGroup(r.base) === 'aggregate'} style:background={GROUP_COLOR[colorGroup(r.base)]}></span>
+                <span class={['dot', { ring: colorGroup(r.base) === 'aggregate' }]} style:background={GROUP_COLOR[colorGroup(r.base)]}></span>
                 <span class="nm">
                   <b>{r.base.name}</b>
                   <small>{flag(r.base.host.country)} {hostName(r.base)} · {tl('siteType', r.base.siteType)}</small>

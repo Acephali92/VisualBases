@@ -101,7 +101,7 @@
     <ul class="camps">
       {#each campaigns as c (c.base.id)}
         <li class="camp card">
-          <a class="cimg" class:logo={!c.photo && !!c.logo} href={href(`/base/${c.base.id}`)} aria-label={c.base.name}>
+          <a class={['cimg', { logo: !c.photo && !!c.logo }]} href={href(`/base/${c.base.id}`)} aria-label={c.base.name}>
             {#if c.photo}<img src={c.photo.thumb} alt="" loading="lazy" />{:else if c.logo}<img src={c.logo.thumb} alt="" loading="lazy" />{:else}<span class="ph">✊</span>{/if}
           </a>
           <div class="cbody">
@@ -136,7 +136,7 @@
       <p class="sub">„{congress.subtitle}“</p>
       <ul class="speakers">
         {#each congress.speakers as s}
-          {@const b = baseOf(s.base)}
+          {const b = $derived(baseOf(s.base))}
           <li class="spk">
             {#if s.photo}<img src={s.photo} alt={s.name} width="160" height="160" loading="lazy" />{/if}
             <div>

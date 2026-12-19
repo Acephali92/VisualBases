@@ -192,7 +192,7 @@
     <div class="globe" bind:this={mapEl} aria-hidden="true"></div>
     {#if mapFailed}<div class="globe-fallback"><MapNotice kind={mapFailed} /></div>{/if}
     <div class="vignette"></div>
-    <div class="legend-wrap" class:visible={active > 0 && active < 5}>
+    <div class={['legend-wrap', { visible: active > 0 && active < 5 }]}>
       <Legend compact />
     </div>
   </div>
@@ -223,9 +223,9 @@
 
     {#each chapters.slice(1) as ch, i}
       <div class="step" id="step-{i + 1}" data-step={i + 1}>
-        <article class="panel" class:current={active === i + 1}>
+        <article class={['panel', { current: active === i + 1 }]}>
           {#if chapterImage(ch.img)}
-            {@const ci = chapterImage(ch.img)!}
+            {const ci = $derived(chapterImage(ch.img)!)}
             <figure class="ch-img">
               <img src={ci.img.thumb} width={ci.img.tw} height={ci.img.th} alt="{ci.base.name}{ci.img.year ? ` ${ci.img.year}` : ''}" loading="lazy" />
               <figcaption>{ci.base.name}{ci.img.year ? ` · ${ci.img.year}` : ''} · © {ci.img.credit}</figcaption>
@@ -276,7 +276,7 @@
     <p class="sub">{t('home.facesText')}</p>
     <div class="mosaic">
       {#each faces as f, i}
-        <a class="tile" class:wide={i === 0} href={href(`/base/${f.base.id}`)}>
+        <a class={['tile', { wide: i === 0 }]} href={href(`/base/${f.base.id}`)}>
           <img src={i === 0 ? f.img.src : f.img.thumb} alt="{f.base.name}" loading="lazy" decoding="async" />
           <span class="tl-cap"><b>{f.base.name}</b><small>© {f.img.credit}</small></span>
         </a>

@@ -138,14 +138,14 @@
   {/if}
 
   <header>
-    <span class="tag kind"><span class="dot" class:ring={group === 'aggregate'} style:background={GROUP_COLOR[group]}></span>{tl('siteType', base.siteType)}</span>
+    <span class="tag kind"><span class={['dot', { ring: group === 'aggregate' }]} style:background={GROUP_COLOR[group]}></span>{tl('siteType', base.siteType)}</span>
     {#if base.status !== 'active'}<span class="tag status">{tl('status', base.status)}{#if base.period?.to}{' '}{t('base.until')} {base.period.to}{/if}</span>{/if}
     <h2 tabindex="-1" bind:this={heading}>{base.name}</h2>
     <p class="where">{#if base.host.country}<a class="cc" href={href('/atlas', `countries=${base.host.territory ?? base.host.country}`)}>{flag(base.host.territory ?? base.host.country)} {countryName(base.host.territory ?? base.host.country)}</a>{#if base.host.territory}{' '}<span class="muted">({countryName(base.host.country)})</span>{/if}{/if}{#if base.subregion}{' · '}{base.subregion}{/if}</p>
     <p class="kind-info">{ti('siteType', base.siteType)}</p>
     {#if base.scope === 'domestic' && base.siteType !== 'domestic-global'}<p class="kind-info">ℹ {t('base.context')}</p>{:else if base.scope === 'overseas'}<p class="kind-info">ℹ {t('base.overseas')}</p>{/if}
     {#if base.positionCheck?.status === 'proposed'}
-      {@const dup = base.positionCheck.duplicateOf ? db.byId.get(base.positionCheck.duplicateOf) : undefined}
+      {const dup = $derived(base.positionCheck.duplicateOf ? db.byId.get(base.positionCheck.duplicateOf) : undefined)}
       <p class="pos-warn" role="note">
         {t('base.positionText')}{#if dup}{' '}<a href={href(`/base/${dup.id}`, route.query)}>{dup.name}</a>.{/if}
         {#if base.positionCheck.proposal}{' '}{t('base.positionProposal')}: <a href={base.positionCheck.proposal.url} target="_blank" rel="noopener">{base.positionCheck.proposal.source}</a>.{/if}
@@ -349,7 +349,7 @@
         <ul class="mini">
           {#each g.list as r (r.id)}
             <li><a href={href(`/base/${r.id}`, route.query)} onclick={(e) => { e.preventDefault(); onSelect(r.id); }}>
-              <span class="dot" class:ring={colorGroup(r) === 'aggregate'} style:background={GROUP_COLOR[colorGroup(r)]}></span>{r.name}</a></li>
+              <span class={['dot', { ring: colorGroup(r) === 'aggregate' }]} style:background={GROUP_COLOR[colorGroup(r)]}></span>{r.name}</a></li>
           {/each}
         </ul>
       {/each}
@@ -362,7 +362,7 @@
       <ul class="mini">
         {#each nearby as { base: r, km } (r.id)}
           <li><a href={href(`/base/${r.id}`, route.query)} onclick={(e) => { e.preventDefault(); onSelect(r.id); }}>
-            <span class="dot" class:ring={colorGroup(r) === 'aggregate'} style:background={GROUP_COLOR[colorGroup(r)]}></span>
+            <span class={['dot', { ring: colorGroup(r) === 'aggregate' }]} style:background={GROUP_COLOR[colorGroup(r)]}></span>
             <span class="nm">{r.name}</span><span class="km">{formatNumber(km, km < 10 ? 1 : 0)} km</span></a></li>
         {/each}
       </ul>

@@ -65,7 +65,7 @@
     <dl class="kinds">
       {#each SITE_TYPES as k (k.id)}
         <div>
-          <dt><span class="dot" class:ring={k.color === 'aggregate'} style:background={GROUP_COLOR[k.color]}></span><a href={href('/atlas', `kinds=${k.id}`)}>{k.label[i18n.lang]}</a></dt>
+          <dt><span class={['dot', { ring: k.color === 'aggregate' }]} style:background={GROUP_COLOR[k.color]}></span><a href={href('/atlas', `kinds=${k.id}`)}>{k.label[i18n.lang]}</a></dt>
           <dd>{k.info?.[i18n.lang]}</dd>
         </div>
       {/each}

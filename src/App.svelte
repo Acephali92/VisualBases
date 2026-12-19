@@ -90,7 +90,7 @@
 {:else}
 <a class="skip-link" href="#main" onclick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>{t('nav.skip')}</a>
 
-<header class="site-header" class:solid={section !== '' || scrolled || menuOpen}>
+<header class={['site-header', { solid: section !== '' || scrolled || menuOpen }]}>
   <div class="bar">
     <a class="brand" href={href('/')} aria-label="VisualBases – {t('nav.home')}">
       <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true">
@@ -101,7 +101,7 @@
       <span>Visual<b>Bases</b></span>
     </a>
 
-    <nav class="main-nav" class:open={menuOpen} aria-label="Hauptnavigation">
+    <nav class={['main-nav', { open: menuOpen }]} aria-label="Hauptnavigation">
       {#each nav as item}
         <a href={href(item.path)} aria-current={section === item.match ? 'page' : undefined}>{t(item.key)}</a>
       {/each}
@@ -124,7 +124,7 @@
   </div>
 </header>
 
-<main id="main" tabindex="-1" class:map-view={isMapView}>
+<main class={{ 'map-view': isMapView }} id="main" tabindex="-1">
   {#if db.status === 'error'}
     <div class="container state">
       <p>{t('common.error')}</p>
