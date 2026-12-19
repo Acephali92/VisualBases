@@ -153,7 +153,7 @@
       if (destroyed) return h.destroy();
       h.map.setPadding(camPadding());
       handle = h;
-      // slow spin while the hero is visible; stops for good after 60 s of rotation
+      // slow spin while the hero is visible; stops for good after 30 s of rotation (src/lib/spin.ts)
       if (!prefersReducedMotion()) {
         h.map.once('idle', () => {
           if (destroyed) return;

@@ -43,7 +43,7 @@ export function summarize(bases, { sources, candidates, checks }) {
     if (b.review) issues.push('marked for review on visualbases.org');
     return {
       b, own, wiki: !!b.wikipedia, manual, supports,
-      contradicts: manual.filter((s) => s.verdict === 'contradicts').length,
+      contradicts: manual.filter((s) => groupsWith(s, 'contradicts').length).length,
       context: manual.filter((s) => s.verdict === 'context').length,
       auto: mine.filter((s) => s.method !== 'manual'),
       candidates: candidates.filter((s) => s.base === b.id).length,
@@ -117,7 +117,7 @@ function markdown(rows, { sources, checks }) {
 
   const contra = rows.filter((r) => r.contradicts);
   lines.push(`### Gefundene Widersprüche (${contra.length} Standorte)`, '');
-  for (const r of contra) lines.push(`- **${r.b.name}** (\`${r.b.id}\`, ${r.b.country}): ${r.manual.filter((s) => s.verdict === 'contradicts').map((s) => s.note || s.summary).join(' – ')}`);
+  for (const r of contra) lines.push(`- **${r.b.name}** (\`${r.b.id}\`, ${r.b.country}): ${r.manual.filter((s) => groupsWith(s, 'contradicts').length).map((s) => s.note || s.summary).join(' – ')}`);
   lines.push('');
 
   const open = target.filter((r) => r.level === 'none' || r.level === 'candidates');

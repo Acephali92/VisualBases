@@ -160,10 +160,12 @@ describe('real dataset (public/data/bases.json)', () => {
   it('reference: Koblenz (PLZ 56068, Nominatim centre) → Büchel at ≈ 43.3 km', () => {
     // Verified independently (Vincenty/WGS84, separate classification code): buechel-nato-air-base is a
     // shared-base in DE with a foreign (US) presence, active, 43.34 km from the 56068 postcode centre;
-    // next: frankfurt-hahn (civilian site, 51.4 km), mccully-barracks-wackernheim (57.2 km).
+    // next (as of 2026-11): frankfurt-hahn (civilian site, 51.4 km). The places behind rank 1 change when new
+    // posts appear on visualbases.org (e.g. Wiesbaden housing areas, 2026-12), so only rank 1 and the order are fixed.
     const { ranked } = findNearest(all, { lat: 50.3533174, lon: 7.5949023 });
-    expect(ranked.slice(0, 3).map((r) => r.base.id)).toEqual(['buechel-nato-air-base', 'frankfurt-hahn', 'mccully-barracks-wackernheim']);
+    expect(ranked[0].base.id).toBe('buechel-nato-air-base');
     expect(Math.abs(ranked[0].km - 43.34)).toBeLessThan(0.25);
+    for (let i = 1; i < ranked.length; i++) expect(ranked[i].km).toBeGreaterThanOrEqual(ranked[i - 1].km);
   });
   it('regression: the old ranking put national sites first (Honolulu, Hong Kong, Minnesota)', () => {
     const ids = (lat: number, lon: number) => findNearest(all, { lat, lon }).ranked.slice(0, 10).map((r) => r.base.id);

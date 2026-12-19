@@ -2,7 +2,7 @@
 
 Geprüft wurde der Stand `main` @ `09a6f0b`: Code, Workflows und alle 365 Datensätze, nicht nur die Dokumentation. Leitlinie: **keine parallelen Systeme.** Erweitert werden `validate-data.mjs`, `resolve.mjs`, `corrections.json`, `claims.json`, `sources.json`, die Tests, [DATA-QUALITY.md](DATA-QUALITY.md) und der [Bericht](data-quality-report.md). Automatische Prüfungen melden und schlagen vor; sie übernehmen nichts in den Datenbestand.
 
-Status: ✅ umgesetzt (Paket 1: N1–N5; Paket 2: N6, P2, Libreville; Paket 3: P1, P3, P4, P7) · ⏳ vorgeschlagen, wartet auf Umsetzung
+Status: ✅ umgesetzt (Paket 1: N1–N5; Paket 2: N6, P2, Libreville; Paket 3: P1, P3, P4, P7; Paket 4: P5, P6) · ⏳ vorgeschlagen, wartet auf Umsetzung
 
 ## 1. Tatsächliche Abdeckung
 
@@ -19,7 +19,7 @@ Status: ✅ umgesetzt (Paket 1: N1–N5; Paket 2: N6, P2, Libreville; Paket 3: P
 | Corrections | `corrections` | ✔ | ✅ Schema (Status, `issue`, `precision`) | ✔ | ✅ |
 | Recherche-Dateien | `research-*` | ✅ (fehlte) | ✔ | ✔ | Bestandstest ✅ |
 | Recherche-Prüfungen (Wikidata, OSM) | ✅ `position-wikidata-far`, `-osm-none`, `-check-stale` | ✅ | ✅ | ✔ | ✅ |
-| Quellen | `sources-none`, `-wikipedia-only` | ✔ | ✔, ohne `sources.json` | ✔ | ✔ |
+| Quellen | `sources-none`, `-wikipedia-only` | ✔ | ✅ mit `sources.json` | ✔ | ✔ |
 | Dateien | ✅ `file-invalid`, `bases-empty` | ✅ | ✅ | ✔ | ✅ |
 
 `npm run validate` läuft in `deploy.yml` (Push auf `main` und Pull Requests), vor jedem Build, in `update-data.yml` (bei Fehlern kein PR) und in `research.yml`.
@@ -44,7 +44,7 @@ Status: ✅ umgesetzt (Paket 1: N1–N5; Paket 2: N6, P2, Libreville; Paket 3: P
 ### Nachvollziehbarkeit
 1. ✅ **Kritisch:** Unlesbare oder fehlerhafte JSON-Dateien wurden zu leeren Daten, sodass die Validierung trotz Fehler grün war und Korrekturen verloren gingen. Behoben in Validator, `build-data.mjs` und `scripts/research/lib.mjs`.
 2. ✅ Angenommene `set`-Claims hielten den Ausgangswert nicht fest (jetzt `expect`). Ändert visualbases.org den Wert, gewinnt der Claim, ohne dass es auffällt.
-3. ⏳ Der Bericht wird nur vom Import-Workflow erneuert und hat keine Historie.
+3. ✅ Der Bericht hatte keine Historie (Paket 4: `data-quality-history.json`, Abschnitt „Entwicklung“). Er wird weiterhin nur vom Import-Workflow erneuert (O4).
 
 ### Quellenstruktur
 ✅ (Paket B: `verdicts`, `precision`) `sources.json` kannte Aussagegruppen (`supports`), aber nur **ein** `verdict` je Quelle. „Belegt die Existenz, für die Lage nur Kontext“ lässt sich nicht ausdrücken, und es fehlt die Genauigkeit eines Positionsbelegs.
@@ -68,8 +68,8 @@ Status: ✅ umgesetzt (Paket 1: N1–N5; Paket 2: N6, P2, Libreville; Paket 3: P
 | P2 | Genauigkeitsstufen `site / reference / town / region` statt `approx` (Claims, Export, App) | M | ✅ (Paket 2) |
 | P3 | Wikidata-, OSM- und veraltete Prüfungen als Warnungen; Collectors prüfen die korrigierte Position | M | ✅ (Paket 3) |
 | P4 | `corrections.json` `confirmed` in Auflösung und App nutzen, quittiert Geo-Warnungen (`rules`) | S | ✅ (Paket 3) |
-| P5 | Urteile je Aussagegruppe in `sources.json` (`verdicts`, Positionsgenauigkeit) | M | ✅ Roadmap P1-12 (Paket B) |
-| P6 | Bericht: Abschnitt Geografie, Quellen inkl. Recherche, Widersprüche, Trend (`data-quality-history.json`) | M | ⏳ → Roadmap P1-13 (Paket E) |
+| P5 | Urteile je Aussagegruppe in `sources.json` (`verdicts`, Positionsgenauigkeit) | M | ✅ Roadmap P1-12 (Paket B; doppelte Umsetzung aus Paket 4 bei der Zusammenführung am 2026-12-19 entfernt) |
+| P6 | Bericht: Abschnitt Geografie, Quellen inkl. Recherche, Widersprüche, Trend (`data-quality-history.json`) | M | ✅ (Paket 4, mit der Belegstufe aus Paket B) |
 | P7 | Dubletten nach Name und Nähe (`duplicate-name-near`) | S | ✅ (Paket 3) |
 
 ### Optional

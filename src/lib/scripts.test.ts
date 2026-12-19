@@ -4,7 +4,7 @@ import { parseDate, parseNewsPage } from '../../scripts/import-news.mjs';
 // @ts-expect-error – plain ESM build scripts without type declarations
 import { classify } from '../../scripts/build-media.mjs';
 // @ts-expect-error – plain ESM build scripts without type declarations
-import { parseImages, toBase, parsePost, resolveCopiedCoordinates, typeRelations } from '../../scripts/import-visualbases.mjs';
+import { parseImages, toBase, parsePost, resolveCopiedCoordinates, refineCoordinates, typeRelations } from '../../scripts/import-visualbases.mjs';
 
 describe('news import', () => {
   it('parses German and English date formats', () => {
@@ -103,6 +103,42 @@ describe('coordinates', () => {
     const b = parsePost(post('b', ['14.3820/-87.6179']), 'b');
     expect(resolveCopiedCoordinates([a, b])).toEqual([]);
   });
+  describe('coarse map links and explicit coordinates', () => {
+    /** a post with a map link at zoom `z` and further lines of the post body */
+    const rich = (slug: string, link: string, z: number, extra: string[]) =>
+      `<article class="post category-europe"><h1 class="entry-title">NL | ${slug}</h1><div class="entry-content single-content"><p><a href="https://www.openstreetbrowser.org/#map=${z}/${link}&categories=military">x</a></p>${extra.map((e) => `<p>${e}</p>`).join('')}</div></article>`;
+    const run = (...posts: ReturnType<typeof parsePost>[]) => refineCoordinates(posts);
+
+    it('takes a precise text coordinate near a coarse map link (Aruba)', () => {
+      const aruba = parsePost(rich('aruba', '12.5894/-69.9654', 11, ['12.50363, -70.01266']), 'aruba');
+      expect(run(aruba)).toEqual([{ slug: 'aruba', from: 'text', km: 10.8 }]);
+      expect([aruba.lat, aruba.lon, aruba.positionFrom]).toEqual([12.50363, -70.01266, 'text']);
+      expect(toBase(aruba, undefined).positionFrom).toBe('text');
+    });
+
+    it('reads Google Earth links, also with an encoded space', () => {
+      const p = parsePost(rich('ta', '55.0000/24.3000', 11, ['<a href="https://earth.google.com/web/search/55.0093,%2024.3921">earth</a>']), 'ta');
+      expect(run(p)[0]?.from).toBe('google-earth');
+      expect([p.lat, p.lon]).toEqual([55.0093, 24.3921]);
+    });
+
+    it('keeps the map link if it is precise, or the explicit coordinate is rounded, far away, ambiguous or another post’s', () => {
+      const precise = parsePost(rich('a', '12.5894/-69.9654', 13, ['12.50363, -70.01266']), 'a');
+      const rounded = parsePost(rich('b', '49.6863/11.8189', 11, ['<a href="https://earth.google.com/web/search/49.7,11.9">earth</a>']), 'b');
+      const typo = parsePost(rich('c', '19.9062/-75.0961', 11, ['19.93, 75.17']), 'c');
+      const ambiguous = parsePost(rich('d', '18.1491/-65.3045', 11, ['18.129612, -65.411158', '<a href="https://earth.google.com/web/search/18.1800,-65.2000">e</a>']), 'd');
+      const neighbour = parsePost(rich('e', '11.5000/43.1000', 11, ['11.5413, 43.1626']), 'e');
+      const owner = parsePost(rich('f', '11.5413/43.1626', 15, []), 'f');
+      expect(run(precise, rounded, typo, ambiguous, neighbour, owner)).toEqual([]);
+      expect([neighbour.lat, neighbour.lon]).toEqual([11.5, 43.1]);
+    });
+
+    it('ignores hand-geocoded posts', () => {
+      const p = { ...parsePost(rich('g', '10.0000/10.0000', 9, ['10.0123, 10.0123']), 'g'), approx: true };
+      expect(run(p)).toEqual([]);
+    });
+  });
+
   it('normalises outdated country codes', () => {
     const base = (title: string) => toBase({ slug: 'x', title, cats: [], tags: [], lat: 1, lon: 1, zoom: 14, approx: false, wikipedia: {}, related: [], sources: [], notes: [], images: [] }, undefined);
     expect(base('RP | Mount Santa Rita').host.country).toBe('PH');
@@ -111,11 +147,64 @@ describe('coordinates', () => {
   });
 });
 
+describe('deployment', () => {
+  it('removes image files with unsettled rights from the build output', async () => {
+    // @ts-expect-error – Node built-ins are untyped here (no @types/node dependency)
+    const fs = await import('node:fs/promises');
+    // @ts-expect-error – see above
+    const os = await import('node:os');
+    // @ts-expect-error – see above
+    const path = await import('node:path');
+    // @ts-expect-error – plain ESM build script without type declarations
+    const { pruneUnclearMedia } = await import('../../scripts/prerender.mjs');
+    const dist = await fs.mkdtemp(path.join(os.tmpdir(), 'vb-dist-'));
+    await fs.mkdir(path.join(dist, 'media'));
+    for (const f of ['a.webp', 'a-480.webp', 'b.webp', 'b-480.webp']) await fs.writeFile(path.join(dist, 'media', f), 'x');
+    const media = {
+      u1: { src: 'media/a.webp', thumb: 'media/a-480.webp', rights: 'own-archive' },
+      u2: { src: 'media/b.webp', thumb: 'media/b-480.webp', rights: 'unclear' },
+      u3: { src: 'media/c.webp', thumb: 'media/c-480.webp', rights: 'unclear' }, // never processed – no file
+    };
+    expect(await pruneUnclearMedia(dist, media)).toBe(2);
+    expect((await fs.readdir(path.join(dist, 'media'))).sort()).toEqual(['a-480.webp', 'a.webp']);
+    await fs.rm(dist, { recursive: true });
+  });
+});
+
+describe('404 page', () => {
+  it('uses absolute links and contains a valid script', async () => {
+    // @ts-expect-error – plain ESM build script without type declarations
+    const { notFoundPage } = await import('../../scripts/prerender.mjs');
+    const html: string = notFoundPage();
+    expect(html).toContain('href="https://acephali92.github.io/VisualBases/#/atlas"');
+    expect(html).not.toMatch(/href="\.\.?\//);
+    const script = html.split('<script>')[1].split('</script>')[0];
+    expect(() => new Function(script)).not.toThrow();
+  });
+});
+
+describe('launch check', () => {
+  it('requires the legal notice and finds leaked images and an outdated report', async () => {
+    const { missingImprintFields } = await import('./legal');
+    expect(missingImprintFields({ name: '', address: [], email: 'x', responsibleForContent: '' })).toEqual(['name', 'address', 'email', 'responsibleForContent']);
+    expect(missingImprintFields({ name: 'Verein e. V.', address: ['Str. 1', '12345 Ort'], email: 'info@example.org', responsibleForContent: 'A. B., Str. 1, 12345 Ort' })).toEqual([]);
+    // @ts-expect-error – plain ESM build script without type declarations
+    const { leakedMedia, reportAge } = await import('../../scripts/launch-check.mjs');
+    const media = { u1: { src: 'media/a.webp', thumb: 'media/a-480.webp', rights: 'unclear' }, u2: { src: 'media/b.webp', thumb: 'media/b-480.webp', rights: 'own-archive' } };
+    expect(leakedMedia(media, '{"src":"media/b.webp"}', new Set())).toEqual([]);
+    expect(leakedMedia(media, '{"thumb":"media/a-480.webp"}', new Set())).toEqual(['media/a.webp']);
+    expect(leakedMedia(media, '', new Set(['media/a.webp']))).toEqual(['media/a.webp']);
+    expect(reportAge([{ date: '2026-11-01' }], new Date('2026-11-08'))).toBe(7);
+    expect(reportAge([{ date: '2026-11-08' }], new Date('2026-11-08T17:45:00Z'))).toBe(0); // same day, later hour
+    expect(reportAge([])).toBeNull();
+  });
+});
+
 describe('node scripts', () => {
   it('load in plain Node (type stripping needs explicit .ts imports down the chain)', async () => {
     // @ts-expect-error – Node built-ins are untyped here (no @types/node dependency)
     const { execFileSync } = await import('node:child_process');
-    const files = ['scripts/research/wikidata.mjs', 'scripts/research/osm-check.mjs', 'scripts/research/bsr.mjs', 'scripts/research/wiki-refs.mjs', 'scripts/research/summarize.mjs', 'scripts/research/merge.mjs', 'scripts/validate-data.mjs', 'scripts/migration-report.mjs', 'scripts/lib/resolve.mjs', 'scripts/lib/export.mjs'];
+    const files = ['scripts/research/wikidata.mjs', 'scripts/research/osm-check.mjs', 'scripts/research/bsr.mjs', 'scripts/research/wiki-refs.mjs', 'scripts/research/summarize.mjs', 'scripts/research/merge.mjs', 'scripts/validate-data.mjs', 'scripts/migration-report.mjs', 'scripts/lib/resolve.mjs', 'scripts/lib/export.mjs', 'scripts/lib/geo-check.mjs', 'scripts/launch-check.mjs'];
     const code = `for (const f of ${JSON.stringify(files)}) await import('./' + f);`;
     expect(() => execFileSync('node', ['--input-type=module', '-e', code], { stdio: 'pipe' })).not.toThrow();
   });

@@ -38,11 +38,12 @@ Stand 2026-11-07: Die Datei enthält keine offenen Einträge. Die beiden früher
 |---|---|---|
 | `id` | ja | existierender Standort |
 | `status` | ja | `proposed` (zweifelhaft, wird gekennzeichnet) · `applied` (korrigiert) · `confirmed` (redaktionell geprüft und beibehalten) |
-| `issue` | ja | `duplicate-in-source` · `copied-coordinates` · `wrong-country` · `off-site` (Referenzpunkt neben der Anlage) · `imprecise` (nur Ort/Region bekannt) · `shared-site` (mehrere Einträge teilen sich legitim einen Standort) |
+| `issue` | ja | `duplicate-in-source` · `copied-coordinates` · `wrong-country` · `off-site` (Referenzpunkt neben der Anlage) · `imprecise` (nur Ort/Region bekannt) · `shared-site` (mehrere Einträge teilen sich legitim einen Standort) · `reference-mismatch` (Abgleichsdaten passen nicht – falsches Wikidata-Objekt, Anlage in OSM nicht als militärisch erfasst, Insel fehlt in den Grenzdaten –, die Position selbst ist geprüft) |
 | `duplicateOf` | nein | existierender Standort |
 | `proposal` | nein | `lat`/`lon` gültig, `source`, `url` (http/https), optional `precision` (`site` · `reference` · `town` · `region`) und `retrieved` (Datum) |
 | `source`, `url`, `retrieved` | bei `confirmed` | Beleg für die redaktionelle Entscheidung; das Profil zeigt „✓ Position redaktionell geprüft“ mit Link |
 | `note` | nein | Begründung (z. B. „Riff, Position korrekt“) |
+| `precision` | nein, nur bei `confirmed` | Genauigkeit der unverändert beibehaltenen Position (`site` · `reference` · `town` · `region`), z. B. `town` für einen Eintrag, zu dem nur die Stadt bekannt ist |
 | `rules` | nein, nur bei `confirmed` | welche Geo-Warnungen der Eintrag quittiert (`coords-country`, `coords-country-disputed`, `coords-offshore`, `position-osm-none`, `position-wikidata-far`, `duplicate-name-near`); ohne `rules` alle |
 
 Die Vokabulare stehen in `src/lib/taxonomy.ts` (`POSITION_CHECK_STATUSES`, `POSITION_ISSUES`, `POSITION_PRECISIONS`). Jeder Eintrag, unabhängig vom Status, nimmt den Standort aus der Dublettenprüfung heraus (`duplicate-position-reviewed`).
@@ -75,13 +76,13 @@ Veröffentlicht wird das als Feld `positionCheck` an jedem Standort (JSON, GeoJS
 | `corrections` | Schema von `data/corrections.json` (siehe oben) |
 | `resolve` | die Datenschichten lassen sich zusammenführen |
 | `research-base`, `research-url`, `research-type`, `research-verdict`, `research-claim`, `research-date`, `research-summary`, `research-review`, `research-precision` | `data/research/*.json`: bekannter Standort, gültige URL, Quellentyp und Aussagegruppe aus dem Vokabular, Zugriffsdatum; `supports`/`contradicts` nur bei manueller Prüfung (`method: "manual"`) mit Zusammenfassung, auch in `verdicts` (Urteil je Aussagegruppe, Objekt Gruppe → Urteil); `precision` nur aus dem Vokabular und nur mit einem Urteil zur Lage; `bsr-review.json` nennt die BSR-Zeile |
-| `image-file`, `media-file`, `media-credit` | Bilddateien vorhanden, Urheber angegeben |
+| `image-file`, `media-file`, `media-credit`, `media-rights` | Bilddateien vorhanden, Urheber angegeben, Rechtestatus gesetzt (`free-licence` nur mit Lizenzname); Bilder mit `unclear` werden nicht veröffentlicht und als Warnung `media-rights-unclear` gelistet ([DATA-SOURCES.md](DATA-SOURCES.md)) |
 | `wikimedia-license`, `wikimedia-credit`, `wikimedia-page` | Wikimedia-Fotos nur mit freier Lizenz, Urheber und Dateiseite |
 | `source-url`, `news-url`, `date`, `news-date` | gültige URLs und Datumsformate (`YYYY`, `YYYY-MM`, `YYYY-MM-DD`) |
 
 ### Warnungen (im Bericht, blockieren nicht)
 
-`sources-none` (keine Quelle) · `sources-wikipedia-only` · `issue-*` (Prüfhinweise der Taxonomie, z. B. `issue-multiple-site-types`, `issue-nation-missing`, `issue-review-on-origin`) · `term-unmapped` (neuer Begriff auf visualbases.org) · `rule-civilian` (zivile Anlage mit nuklearer Teilhabe) · `coords-precision` (weniger als 3 Nachkommastellen) · `coords-approx` (von Hand geokodiert oder per Claim als ungefähr gesetzt) · `duplicate-position-reviewed` (in `corrections.json` oder per angenommenem Claim als `duplicate-entry` markiert) / `-linked` (Sammeleintrag oder Relation) / `-facility` (`special-facility` ohne Relation: Teil der Basis oder zweiter Beitrag zur selben Anlage? Klären über `relations` oder `corrections.json`) · `claim-upstream-changed` (der Wert in `bases.json` weicht vom `expect` eines Claims ab: visualbases.org hat das Feld seit der Entscheidung geändert; der Claim gilt weiter, die Entscheidung ist zu prüfen) · `claim-expect-missing` (angenommener `set`-Claim ohne `expect`; nicht bei `presenceForm`, weil visualbases.org keine Präsenzart angibt) · `claim-precision-missing` (Positions-Claim ohne `precision`) · `image-unprocessed` · `news-date-vague` · `news-duplicate` · `wikimedia-orphan` · `continent-missing`
+`sources-none` (keine Quelle) · `sources-wikipedia-only` (beide nach der Belegstufe einschließlich Recherche: „ohne Beleg“ bzw. „nur Wikipedia“; eine geprüfte, stützende Recherchequelle zählt als Quelle) · `issue-*` (Prüfhinweise der Taxonomie, z. B. `issue-multiple-site-types`, `issue-nation-missing`, `issue-review-on-origin`) · `term-unmapped` (neuer Begriff auf visualbases.org) · `rule-civilian` (zivile Anlage mit nuklearer Teilhabe) · `coords-precision` (weniger als 3 Nachkommastellen) · `coords-approx` (von Hand geokodiert oder per Claim als ungefähr gesetzt) · `duplicate-position-reviewed` (in `corrections.json` oder per angenommenem Claim als `duplicate-entry` markiert) / `-linked` (Sammeleintrag oder Relation) / `-facility` (`special-facility` ohne Relation: Teil der Basis oder zweiter Beitrag zur selben Anlage? Klären über `relations` oder `corrections.json`) · `claim-upstream-changed` (der Wert in `bases.json` weicht vom `expect` eines Claims ab: visualbases.org hat das Feld seit der Entscheidung geändert; der Claim gilt weiter, die Entscheidung ist zu prüfen) · `claim-expect-missing` (angenommener `set`-Claim ohne `expect`; nicht bei `presenceForm`, weil visualbases.org keine Präsenzart angibt) · `claim-precision-missing` (Positions-Claim ohne `precision`) · `image-unprocessed` · `news-date-vague` · `news-duplicate` · `wikimedia-orphan` · `continent-missing`
 
 `coords-precision`, `coords-approx` und die Dublettenprüfung laufen auf den **aufgelösten** Datensätzen, also mit den angenommenen `position`-Claims. Die Kennzahl „Position ungefähr“ zählt deshalb auch Positionen, die ein Claim als ungefähr setzt; „Position ungeprüft“ zählt nur Einträge mit `status: "proposed"`.
 
@@ -105,13 +106,56 @@ Sammeleinträge (`garrison`, `region-cluster`) und ungefähre Positionen (`town`
 
 Gegenprobe beim Einführen: Auf den Rohdaten findet `coords-country` genau die drei schon über Claims korrigierten Fälle (`librevillegabon`, `camp-ayanganna`, `sarajevo-military-airport`), auf den aufgelösten Daten keinen.
 
+### Recherche der Geo-Warnungen (2026-11-08)
+
+Alle 25 geografischen Warnungen der Einführung wurden mit OpenStreetMap (Nominatim), Wikidata, dem Base Structure Report und den Originalbeiträgen geprüft:
+
+| Ergebnis | Standorte | Umsetzung |
+|---|---|---|
+| Position falsch, OSM-Objekt der Anlage belegt | Robertson Barracks (8,9 km), Bezmer (5,4 km), Money Island (7,3 km, offene See), Second Thomas Shoal (40 km), Aruba (11 km; der Beitrag nennt die Flughafenkoordinate selbst im Text), Camp Shaheen (3,1 km) | angenommene `position`-Claims |
+| Position fraglich, Ermessensfall | Ouagadougou (Wohngebiet 7,9 km östlich des Flughafens) | Vorschlag `ouagadougou-position`, am 2026-11-08 angenommen (Flughafen) |
+| Position stimmt, Wikidata-Objekt oder -Koordinate falsch | Camp Lemonnier, Redzikowo, Fort Greely, Beale, Maritime Component Command Neapel (Nisida), Dhekelia, Camp Shaheen | `confirmed`, `reference-mismatch` |
+| Position stimmt, OSM erfasst die Anlage nicht als militärisch | Grafenwöhr (Verwaltungsgrenze), Grünstadt (Funkturm) | `confirmed`, `reference-mismatch` |
+| Position stimmt, Insel/Riff fehlt in den Grenzdaten | Pratas, Second Thomas Shoal, Money Island | `confirmed`, `reference-mismatch` |
+| nur Ort oder Region bekannt | Masar-i Scharif (Sammeleintrag), Cartagena (regionaler Kartenlink), Bann Communications Station (laut BSR eigener Standort neben „Station 2“, Position = Ort Bann) | `confirmed`, `imprecise`, mit `precision` |
+| Wikidata-Treffer ist die Stadt | Kristinehamn | Regel angepasst (Objekte vom Typ „urban area“ zählen als Ort) |
+| Sammeleintrag auf See | Bahrain | Regel angepasst (Sammeleinträge werden nicht als „auf See“ gemeldet) |
+| offen | Darmstadt Training Center (geschlossen 2008, Lage nicht belegt; auch den Projektverantwortlichen keine Hinweise bekannt) | – |
+
+Die OSM-Prüfung der korrigierten Positionen (`position-check-stale`) erneuert der monatliche Recherche-Workflow.
+
+### Abgleich mit den Koordinaten in den Originalbeiträgen (2026-11-08)
+
+Der Importer übernimmt den ersten OpenStreetBrowser-Link eines Beitrags (bei kopierten Links den eigenen, `resolveCopiedCoordinates`). Viele Beiträge nennen zusätzlich eine Koordinate im Text oder einen Google-Earth-Link. Ein einmaliger Abgleich aller 365 Beiträge ergab: 297 Beiträge mit weiteren Koordinaten, bei 126 Standorten liegt eine davon mehr als 1 km von der veröffentlichten Position entfernt. Meist sind das andere Anlagen im selben Beitrag (Übersichten, mehrere Standorte), gerundete Google-Earth-Links, Tippfehler im Text (z. B. Guantánamo 75.17 statt -75.17) oder ein anderer Referenzpunkt auf derselben großen Anlage.
+
+Geprüft wurden die vier deutlichsten Fälle:
+
+| Standort | Befund | Umsetzung |
+|---|---|---|
+| Rudninkai | Fehlalarm: Der erste Link ist von Gaižiūnai kopiert, der Importer hat bereits den eigenen genommen | – |
+| Pemba | Position 10 km neben der Marinebasis (OSM „Base Naval de Pemba“) | angenommener Claim `pemba-position` |
+| Gracias a Dios | nur das Departement bekannt, mehrere Landepisten möglich | `confirmed`, `imprecise`, `precision: region` |
+| Vieques | großes früheres Übungsgelände, beide Koordinaten liegen darauf | `confirmed`, `imprecise`, `precision: region` |
+
+Weitere Kandidaten mit einem groben Kartenlink (Zoomstufe 11) und einer genaueren Koordinate im Beitrag, meist Übungsplätze mit 5–15 km Abweichung: Pabradė, Bemowo Piskie, Tapa, Sennelager, Żagań, Popescu, Hohenfels, Munster. Daraus entstand die Importer-Regel für grobe Kartenlinks (siehe „Importer-Regeln“ unten); sie wirkt beim nächsten Import.
+
 ## Importer-Regeln, die Fehler der Quelle abfangen
 
+- **Grobe Kartenlinks** (`refineCoordinates`, seit 2026-11-08): Hat der Kartenlink Zoomstufe 11 oder gröber und nennt der Beitrag im Text oder als Google-Earth-Link eine Koordinate mit mindestens 3 Nachkommastellen, die höchstens 20 km entfernt liegt, mit allen anderen solchen Angaben übereinstimmt (≤ 2 km) und nicht die Position eines anderen Beitrags ist, wird diese genommen. Herkunft im Feld `positionFrom` (`text` · `google-earth`) und in der CSV-Spalte `position_from`. Probelauf mit allen 388 Seiten: 20 Positionen, 0,6–17,5 km. Bei den 6 davon, die schon per OSM korrigiert waren (Aruba, Robertson Barracks, Exmouth, Money Island, Muwaffaq Salti, JWTC), landet die Regel 0,2–3,6 km neben der Korrektur (vorher 7–18 km); Übungsplätze rücken an das jeweilige Wikidata- bzw. OSM-Objekt heran (z. B. Bemowo Piskie 14,8 → 1,2 km, Sinjajevina 9,2 → 0,9 km, Tapa auf den Keskpolügoon). Nach dem nächsten Import melden die 6 Positions-Claims `claim-upstream-changed`; sie können dann entfallen, wenn die neue Quellposition genügt.
 - **Kopierte Kartenlinks:** Ist der erste Kartenlink eines Beitrags die Position eines anderen Beitrags und enthält der Beitrag einen weiteren, nicht vergebenen Link, wird dieser genommen (`resolveCopiedCoordinates`). Betraf: Ghedi, Taara.
 - **Ländercodes:** `UK → GB`, `RKS → XK`, `RP → PH`.
 - **Kategorien:** Fehlende Region oder Kontinent werden für vier Beiträge über `FIXES` ergänzt; der Kontinent wird aus der Region abgeleitet. Die Zuordnung aller Begriffe zur Taxonomie steht im Importer (`SITE_TYPE_BY_CAT`, `FEATURE_BY_TERM`, `*_BY_TAG`).
 - **Gebiete:** Gebietscodes im Titel (`PR`, `GL`) werden zu Staat + Gebiet; Gebiete hinter Staatscodes werden am Ortsnamen erkannt (`TERRITORY_BY_NAME`).
 - **Links in der Presseschau:** Führende kodierte Leerzeichen (`%20https://…`) werden entfernt.
+
+## Der Bericht
+
+`npm run data:report` schreibt [data-quality-report.md](data-quality-report.md) und hängt die Kennzahlen des Tages an [data-quality-history.json](data-quality-history.json) an (ein Eintrag je Tag, nur bei 0 Fehlern). Der Bericht enthält:
+
+- **Überblick:** Quellenlage (eigene Quelle · nur geprüfte Recherchequelle · nur Wikipedia · keine), Korrekturen und Vorschläge, Standorte mit widersprochener Aussage, Genauigkeit, **Fehler (blockieren)** und **Warnungen (blockieren nicht)** getrennt.
+- **Entwicklung** gegenüber dem letzten Lauf eines früheren Tages. Der erste Eintrag (2026-11-07) ist der Stand vor dem Audit, mit den heutigen Regeln nachgerechnet.
+- **Geografie:** Positionen mit unabhängigem Beleg (angenommene Positionskorrektur, geprüfte Lagequelle, redaktionelle Bestätigung, OSM-Militärgelände ≤ 1 km an der aktuellen Position) und ohne, Genauigkeit, Land-Abweichungen, Positionen auf See, ungeklärte Dubletten, Wikidata-/OSM-Abweichungen, veraltete Prüfungen, quittierte Warnungen.
+- **Fehler** und **Warnungen** je Regel; Warnungen, die nach der Bereinigung zu Fehlern werden sollen (`coords-country`, `duplicate-name-near`; nicht `claim-upstream-changed`, das nach einem Import gerade geprüft werden soll), sind markiert.
 
 ## Korrekturen nachvollziehbar halten: `expect` und `precision`
 

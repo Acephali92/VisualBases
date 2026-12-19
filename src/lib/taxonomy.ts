@@ -427,6 +427,7 @@ export const POSITION_ISSUES = [
   'off-site', // reference point clearly beside the described facility
   'imprecise', // only a town or region is known
   'shared-site', // several records legitimately share one site (with confirmed)
+  'reference-mismatch', // a reference dataset disagrees (wrong Wikidata item, facility not mapped in OSM, simplified coastline) – the position itself was checked (with confirmed)
 ] as const;
 export type PositionIssue = (typeof POSITION_ISSUES)[number];
 
@@ -436,6 +437,17 @@ export type PositionIssue = (typeof POSITION_ISSUES)[number];
  */
 export const POSITION_PRECISIONS = ['site', 'reference', 'town', 'region'] as const;
 export type PositionPrecision = (typeof POSITION_PRECISIONS)[number];
+
+/* ------------------------------------------------------------------ image rights (data/media.json) */
+
+/**
+ * rights status of an image: free-licence – public domain or a free licence (licence field required) ·
+ * google-earth – Google Earth image, non-commercial use with the built-in attribution · own-archive – the
+ * project's own material from visualbases.org, used with the initiator's consent · unclear – third-party material
+ * whose licence is not settled; NOT published until it is (scripts/lib/resolve.mjs, scripts/build-data.mjs)
+ */
+export const MEDIA_RIGHTS = ['free-licence', 'google-earth', 'own-archive', 'unclear'] as const;
+export type MediaRights = (typeof MEDIA_RIGHTS)[number];
 
 /* ------------------------------------------------------------------ helpers */
 

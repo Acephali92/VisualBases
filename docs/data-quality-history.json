@@ -1,0 +1,49 @@
+[
+ {
+  "date": "2026-11-07",
+  "errors": 0,
+  "warnings": 247,
+  "bases": 365,
+  "sourced": 273,
+  "sourceWanted": 91,
+  "positionEvidence": 118,
+  "approximate": 8,
+  "geoWarnings": 24,
+  "unresolvedDuplicates": 1,
+  "disputed": 3,
+  "proposals": 1,
+  "corrections": 46,
+  "note": "Ausgangsstand vor dem Audit (09a6f0b), mit den Regeln vom 2026-12-19 nachgerechnet; ohne die damals noch nicht vorhandene Regel zum Rechtestatus der Bilder"
+ },
+ {
+  "date": "2026-12-18",
+  "errors": 0,
+  "warnings": 200,
+  "bases": 365,
+  "sourced": 274,
+  "sourceWanted": 91,
+  "positionEvidence": 118,
+  "approximate": 8,
+  "geoWarnings": 23,
+  "unresolvedDuplicates": 1,
+  "disputed": 2,
+  "proposals": 1,
+  "corrections": 87,
+  "note": "Stand von main vor der Zusammenführung (1eaf9e3, live bis 2026-12-19), mit den Regeln vom 2026-12-19 nachgerechnet; ohne die damals noch nicht vorhandene Regel zum Rechtestatus der Bilder"
+ },
+ {
+  "date": "2026-12-19",
+  "errors": 0,
+  "warnings": 216,
+  "bases": 365,
+  "sourced": 274,
+  "sourceWanted": 91,
+  "positionEvidence": 137,
+  "approximate": 14,
+  "geoWarnings": 8,
+  "unresolvedDuplicates": 0,
+  "disputed": 2,
+  "proposals": 1,
+  "corrections": 96
+ }
+]

@@ -11,7 +11,7 @@ import fs from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { VOCABULARIES, TERRITORY_SOVEREIGN, POSITION_CHECK_STATUSES, POSITION_ISSUES, POSITION_PRECISIONS, SOURCE_WANTED, ids } from '../src/lib/taxonomy.ts';
+import { VOCABULARIES, TERRITORY_SOVEREIGN, POSITION_CHECK_STATUSES, POSITION_ISSUES, POSITION_PRECISIONS, SOURCE_WANTED, MEDIA_RIGHTS, ids } from '../src/lib/taxonomy.ts';
 import { distanceKm } from '../src/lib/geo.ts';
 import { resolveBases, CLAIM_FIELDS } from './lib/resolve.mjs';
 import { verdictsOf } from '../src/lib/verdicts.ts';
@@ -27,6 +27,11 @@ export const DUPLICATE_METERS = 200;
 export const NAME_DUPLICATE_KM = 3;
 /** geographic warnings an editor can settle with a "confirmed" entry in data/corrections.json */
 export const GEO_RULES = ['coords-country', 'coords-country-disputed', 'coords-offshore', 'position-osm-none', 'position-wikidata-far', 'duplicate-name-near'];
+/**
+ * warnings meant to become blocking errors once the dataset is clean (docs/data-quality-audit.md, O5).
+ * Not claim-upstream-changed: a changed source value is normal after an import and is the signal the data PR is for.
+ */
+export const PLANNED_ERRORS = ['coords-country', 'duplicate-name-near'];
 /** site types that stand for several facilities, so sharing a position with a member is expected */
 const AGGREGATE = new Set(['garrison', 'region-cluster']);
 
@@ -119,6 +124,7 @@ export function validate({ bases, media = {}, wikimedia = {}, news = [], movemen
 
   const ids = new Set();
   const byId = new Map(bases.map((b) => [b.id, b]));
+  // records with a manually checked source that supports at least one statement (data/research/sources.json)
   const reviewed = new Set((corrections.positions ?? []).map((c) => c.id));
   const unverified = new Set((corrections.positions ?? []).filter((c) => c.status === 'proposed').map((c) => c.id));
   // editorially confirmed positions settle geographic warnings (all of them, or the listed rules)
@@ -181,9 +187,7 @@ export function validate({ bases, media = {}, wikimedia = {}, news = [], movemen
     else for (const t of [...b.origin.terms.categories.map((c) => `cat:${c}`), ...b.origin.terms.tags.map((x) => `tag:${x}`)])
       if (!mappedTerm(t)) warn('term-unmapped', `term "${t}" of visualbases.org is not mapped to the classification`, b.id);
 
-    // sources
-    if (!(b.sources ?? []).length && !b.wikipedia) warn('sources-none', 'no source at all', b.id);
-    else if (!(b.sources ?? []).length) warn('sources-wikipedia-only', 'only Wikipedia as source', b.id);
+    // sources: warnings follow the evidence level incl. the research (below, after the records are resolved)
     for (const s of b.sources ?? []) if (!/^https?:\/\//.test(s.url)) err('source-url', `invalid source URL "${s.url}"`, b.id);
     if (b.origin?.lastmod && !DATE.test(b.origin.lastmod)) err('date', `invalid lastmod "${b.origin.lastmod}"`, b.id);
 
@@ -210,12 +214,21 @@ export function validate({ bases, media = {}, wikimedia = {}, news = [], movemen
     for (const b of resolved) for (const i of b.issues ?? []) if (i !== 'position-unverified') warn(`issue-${i}`, i, b.id);
   } catch (e) { err('resolve', `records cannot be resolved: ${e.message}`); }
 
+  // sources by evidence level (SOURCE_LEVELS): a checked research source counts as a source, so only records
+  // with nothing but Wikipedia or with nothing at all are reported
+  for (const b of resolved.length ? resolved : bases) {
+    const level = b.sourceLevel ?? ((b.sources ?? []).length ? 'source-listed' : b.wikipedia && Object.keys(b.wikipedia).length ? 'wikipedia-only' : 'none');
+    if (level === 'none') warn('sources-none', 'no source at all', b.id);
+    else if (level === 'wikipedia-only') warn('sources-wikipedia-only', 'only Wikipedia as source', b.id);
+  }
+
   // the published position: checked after the claims are applied, so a corrected position is checked too
   const list = (resolved.length ? resolved : bases).filter((b) => typeof b.lat === 'number' && typeof b.lon === 'number');
   for (const b of list) {
     const viaClaim = (b.corrections ?? []).some((c) => c.field === 'position');
     if (decimals(b.lat) < 3 || decimals(b.lon) < 3) warn('coords-precision', `low precision (${b.lat}, ${b.lon})${viaClaim ? ' – set by a claim' : ''}`, b.id);
-    if (b.approx) warn('coords-approx', viaClaim ? `approximate position (precision "${b.positionPrecision}", set by a position claim)` : 'approximate position (geocoded by hand)', b.id);
+    const viaReview = b.positionCheck?.status === 'confirmed' && b.positionCheck.precision;
+    if (b.approx) warn('coords-approx', viaClaim ? `approximate position (precision "${b.positionPrecision}", set by a position claim)` : viaReview ? `approximate position (precision "${b.positionPrecision}", confirmed in corrections.json)` : 'approximate position (geocoded by hand)', b.id);
   }
 
   // near-duplicate positions (not between an aggregate and its members, not when under review);
@@ -283,12 +296,17 @@ export function validate({ bases, media = {}, wikimedia = {}, news = [], movemen
     if (c.status === 'confirmed' && (!c.source || !/^https?:\/\//.test(c.url ?? '') || !DATE.test(c.retrieved ?? ''))) err('corrections', `${where}: confirmed entries need source, url and retrieved`, c.id);
     if (c.rules !== undefined && (!Array.isArray(c.rules) || c.rules.some((r) => !GEO_RULES.includes(r)))) err('corrections', `${where}: rules must list rules of ${GEO_RULES.join(', ')}`, c.id);
     if (c.rules !== undefined && c.status !== 'confirmed') err('corrections', `${where}: rules only apply to confirmed entries`, c.id);
+    if (c.precision !== undefined && (c.status !== 'confirmed' || !POSITION_PRECISIONS.includes(c.precision))) err('corrections', `${where}: precision (${POSITION_PRECISIONS.join(' | ')}) only applies to confirmed entries`, c.id);
   }
 
   // media and licences
   for (const [url, m] of Object.entries(media)) {
     if (!fileExists(m.src) || !fileExists(m.thumb)) err('media-file', `media file missing for ${url.split('/').pop()}`);
     if (!m.credit) err('media-credit', `media without credit: ${url.split('/').pop()}`);
+    // every image needs a rights status; a free licence must be named; unsettled images are listed (not published)
+    if (!MEDIA_RIGHTS.includes(m.rights)) err('media-rights', `rights must be one of ${MEDIA_RIGHTS.join(', ')}: ${url.split('/').pop()}`);
+    else if (m.rights === 'free-licence' && !m.license) err('media-rights', `free licence without licence name: ${url.split('/').pop()}`);
+    else if (m.rights === 'unclear') warn('media-rights-unclear', `not published until the rights are settled: ${url.split('/').pop()} (${m.credit})`);
   }
   for (const [id, w] of Object.entries(wikimedia)) {
     if (!w) continue;
@@ -341,6 +359,20 @@ export function validate({ bases, media = {}, wikimedia = {}, news = [], movemen
     if (r.verdict !== 'reject' && !r.site) err('research-review', `bsr-review.json: ${id} names no BSR row`);
   }
 
+  // independent evidence for the position of each published record
+  const samePos = (b, c) => typeof c?.lat === 'number' && Math.abs(c.lat - b.lat) < 1e-4 && Math.abs(c.lon - b.lon) < 1e-4;
+  const positionSourced = new Set((research.sources ?? []).filter((s) => s.method === 'manual' && verdictsOf(s).position === 'supports').map((s) => s.base));
+  const evidence = { claim: 0, source: 0, confirmed: 0, osm: 0, any: 0 };
+  for (const b of list) {
+    const kinds = {
+      claim: (b.corrections ?? []).some((c) => c.field === 'position'),
+      source: positionSourced.has(b.id),
+      confirmed: confirmed.has(b.id),
+      osm: research.checks?.[b.id]?.osm?.verdict === 'confirmed' && samePos(b, research.checks[b.id].osm),
+    };
+    for (const [k, v] of Object.entries(kinds)) if (v) evidence[k]++;
+    if (Object.values(kinds).some(Boolean)) evidence.any++;
+  }
   const stats = {
     bases: bases.length,
     // evidence level per site including the research (SOURCE_LEVELS); the three counts below only look at visualbases.org
@@ -349,6 +381,9 @@ export function validate({ bases, media = {}, wikimedia = {}, news = [], movemen
     withSources: bases.filter((b) => (b.sources ?? []).length).length,
     wikipediaOnly: bases.filter((b) => !(b.sources ?? []).length && b.wikipedia).length,
     noSource: bases.filter((b) => !(b.sources ?? []).length && !b.wikipedia).length,
+    positionEvidence: evidence,
+    countryChecked: countries ? list.length : 0,
+    disputed: resolved.filter((b) => Object.values(b.evidence ?? {}).includes('disputed')).length,
     underReview: bases.filter((b) => b.origin?.review).length,
     corrections: resolved.reduce((n, b) => n + (b.corrections?.length ?? 0), 0),
     proposals: resolved.reduce((n, b) => n + (b.proposals?.length ?? 0), 0),
@@ -364,6 +399,7 @@ export function validate({ bases, media = {}, wikimedia = {}, news = [], movemen
     geoSettled: settled,
     images: Object.keys(media).length,
     imagesWithLicence: Object.values(media).filter((m) => m.license).length,
+    imageRights: Object.fromEntries(MEDIA_RIGHTS.map((r) => [r, Object.values(media).filter((m) => m.rights === r).length])),
     news: news.length,
   };
   return { errors, warnings, stats };
@@ -380,7 +416,27 @@ export function countForms(resolved) {
   return { ...out, derived };
 }
 
-export function report({ errors, warnings, stats }, date = new Date().toISOString().slice(0, 10)) {
+/** key figures kept in docs/data-quality-history.json to show the development between runs */
+export function snapshot({ errors, warnings, stats }, date) {
+  const count = (rules) => warnings.filter((w) => rules.includes(w.rule)).length;
+  const level = (l) => stats.sourceLevels?.[l] ?? 0;
+  return {
+    date, errors: errors.length, warnings: warnings.length, bases: stats.bases,
+    // checked source (verified) or a source named by visualbases.org; the rest are SOURCE_WANTED or disputed
+    sourced: level('verified') + level('source-listed'), sourceWanted: stats.sourceWanted ?? 0,
+    positionEvidence: stats.positionEvidence?.any ?? 0, approximate: stats.approximate,
+    geoWarnings: count([...GEO_RULES, 'position-check-stale']), unresolvedDuplicates: count(['duplicate-position-facility', 'duplicate-name-near']),
+    disputed: stats.disputed, proposals: stats.proposals, corrections: stats.corrections,
+  };
+}
+
+const HISTORY_LABELS = {
+  errors: 'Fehler', warnings: 'Warnungen', sourced: 'mit geprüfter oder von visualbases.org genannter Quelle', sourceWanted: 'Belege gesucht',
+  positionEvidence: 'Position unabhängig belegt', approximate: 'Position ungefähr', geoWarnings: 'geografische Warnungen', unresolvedDuplicates: 'ungeklärte Dubletten',
+  disputed: 'Standorte mit widersprochener Aussage', proposals: 'offene Vorschläge', corrections: 'angewandte Korrekturen',
+};
+
+export function report({ errors, warnings, stats }, date = new Date().toISOString().slice(0, 10), previous = null) {
   const group = (items) => {
     const m = new Map();
     for (const i of items) m.set(i.rule, [...(m.get(i.rule) ?? []), i]);
@@ -403,6 +459,7 @@ export function report({ errors, warnings, stats }, date = new Date().toISOStrin
     `| laut visualbases.org: mit eigener Quelle (außer Wikipedia) | ${stats.withSources} |`,
     `| laut visualbases.org: nur Wikipedia | ${stats.wikipediaOnly} |`,
     `| laut visualbases.org: ohne jede Quelle | ${stats.noSource} |`,
+    `| Standorte mit widersprochener Aussage (Recherche oder offener Vorschlag) | ${stats.disputed ?? 0} |`,
     `| auf visualbases.org als „Review“ markiert | ${stats.underReview} |`,
     `| angewandte Korrekturen (claims.json) / offene Vorschläge | ${stats.corrections} / ${stats.proposals} |`,
     `| Einträge mit Prüfhinweis | ${stats.withIssues} |`,
@@ -413,17 +470,50 @@ export function report({ errors, warnings, stats }, date = new Date().toISOStrin
     `| Positionsgenauigkeit: Anlage / Referenzpunkt der Quelle / Ort / Region | ${['site', 'reference', 'town', 'region'].map((p) => stats.precision?.[p] ?? 0).join(' / ')} |`,
     `| Korrekturen, deren Quellwert sich inzwischen geändert hat | ${stats.upstreamChanged ?? 0} |`,
     `| Position redaktionell bestätigt (corrections.json) / damit quittierte Geo-Warnungen | ${stats.positionConfirmed ?? 0} / ${stats.geoSettled ?? 0} |`,
-    `| Bilder / davon mit Lizenzangabe | ${stats.images} / ${stats.imagesWithLicence} |`,
+    `| Bilder: frei lizenziert / Google Earth / eigenes Archiv / ungeklärt (nicht veröffentlicht) | ${['free-licence', 'google-earth', 'own-archive', 'unclear'].map((r) => stats.imageRights?.[r] ?? 0).join(' / ')} (von ${stats.images}) |`,
     `| Meldungen | ${stats.news} |`,
-    `| **Fehler** | **${errors.length}** |`,
-    `| Warnungen | ${warnings.length} |`,
+    `| **Fehler** (blockieren das Deployment) | **${errors.length}** |`,
+    `| Warnungen (blockieren nicht) | ${warnings.length} |`,
     '',
   ];
+  const count = (rules) => warnings.filter((w) => rules.includes(w.rule)).length;
+
+  // development since the previous run
+  if (previous) {
+    const now = snapshot({ errors, warnings, stats }, date);
+    lines.push(`## Entwicklung seit ${previous.date}`, '', '| Kennzahl | vorher | jetzt | Änderung |', '|---|---|---|---|');
+    for (const [k, label] of Object.entries(HISTORY_LABELS)) {
+      if (previous[k] === undefined) continue;
+      const d = now[k] - previous[k];
+      lines.push(`| ${label} | ${previous[k]} | ${now[k]} | ${d > 0 ? '+' : ''}${d || '±0'} |`);
+    }
+    lines.push('');
+  }
+
+  // geography
+  const ev = stats.positionEvidence ?? {};
+  const geo = [
+    ['Standorte mit Koordinate', stats.countryChecked || '–'],
+    ['Position unabhängig belegt (mind. ein Beleg)', ev.any ?? 0],
+    ['… durch angenommene Positionskorrektur (claims.json)', ev.claim ?? 0],
+    ['… durch geprüfte Quelle zur Lage (sources.json)', ev.source ?? 0],
+    ['… redaktionell bestätigt (corrections.json)', ev.confirmed ?? 0],
+    ['… OpenStreetMap: Militärgelände ≤ 1 km an der aktuellen Position', ev.osm ?? 0],
+    ['Position ohne unabhängigen Beleg (nur Kartenlink der Quelle)', (stats.countryChecked || stats.bases) - (ev.any ?? 0)],
+    ['Genauigkeit: Anlage / Referenzpunkt der Quelle / Ort / Region', ['site', 'reference', 'town', 'region'].map((p) => stats.precision?.[p] ?? 0).join(' / ')],
+    ['Koordinate außerhalb des Gastlands (`coords-country`)', count(['coords-country'])],
+    ['in umstrittenem Gebiet / auf See (`coords-country-disputed`, `coords-offshore`)', `${count(['coords-country-disputed'])} / ${count(['coords-offshore'])}`],
+    ['ungeklärte Dubletten (`duplicate-position-facility`, `duplicate-name-near`)', count(['duplicate-position-facility', 'duplicate-name-near'])],
+    ['Abweichung von Wikidata / kein Militärgelände in OSM', `${count(['position-wikidata-far'])} / ${count(['position-osm-none'])}`],
+    ['OSM-Prüfung veraltet (Position seither geändert)', count(['position-check-stale'])],
+    ['quittierte Geo-Warnungen (corrections.json, `confirmed`)', stats.geoSettled ?? 0],
+  ];
+  lines.push('## Geografie', '', '| Kennzahl | Wert |', '|---|---|', ...geo.map(([k, v]) => `| ${k} | ${v} |`), '');
   for (const [title, items] of [['Fehler', errors], ['Warnungen', warnings]]) {
     lines.push(`## ${title}`, '');
     if (!items.length) { lines.push('Keine.', ''); continue; }
     for (const [rule, list] of group(items)) {
-      lines.push(`### \`${rule}\` (${list.length})`, '');
+      lines.push(`### \`${rule}\` (${list.length})${title === 'Warnungen' && PLANNED_ERRORS.includes(rule) ? ' – soll später blockieren' : ''}`, '');
       for (const i of list.slice(0, 40)) lines.push(`- ${i.id ? `\`${i.id}\`: ` : ''}${i.msg}`);
       if (list.length > 40) lines.push(`- … und ${list.length - 40} weitere`);
       lines.push('');
@@ -458,7 +548,14 @@ async function main() {
   result.errors.unshift(...fileErrors);
   const args = process.argv.slice(2);
   const out = args.includes('--report') ? args[args.indexOf('--report') + 1] : null;
-  if (out) await fs.writeFile(path.resolve(ROOT, out), report(result) + '\n');
+  if (out) {
+    // the report compares with the last run of an earlier day; the history keeps one snapshot per day
+    const historyFile = path.join(ROOT, 'docs/data-quality-history.json');
+    const date = new Date().toISOString().slice(0, 10);
+    const history = (await readJson(historyFile, [])).filter((h) => h.date !== date);
+    await fs.writeFile(path.resolve(ROOT, out), report(result, date, history.at(-1) ?? null) + '\n');
+    if (!result.errors.length) await fs.writeFile(historyFile, JSON.stringify([...history, snapshot(result, date)], null, 1) + '\n');
+  }
   for (const e of result.errors) console.error(`✘ [${e.rule}] ${e.id ? e.id + ': ' : ''}${e.msg}`);
   console.log(`${result.errors.length ? '✘' : '✔'} data validation: ${result.errors.length} errors, ${result.warnings.length} warnings${out ? ` → ${out}` : ''}`);
   if (result.errors.length) process.exit(1);

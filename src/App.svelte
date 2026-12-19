@@ -20,6 +20,9 @@
     act: () => import('./routes/Act.svelte'),
     about: () => import('./routes/About.svelte'),
     embed: () => import('./routes/Embed.svelte'),
+    quality: () => import('./routes/Quality.svelte'),
+    impressum: () => import('./routes/Legal.svelte'),
+    datenschutz: () => import('./routes/Legal.svelte'),
   };
 
   initRouter();
@@ -70,6 +73,7 @@
     const titles: Record<string, string> = {
       atlas: t('nav.atlas'), near: t('nav.near'), news: t('nav.news'), stats: t('nav.stats'),
       act: t('nav.act'), about: t('nav.about'), quiz: t('quiz.title'), space: t('space.title'), school: t('nav.school'),
+      quality: t('quality.title'), impressum: t('nav.imprint'), datenschutz: t('nav.privacy'),
     };
     const head = base ? base.name : titles[section];
     document.title = head ? `${head} – VisualBases` : `VisualBases – ${t('hero.kicker')}`;
@@ -150,9 +154,12 @@
         <a href={href('/school')}>{t('nav.school')}</a>
         <a href={href('/act')}>{t('nav.act')}</a>
         <a href={href('/about')}>{t('nav.about')}</a>
+        <a href={href('/quality')}>{t('nav.quality')}</a>
         <a href="./data/bases.csv" download>CSV</a>
         <a href="./data/bases.geojson" download>GeoJSON</a>
         <a href="https://github.com/Acephali92/VisualBases" target="_blank" rel="noopener">GitHub</a>
+        <a href={href('/impressum')}>{t('nav.imprint')}</a>
+        <a href={href('/datenschutz')}>{t('nav.privacy')}</a>
       </nav>
     </div>
   </footer>
