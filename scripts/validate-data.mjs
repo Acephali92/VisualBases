@@ -27,8 +27,11 @@ export const DUPLICATE_METERS = 200;
 export const NAME_DUPLICATE_KM = 3;
 /** geographic warnings an editor can settle with a "confirmed" entry in data/corrections.json */
 export const GEO_RULES = ['coords-country', 'coords-country-disputed', 'coords-offshore', 'position-osm-none', 'position-wikidata-far', 'duplicate-name-near'];
-/** warnings meant to become blocking errors once the dataset is clean (docs/data-quality-audit.md, O5) */
-export const PLANNED_ERRORS = ['coords-country', 'duplicate-name-near', 'claim-upstream-changed'];
+/**
+ * warnings meant to become blocking errors once the dataset is clean (docs/data-quality-audit.md, O5).
+ * Not claim-upstream-changed: a changed source value is normal after an import and is the signal the data PR is for.
+ */
+export const PLANNED_ERRORS = ['coords-country', 'duplicate-name-near'];
 /** site types that stand for several facilities, so sharing a position with a member is expected */
 const AGGREGATE = new Set(['garrison', 'region-cluster']);
 

@@ -200,11 +200,12 @@ describe('data validation', () => {
       expect(rules(run({ id: 'x1', field: 'presences', op: 'add', value: { nation: 'GB', role: 'co-user' }, expect: [] }))).toContain('claim-expect');
     });
 
-    it('the committed claims record precision and source values that still match', () => {
+    it('the committed claims record their source value and the precision of positions', () => {
+      // structure only: whether a source value has changed since (claim-upstream-changed) depends on the weekly
+      // import and is exactly what the data PR is meant to show – it must not fail the tests (audit 2026-12-19, K4)
       const r = validate({ bases, media, wikimedia, news, movement, corrections, claims: claimsFile.claims, research: { sources: researchSources } });
       expect(warnRules(r)).not.toContain('claim-expect-missing');
       expect(warnRules(r)).not.toContain('claim-precision-missing');
-      expect(warnRules(r)).not.toContain('claim-upstream-changed');
     });
 
     it('exports the precision level and the origin of the coordinate', () => {

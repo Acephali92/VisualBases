@@ -155,7 +155,7 @@ Weitere Kandidaten mit einem groben Kartenlink (Zoomstufe 11) und einer genauere
 - **Überblick:** Quellenlage (eigene Quelle · nur geprüfte Recherchequelle · nur Wikipedia · keine), Korrekturen und Vorschläge, Standorte mit widersprochener Aussage, Genauigkeit, **Fehler (blockieren)** und **Warnungen (blockieren nicht)** getrennt.
 - **Entwicklung** gegenüber dem letzten Lauf eines früheren Tages. Der erste Eintrag (2026-11-07) ist der Stand vor dem Audit, mit den heutigen Regeln nachgerechnet.
 - **Geografie:** Positionen mit unabhängigem Beleg (angenommene Positionskorrektur, geprüfte Lagequelle, redaktionelle Bestätigung, OSM-Militärgelände ≤ 1 km an der aktuellen Position) und ohne, Genauigkeit, Land-Abweichungen, Positionen auf See, ungeklärte Dubletten, Wikidata-/OSM-Abweichungen, veraltete Prüfungen, quittierte Warnungen.
-- **Fehler** und **Warnungen** je Regel; Warnungen, die nach der Bereinigung zu Fehlern werden sollen (`coords-country`, `duplicate-name-near`, `claim-upstream-changed`), sind markiert.
+- **Fehler** und **Warnungen** je Regel; Warnungen, die nach der Bereinigung zu Fehlern werden sollen (`coords-country`, `duplicate-name-near`; nicht `claim-upstream-changed`, das nach einem Import gerade geprüft werden soll), sind markiert.
 
 ## Korrekturen nachvollziehbar halten: `expect` und `precision`
 
