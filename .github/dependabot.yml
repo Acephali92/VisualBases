@@ -6,6 +6,11 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    # major versions change behaviour (artifact handling, Node runtime, Pages upload) that the PR checks do not
+    # exercise – the research and data workflows only run on schedule; those are upgraded deliberately, with a test run
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
     groups:
       actions:
         patterns: ['*']
