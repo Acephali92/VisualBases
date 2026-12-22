@@ -20,7 +20,8 @@ const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
 const AXE_TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'];
 /** axe violations of the current page, as readable lines */
 async function axeViolations(page) {
-  await page.addScriptTag({ content: AXE });
+  // evaluated through DevTools, so the page's Content-Security-Policy (inline scripts blocked) still applies to the page itself
+  await page.evaluate(AXE);
   const v = await page.evaluate(async (tags) => (await window.axe.run(document, { runOnly: tags })).violations.map((x) => ({ id: x.id, impact: x.impact, nodes: x.nodes.map((n) => n.target.join(' ')) })), AXE_TAGS);
   return v.map((x) => `axe ${x.id} (${x.impact}): ${x.nodes.slice(0, 3).join(' ; ')}${x.nodes.length > 3 ? ` … ${x.nodes.length} nodes` : ''}`);
 }
@@ -154,13 +155,18 @@ async function nearFlows() {
 }
 
 (async () => {
-  const server = spawn('npx', ['vite', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' });
+  // start Vite directly (not through npx): kill() must reach the server itself, otherwise it outlives the test,
+  // and since Vite 8.4 a leftover preview server blocks every further one for this project (command lock)
+  const server = spawn(process.execPath, [path.join(path.dirname(require.resolve('vite/package.json')), 'bin/vite.js'), 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' });
   let failed = 0;
   try {
-    for (let i = 0; i < 50; i++) {
-      try { if ((await fetch(BASE)).ok) break; } catch { /* starting */ }
-      await new Promise((r) => setTimeout(r, 200));
+    // wait for the preview server (up to 30 s on a busy machine), and say so if it never comes up
+    let up = false;
+    for (let i = 0; i < 150 && !up; i++) {
+      try { up = (await fetch(BASE)).ok; } catch { /* starting */ }
+      if (!up) await new Promise((r) => setTimeout(r, 200));
     }
+    if (!up) throw new Error(`vite preview did not answer on ${BASE} within 30 s (is dist/ built, is the port free?)`);
     const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
     // German is the main language of the site (desktop and mobile); English is checked on the desktop width.
     // One browser context per pass, like a returning visitor: the start page installs the service worker, and the

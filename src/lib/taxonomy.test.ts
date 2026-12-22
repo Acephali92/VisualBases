@@ -7,13 +7,18 @@ import claimsFile from '../../data/claims.json';
 import researchSources from '../../data/research/sources.json';
 import corrections from '../../data/corrections.json';
 import i18nSource from './i18n.svelte.ts?raw';
+import i18nEnSource from './i18n-en.ts?raw';
 import type { Base, SourceRecord } from './types';
 import { sourceRecord } from './fixtures';
+import frozenRecords from './fixtures/frozen-records.json';
 import { verdictsOf, groupsWith, uniformVerdict } from './verdicts';
 
 const src = sourceBases as unknown as SourceRecord[];
 const { bases: all, problems } = resolveBases(src, { claims: claimsFile.claims, research: researchSources, corrections }) as { bases: Base[]; problems: unknown[] };
-const byId = new Map(all.map((b) => [b.id, b]));
+// named examples run on records frozen on 2026-12-19 (with the real claims and research), so that a change
+// on visualbases.org cannot block the weekly data import; rules for any dataset are tested on `all`
+const frozen = frozenRecords.records as unknown as SourceRecord[];
+const byId = new Map((resolveBases(frozen, { claims: claimsFile.claims, research: researchSources, corrections }).bases as Base[]).map((b) => [b.id, b]));
 
 describe('vocabulary', () => {
   it('has unique, URL-safe IDs and complete German and English labels and definitions', () => {
@@ -50,13 +55,13 @@ describe('vocabulary', () => {
 
 describe('translations', () => {
   it('German and English UI dictionaries have the same keys', () => {
-    const block = (name: string) => {
-      const start = i18nSource.indexOf(`const ${name}`);
-      const end = i18nSource.indexOf('\n};', start);
-      return new Set([...i18nSource.slice(start, end).matchAll(/^\s+'([\w.-]+)':/gm)].map((m) => m[1]));
+    const block = (source: string, name: string) => {
+      const start = source.indexOf(`const ${name}`);
+      const end = source.indexOf('\n};', start);
+      return new Set([...source.slice(start, end).matchAll(/^\s+'([\w.-]+)':/gm)].map((m) => m[1]));
     };
-    const de = block('de = {');
-    const en = block('en: Dict = {');
+    const de = block(i18nSource, 'de = {');
+    const en = block(i18nEnSource, 'en: Dict = {');
     expect(de.size).toBeGreaterThan(100);
     expect([...de].filter((k) => !en.has(k))).toEqual([]);
     expect([...en].filter((k) => !de.has(k))).toEqual([]);
@@ -145,7 +150,8 @@ describe('claims layer', () => {
   });
   it('position and name corrections keep the original visible', () => {
     const c = byId.get('creech-air-force-base')!;
-    expect([c.lat, c.lon]).toEqual([36.58875, -115.67146]);
+    const claim = claimsFile.claims.find((x) => x.base === 'creech-air-force-base' && x.field === 'position')!.value as { lat: number; lon: number };
+    expect([c.lat, c.lon]).toEqual([claim.lat, claim.lon]);
     expect(c.corrections?.find((x) => x.field === 'position')?.from).toEqual({ lat: 36.5692, lon: -115.3722 });
     expect(c.evidence?.position).toBe('corrected');
     const pc = byId.get('puerto-castilla-honduras')!;
@@ -154,10 +160,24 @@ describe('claims layer', () => {
     expect(byId.get('de-kl-warrior-preparation-center')!.issues).toContain('duplicate-entry');
     expect(byId.get('khmeimim-ab')!.status).toBe('unknown');
   });
-  it('an obsolete claim is reported instead of applied twice', () => {
-    const rec = sourceRecord({ id: 'z', status: 'closed' });
-    const r = resolveBases([rec], { claims: [{ id: 'c', base: 'z', field: 'status', op: 'set', value: 'closed', status: 'accepted', decided: '2026-11-07', statement: { de: 'x', en: 'x' }, sources: ['https://x'] }], research: [{ base: 'z', url: 'https://x' }] });
-    expect(r.problems.map((p: { rule: string }) => p.rule)).toContain('claim-apply');
+  it('an obsolete claim is reported as a warning instead of applied twice, and does not block the import', () => {
+    const claim = (extra: object) => ({ id: 'c', base: 'z', status: 'accepted', decided: '2026-11-07', statement: { de: 'x', en: 'x' }, sources: ['https://x'], ...extra });
+    const run = (rec: SourceRecord, c: object) => resolveBases([rec], { claims: [claim(c)], research: [{ base: 'z', url: 'https://x' }] });
+    // visualbases.org has made the same correction: set, add and remove
+    for (const [rec, c] of [
+      [sourceRecord({ id: 'z', status: 'closed' }), { field: 'status', op: 'set', value: 'closed' }],
+      [sourceRecord({ id: 'z', lat: 50, lon: 8 }), { field: 'position', op: 'set', value: { lat: 50, lon: 8, precision: 'site' } }],
+      [sourceRecord({ id: 'z', presences: [{ nation: 'US', role: 'stationing', via: 'tag' }] }), { field: 'presences', op: 'add', value: { nation: 'US', role: 'stationing' } }],
+      [sourceRecord({ id: 'z', presences: [] }), { field: 'presences', op: 'remove', value: { nation: 'DE' } }],
+    ] as [SourceRecord, object][]) {
+      const r = run(rec, c);
+      expect(r.problems).toEqual([]);
+      expect(r.notices.map((n: { rule: string }) => n.rule)).toEqual(['claim-obsolete']);
+      expect(r.bases[0].corrections).toBeUndefined();
+    }
+    // a claim that does not fit for another reason stays an error
+    const bad = run(sourceRecord({ id: 'z', presences: [] }), { field: 'presenceForm', op: 'set', value: { nation: 'US', form: 'rotational' } });
+    expect(bad.problems.map((p: { rule: string }) => p.rule)).toEqual(['claim-apply']);
   });
 });
 
@@ -178,7 +198,8 @@ describe('presence form', () => {
     const rec = sourceRecord({ id: 'f' });
     expect(resolveBases([rec], { claims: [claim({ nation: 'FR', form: 'access' })], research }).problems.map((p: { rule: string }) => p.rule)).toEqual(['claim-apply']);
     const twice = [claim({ nation: 'US', form: 'access' }), claim({ nation: 'US', form: 'access' }, { id: 'g' })];
-    expect(resolveBases([rec], { claims: twice, research }).problems.map((p: { rule: string }) => p.rule)).toEqual(['claim-apply']);
+    // the second one finds the form already set: obsolete, a warning (two such claims are a claim-duplicate error in the validator)
+    expect(resolveBases([rec], { claims: twice, research }).notices.map((p: { rule: string }) => p.rule)).toEqual(['claim-obsolete']);
   });
   it('presences at closed sites are historical (derived), a documented form wins', () => {
     const rec = sourceRecord({ id: 'f', status: 'closed', presences: [{ nation: 'US', role: 'stationing', via: 'tag' }, { nation: 'DE', role: 'stationing', via: 'tag' }] });
@@ -193,7 +214,8 @@ describe('presence form', () => {
     expect(form('robertson-barracks')).toBe('rotational');
     expect(form('rudninkai-litauen', 'DE')).toBe('planned');
     for (const id of ['kabul-isaf-headquarters', 'bagram-air-base']) expect(form(id)).toBe('historical');
-    expect(all.filter((b) => b.status === 'closed').every((b) => b.presences.every((p) => p.form === 'historical'))).toBe(true);
+    // rule for any dataset: at closed sites a presence is historical unless a claim documents its form
+    for (const b of all.filter((x) => x.status === 'closed')) for (const p of b.presences) if (p.formVia !== 'claim') expect(p.form, `${b.id} ${p.nation}`).toBe('historical');
   });
 });
 

@@ -34,7 +34,7 @@
           <Compare {before} {after} aspect={4 / 3} />
           <div class="meta">
             <a class="name" href={href(`/base/${b.id}`)}>
-              <span class="dot" class:ring={colorGroup(b) === 'aggregate'} style:background={GROUP_COLOR[colorGroup(b)]}></span>{b.name}
+              <span class={['dot', { ring: colorGroup(b) === 'aggregate' }]} style:background={GROUP_COLOR[colorGroup(b)]}></span>{b.name}
             </a>
             <span class="sub">{flag(b.host.country)} {countryName(b.host.country)} · {before.year} → {after.year} · {tl('siteType', b.siteType)}</span>
           </div>

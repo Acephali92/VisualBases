@@ -89,7 +89,11 @@ describe('data validation', () => {
     const claim = { id: 'c1', base: 'a', field: 'status', op: 'set', value: 'closed', status: 'accepted', decided: '2026-11-07', statement: { de: 'x', en: 'x' }, sources: ['https://example.org/s'] };
     const research = { sources: [{ base: 'a', url: 'https://example.org/s', type: 'media', verdict: 'contradicts', method: 'manual', summary: 's', supports: ['status'], accessed: '2026-11-07' }] };
     expect(validate({ bases: [base()], claims: [claim], research }).errors).toEqual([]);
-    expect(rules(validate({ bases: [base({ status: 'closed' })], claims: [claim], research }))).toContain('claim-apply');
+    // the source has made the same correction: a warning, the import goes on
+    const caughtUp = validate({ bases: [base({ status: 'closed' })], claims: [claim], research });
+    expect(caughtUp.errors).toEqual([]);
+    expect(warnRules(caughtUp)).toContain('claim-obsolete');
+    expect(rules(validate({ bases: [base()], claims: [claim, { ...claim, id: 'c2' }], research }))).toContain('claim-duplicate');
     expect(rules(validate({ bases: [base()], claims: [{ ...claim, sources: [] }], research }))).toContain('claim-source');
     expect(rules(validate({ bases: [base()], claims: [{ ...claim, value: 'gone' }], research }))).toContain('claim-value');
     expect(rules(validate({ bases: [base()], claims: [{ ...claim, decided: undefined }], research }))).toContain('claim-decided');

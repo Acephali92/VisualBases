@@ -1,0 +1,1351 @@
+{
+ "_comment": "Source records frozen from data/bases.json on 2026-12-19. The named examples in taxonomy.test.ts run on these, with the real claims and research, so that a change on visualbases.org cannot block the weekly data import (audit 2026-12-19, K4/N2). Rules that must hold for any dataset are still tested on data/bases.json.",
+ "records": [
+  {
+   "id": "armed-forces-djibouti",
+   "name": "Djibouti / Dschibuti",
+   "host": {
+    "country": "DJ"
+   },
+   "lat": 11.5572,
+   "lon": 43.1397,
+   "zoom": 13,
+   "continent": "africa",
+   "region": "africa-east",
+   "siteType": "region-cluster",
+   "status": "active",
+   "presences": [
+    {
+     "nation": "CN",
+     "role": "stationing",
+     "via": "tag"
+    },
+    {
+     "nation": "FR",
+     "role": "stationing",
+     "via": "tag"
+    },
+    {
+     "nation": "JP",
+     "role": "stationing",
+     "via": "tag"
+    },
+    {
+     "nation": "US",
+     "role": "stationing",
+     "via": "tag"
+    },
+    {
+     "nation": "IT",
+     "role": "co-user",
+     "via": "tag"
+    }
+   ],
+   "organisations": [],
+   "features": [
+    "civil-airport-use",
+    "civil-port-use"
+   ],
+   "themes": [
+    "resistance"
+   ],
+   "activities": [],
+   "listedIn": [],
+   "sources": [
+    {
+     "url": "https://www.youtube.com/watch?v=-aFqg0LyUMo",
+     "label": "youtube.com"
+    }
+   ],
+   "wikipedia": {
+    "en": "https://en.wikipedia.org/wiki/Djibouti%E2%80%93Ambouli_International_Airport#Military_use"
+   },
+   "notes": [
+    "(Webinar by World Beyond War -April 10, 2024)"
+   ],
+   "origin": {
+    "url": "https://visualbases.org/armed-forces-djibouti/",
+    "lastmod": "2026-09-27",
+    "terms": {
+     "categories": [
+      "meta-site",
+      "use-of-civil-airport",
+      "use-of-civil-naval-port",
+      "africa",
+      "east-africa"
+     ],
+     "tags": [
+      "cn",
+      "fr",
+      "jp",
+      "us",
+      "use_it",
+      "campaign"
+     ]
+    }
+   }
+  },
+  {
+   "id": "bagram-air-base",
+   "name": "Bagram Air Base",
+   "host": {
+    "country": "AF"
+   },
+   "lat": 34.9392,
+   "lon": 69.271,
+   "zoom": 13,
+   "continent": "asia",
+   "region": "asia-west",
+   "siteType": "military-base",
+   "status": "closed",
+   "presences": [
+    {
+     "nation": "US",
+     "role": "stationing",
+     "via": "us-posture"
+    }
+   ],
+   "organisations": [],
+   "features": [
+    "airfield"
+   ],
+   "themes": [],
+   "activities": [],
+   "usPosture": "MOB",
+   "listedIn": [],
+   "sources": [],
+   "wikipedia": {
+    "en": "https://en.wikipedia.org/wiki/Bagram_Airfield",
+    "de": "https://de.wikipedia.org/wiki/Bagram_Air_Base"
+   },
+   "notes": [],
+   "origin": {
+    "url": "https://visualbases.org/bagram-air-base/",
+    "lastmod": "2026-09-27",
+    "updates": [
+     2021
+    ],
+    "terms": {
+     "categories": [
+      "closed",
+      "airfield",
+      "asia",
+      "middle-east"
+     ],
+     "tags": [
+      "update_21",
+      "us-mob"
+     ]
+    }
+   }
+  },
+  {
+   "id": "base-aerienne-188-djibouti",
+   "name": "Base aérienne 188 Colonel Émile Massart",
+   "host": {
+    "country": "DJ"
+   },
+   "lat": 11.5539,
+   "lon": 43.1637,
+   "zoom": 15,
+   "continent": "africa",
+   "region": "africa-east",
+   "siteType": "foreign-base",
+   "status": "active",
+   "presences": [
+    {
+     "nation": "US",
+     "role": "stationing",
+     "via": "tag"
+    }
+   ],
+   "organisations": [],
+   "features": [
+    "civil-airport-use"
+   ],
+   "themes": [],
+   "activities": [],
+   "listedIn": [],
+   "sources": [],
+   "notes": [],
+   "origin": {
+    "url": "https://visualbases.org/base-aerienne-188-djibouti/",
+    "lastmod": "2026-09-27",
+    "terms": {
+     "categories": [
+      "foreign-bases",
+      "use-of-civil-airport",
+      "africa",
+      "east-africa"
+     ],
+     "tags": [
+      "us"
+     ]
+    }
+   }
+  },
+  {
+   "id": "buechel-nato-air-base",
+   "name": "Büchel NATO Air Base",
+   "host": {
+    "country": "DE"
+   },
+   "lat": 50.1746,
+   "lon": 7.0548,
+   "zoom": 13,
+   "continent": "europe",
+   "region": "germany",
+   "subregion": "Rheinland-Pfalz",
+   "siteType": "shared-base",
+   "status": "active",
+   "presences": [
+    {
+     "nation": "US",
+     "role": "stationing",
+     "via": "tag"
+    }
+   ],
+   "organisations": [],
+   "features": [
+    "airfield",
+    "nuclear-sharing"
+   ],
+   "themes": [
+    "resistance"
+   ],
+   "activities": [],
+   "listedIn": [
+    "bsr"
+   ],
+   "sources": [
+    {
+     "url": "https://atomwaffenfrei.de",
+     "label": "atomwaffenfrei.de"
+    }
+   ],
+   "wikipedia": {
+    "en": "https://en.wikipedia.org/wiki/B%C3%BCchel_Air_Base",
+    "de": "https://de.wikipedia.org/wiki/Fliegerhorst_B%C3%BCchel"
+   },
+   "notes": [],
+   "origin": {
+    "url": "https://visualbases.org/buechel-nato-air-base/",
+    "lastmod": "2026-09-13",
+    "terms": {
+     "categories": [
+      "shared-bases",
+      "airfield",
+      "nuclear",
+      "europe",
+      "de"
+     ],
+     "tags": [
+      "us",
+      "campaign",
+      "de-rlp",
+      "bsr"
+     ]
+    }
+   }
+  },
+  {
+   "id": "creech-air-force-base",
+   "name": "Creech Air Force Base, Nevada",
+   "host": {
+    "country": "US"
+   },
+   "lat": 36.5692,
+   "lon": -115.3722,
+   "zoom": 11,
+   "continent": "america",
+   "region": "america-north",
+   "siteType": "domestic-global",
+   "status": "active",
+   "presences": [
+    {
+     "nation": "US",
+     "role": "stationing",
+     "via": "tag"
+    },
+    {
+     "nation": "GB",
+     "role": "co-user",
+     "via": "tag"
+    }
+   ],
+   "organisations": [],
+   "features": [],
+   "themes": [
+    "drone-warfare"
+   ],
+   "activities": [],
+   "listedIn": [],
+   "sources": [],
+   "wikipedia": {
+    "en": "https://en.wikipedia.org/wiki/Creech_Air_Force_Base"
+   },
+   "notes": [
+    "Creech Air Base 2021"
+   ],
+   "origin": {
+    "url": "https://visualbases.org/creech-air-force-base/",
+    "lastmod": "2026-09-27",
+    "terms": {
+     "categories": [
+      "us-global",
+      "america",
+      "north-america"
+     ],
+     "tags": [
+      "us",
+      "base_uk-share",
+      "drone-warfare"
+     ]
+    }
+   }
+  },
+  {
+   "id": "de-kl-warrior-preparation-center",
+   "name": "Kaiserslautern-Einsiedlehof: Warrior Preparation Center",
+   "host": {
+    "country": "DE"
+   },
+   "lat": 49.42907,
+   "lon": 7.65706,
+   "zoom": 19,
+   "continent": "europe",
+   "region": "germany",
+   "subregion": "Kaiserslautern",
+   "siteType": "special-facility",
+   "status": "active",
+   "presences": [
+    {
+     "nation": "US",
+     "role": "stationing",
+     "via": "tag"
+    }
+   ],
+   "organisations": [],
+   "features": [
+    "depot"
+   ],
+   "themes": [],
+   "activities": [],
+   "listedIn": [],
+   "sources": [],
+   "notes": [
+    "Belongs to: Ramstein Air Base"
+   ],
+   "origin": {
+    "url": "https://visualbases.org/de-kl-warrior-preparation-center/",
+    "lastmod": "2026-10-18",
+    "terms": {
+     "categories": [
+      "extra-facility",
+      "depot",
+      "europe",
+      "de"
+     ],
+     "tags": [
+      "us",
+      "de-rlp",
+      "reg_de-rlp-kl"
+     ]
+    }
+   },
+   "relations": [
+    {
+     "type": "part-of",
+     "id": "ramstein-air-base"
+    }
+   ]
+  },
+  {
+   "id": "kabul-isaf-headquarters",
+   "name": "Kabul ISAF",
+   "host": {
+    "country": "AF"
+   },
+   "lat": 34.5322,
+   "lon": 69.1954,
+   "zoom": 15,
+   "continent": "asia",
+   "region": "asia-west",
+   "siteType": "foreign-base",
+   "status": "active",
+   "presences": [
+    {
+     "nation": "US",
+     "role": "stationing",
+     "via": "tag"
+    }
+   ],
+   "organisations": [],
+   "features": [],
+   "themes": [],
+   "activities": [],
+   "listedIn": [],
+   "sources": [],
+   "notes": [],
+   "origin": {
+    "url": "https://visualbases.org/kabul-isaf-headquarters/",
+    "lastmod": "2026-09-27",
+    "terms": {
+     "categories": [
+      "foreign-bases",
+      "asia",
+      "middle-east"
+     ],
+     "tags": [
+      "us"
+     ]
+    }
+   }
+  },
+  {
+   "id": "kaiserslautern-ramstein-community",
+   "name": "U.S. Army Garrison Rheinland-Pfalz Kaiserslautern",
+   "host": {
+    "country": "DE"
+   },
+   "lat": 49.4266,
+   "lon": 7.6049,
+   "zoom": 11,
+   "continent": "europe",
+   "region": "germany",
+   "subregion": "Kaiserslautern",
+   "siteType": "garrison",
+   "status": "active",
+   "presences": [
+    {
+     "nation": "US",
+     "role": "stationing",
+     "via": "tag"
+    }
+   ],
+   "organisations": [],
+   "features": [],
+   "themes": [],
+   "activities": [],
+   "listedIn": [],
+   "sources": [
+    {
+     "url": "https://www.ramstein.af.mil/Home/Kaiserslautern-Military-Community-Center/",
+     "label": "ramstein.af.mil"
+    },
+    {
+     "url": "https://www.kaiserslauternamerican.com/",
+     "label": "kaiserslauternamerican.com"
+    },
+    {
+     "url": "https://home.army.mil/rheinland-pfalz/",
+     "label": "home.army.mil"
+    },
+    {
+     "url": "https://home.army.mil/rheinland-pfalz/index.php/about/visitor-information",
+     "label": "home.army.mil"
+    }
+   ],
+   "wikipedia": {
+    "en": "https://en.wikipedia.org/wiki/Kaiserslautern_Military_Community",
+    "de": "https://de.wikipedia.org/wiki/Kaiserslautern_Military_Community"
+   },
+   "notes": [
+    "The Kaiserslautern Military Community consists of Army facilities at Sembach, Kleber, Panzer and Daenner Kasernes, Landstuhl, Miesau and Kaiserslautern Army Depots, Rhine Ordnance and Pulaski Barracks along with Air Force facilities located at Ramstein Air Base, Einsiedlerhof, Vogelweh and Kapaun Air Station. The garrison also has geographically separated sites at Baumholder, Mannheim, Gruenstadt and Germersheim in Germany, Mihail Kogalniceau Air Base in Romania, and Novo Selo Training Area in Bulgaria."
+   ],
+   "origin": {
+    "url": "https://visualbases.org/kaiserslautern-ramstein-community/",
+    "lastmod": "2026-09-13",
+    "terms": {
+     "categories": [
+      "meta-site",
+      "europe",
+      "de"
+     ],
+     "tags": [
+      "us",
+      "de-rlp",
+      "reg_de-rlp-kl"
+     ]
+    }
+   }
+  },
+  {
+   "id": "khmeimim-ab",
+   "name": "Khmeimim Air Base",
+   "host": {
+    "country": "SY"
+   },
+   "lat": 35.4055,
+   "lon": 35.9522,
+   "zoom": 14,
+   "continent": "asia",
+   "region": "asia-west",
+   "siteType": "military-base",
+   "status": "closed",
+   "presences": [
+    {
+     "nation": "RU",
+     "role": "stationing",
+     "via": "tag"
+    }
+   ],
+   "organisations": [],
+   "features": [
+    "airfield"
+   ],
+   "themes": [],
+   "activities": [],
+   "listedIn": [],
+   "sources": [],
+   "wikipedia": {
+    "en": "https://en.wikipedia.org/wiki/Khmeimim_Air_Base",
+    "de": "https://de.wikipedia.org/wiki/Milit%C3%A4rflugplatz_Hmeimim"
+   },
+   "notes": [],
+   "origin": {
+    "url": "https://visualbases.org/khmeimim-ab/",
+    "lastmod": "2026-10-01",
+    "terms": {
+     "categories": [
+      "closed",
+      "airfield",
+      "asia",
+      "middle-east"
+     ],
+     "tags": [
+      "ru"
+     ]
+    }
+   }
+  },
+  {
+   "id": "kleine-brogel-air-base",
+   "name": "Kleine Brogel Air Base",
+   "host": {
+    "country": "BE"
+   },
+   "lat": 51.1716,
+   "lon": 5.4624,
+   "zoom": 13,
+   "continent": "europe",
+   "region": "europe-west",
+   "siteType": "foreign-base",
+   "status": "active",
+   "presences": [
+    {
+     "nation": "US",
+     "role": "stationing",
+     "via": "tag"
+    }
+   ],
+   "organisations": [],
+   "features": [
+    "airfield",
+    "nuclear-sharing"
+   ],
+   "themes": [],
+   "activities": [],
+   "listedIn": [
+    "bsr"
+   ],
+   "sources": [],
+   "wikipedia": {
+    "en": "https://en.wikipedia.org/wiki/Kleine_Brogel_Air_Base",
+    "de": "https://de.wikipedia.org/wiki/Milit%C3%A4rflugplatz_Kleine_Brogel"
+   },
+   "notes": [
+    "Additional locations: Oud militair brandstoffendepot – Atomic Weapons depot"
+   ],
+   "origin": {
+    "url": "https://visualbases.org/kleine-brogel-air-base/",
+    "lastmod": "2026-09-22",
+    "terms": {
+     "categories": [
+      "foreign-bases",
+      "airfield",
+      "nuclear",
+      "europe",
+      "west-europe"
+     ],
+     "tags": [
+      "us",
+      "bsr"
+     ]
+    }
+   }
+  },
+  {
+   "id": "kleine-brogel-nuclear",
+   "name": "Kleine Brogel Nuclear Weapons Depot",
+   "host": {
+    "country": "BE"
+   },
+   "lat": 51.1898,
+   "lon": 5.4837,
+   "zoom": 16,
+   "continent": "europe",
+   "region": "europe-west",
+   "siteType": "special-facility",
+   "status": "active",
+   "presences": [],
+   "organisations": [],
+   "features": [
+    "depot",
+    "nuclear-sharing"
+   ],
+   "themes": [],
+   "activities": [],
+   "listedIn": [],
+   "sources": [],
+   "notes": [
+    "Belongs to: Kleine Brogel Air Base"
+   ],
+   "origin": {
+    "url": "https://visualbases.org/kleine-brogel-nuclear/",
+    "lastmod": "2026-09-22",
+    "terms": {
+     "categories": [
+      "extra-facility",
+      "depot",
+      "nuclear",
+      "europe",
+      "west-europe"
+     ],
+     "tags": []
+    }
+   },
+   "relations": [
+    {
+     "type": "part-of",
+     "id": "kleine-brogel-air-base"
+    }
+   ]
+  },
+  {
+   "id": "nas-argentia-newfoundland",
+   "name": "Naval Air Station Argentia Newfoundland",
+   "host": {
+    "country": "CA"
+   },
+   "lat": 47.3103,
+   "lon": -53.9799,
+   "zoom": 13,
+   "continent": "america",
+   "region": "america-north",
+   "siteType": "military-base",
+   "status": "closed",
+   "presences": [
+    {
+     "nation": "US",
+     "role": "stationing",
+     "via": "tag"
+    }
+   ],
+   "organisations": [],
+   "features": [
+    "airfield"
+   ],
+   "themes": [],
+   "activities": [],
+   "listedIn": [
+    "bsr"
+   ],
+   "sources": [],
+   "wikipedia": {
+    "en": "https://en.wikipedia.org/wiki/Naval_Station_Argentia"
+   },
+   "notes": [
+    "47.3116/-53.9868"
+   ],
+   "origin": {
+    "url": "https://visualbases.org/nas-argentia-newfoundland/",
+    "lastmod": "2026-09-27",
+    "review": true,
+    "terms": {
+     "categories": [
+      "closed",
+      "airfield",
+      "america",
+      "north-america"
+     ],
+     "tags": [
+      "review1",
+      "us",
+      "bsr"
+     ]
+    }
+   }
+  },
+  {
+   "id": "naval-radio-transmitter-lualualei",
+   "name": "Hawaii: Naval Radio Transmitter Facility Lualualei",
+   "host": {
+    "country": "US"
+   },
+   "lat": 21.4289,
+   "lon": -158.1451,
+   "zoom": 15,
+   "continent": "asia",
+   "region": "pacific",
+   "siteType": "domestic-global",
+   "status": "active",
+   "presences": [
+    {
+     "nation": "US",
+     "role": "stationing",
+     "via": "site-type"
+    }
+   ],
+   "organisations": [],
+   "features": [
+    "telecom-station",
+    "radar-station"
+   ],
+   "themes": [],
+   "activities": [],
+   "listedIn": [],
+   "sources": [],
+   "wikipedia": {
+    "en": "https://en.wikipedia.org/wiki/Lualualei_VLF_transmitter"
+   },
+   "notes": [],
+   "origin": {
+    "url": "https://visualbases.org/naval-radio-transmitter-lualualei/",
+    "lastmod": "2026-09-27",
+    "terms": {
+     "categories": [
+      "us-global",
+      "telecommunications",
+      "asia",
+      "pacific"
+     ],
+     "tags": [
+      "fac_radar"
+     ]
+    }
+   }
+  },
+  {
+   "id": "pae-du-lamentin-guadeloupe",
+   "name": "PAE du Lamentin, Guadeloupe",
+   "host": {
+    "country": "FR",
+    "territory": "GP"
+   },
+   "lat": 16.2628,
+   "lon": -61.5232,
+   "zoom": 15,
+   "continent": "america",
+   "region": "caribbean",
+   "siteType": "overseas-base",
+   "status": "active",
+   "presences": [
+    {
+     "nation": "FR",
+     "role": "stationing",
+     "via": "tag"
+    }
+   ],
+   "organisations": [],
+   "features": [
+    "helipad",
+    "civil-airport-use"
+   ],
+   "themes": [],
+   "activities": [],
+   "listedIn": [
+    "wikipedia-list"
+   ],
+   "sources": [],
+   "wikipedia": {
+    "fr": "https://fr.wikipedia.org/wiki/Forces_arm%C3%A9es_aux_Antilles"
+   },
+   "notes": [],
+   "origin": {
+    "url": "https://visualbases.org/pae-du-lamentin-guadeloupe/",
+    "lastmod": "2026-09-27",
+    "terms": {
+     "categories": [
+      "foreign-bases",
+      "helipad",
+      "use-of-civil-airport",
+      "america",
+      "caribbean"
+     ],
+     "tags": [
+      "fr",
+      "source-wikipedia"
+     ]
+    }
+   }
+  },
+  {
+   "id": "palanquero-ab",
+   "name": "Palanquero Air Base",
+   "host": {
+    "country": "CO"
+   },
+   "lat": 5.4843,
+   "lon": -74.6564,
+   "zoom": 15,
+   "continent": "america",
+   "region": "america-latin",
+   "siteType": "shared-base",
+   "status": "active",
+   "presences": [
+    {
+     "nation": "US",
+     "role": "stationing",
+     "via": "us-posture"
+    }
+   ],
+   "organisations": [],
+   "features": [
+    "airfield"
+   ],
+   "themes": [],
+   "activities": [],
+   "usPosture": "CSL",
+   "listedIn": [],
+   "sources": [],
+   "wikipedia": {
+    "de": "https://de.wikipedia.org/wiki/Milit%C3%A4rst%C3%BCtzpunkte_der_Vereinigten_Staaten_in_Lateinamerika_und_in_der_Karibik#Palanquero"
+   },
+   "notes": [
+    "(no military layer available)"
+   ],
+   "origin": {
+    "url": "https://visualbases.org/palanquero-ab/",
+    "lastmod": "2026-09-27",
+    "terms": {
+     "categories": [
+      "shared-bases",
+      "airfield",
+      "america",
+      "middle-south-america"
+     ],
+     "tags": [
+      "us-csl"
+     ]
+    }
+   }
+  },
+  {
+   "id": "puerto-castilla-honduras",
+   "name": "Base Aérea Coronel Enrique Soto Cano",
+   "host": {
+    "country": "HN"
+   },
+   "lat": 14.382,
+   "lon": -87.6179,
+   "zoom": 15,
+   "continent": "america",
+   "region": "america-latin",
+   "siteType": "shared-base",
+   "status": "active",
+   "presences": [
+    {
+     "nation": "US",
+     "role": "stationing",
+     "via": "us-posture"
+    }
+   ],
+   "organisations": [],
+   "features": [
+    "airfield"
+   ],
+   "themes": [],
+   "activities": [],
+   "usPosture": "FOS",
+   "listedIn": [],
+   "sources": [
+    {
+     "url": "https://covertactionmagazine.com/2021/06/02/can-honduras-ever-escape-its-status-as-a-banana-republic/",
+     "label": "Can Honduras Ever Escape Its Status as a Banana Republic?"
+    }
+   ],
+   "notes": [
+    "Can Honduras Ever Escape Its Status as a Banana Republic?"
+   ],
+   "origin": {
+    "url": "https://visualbases.org/puerto-castilla-honduras/",
+    "lastmod": "2026-09-27",
+    "terms": {
+     "categories": [
+      "shared-bases",
+      "airfield",
+      "america",
+      "middle-south-america"
+     ],
+     "tags": [
+      "us-fos"
+     ]
+    }
+   }
+  },
+  {
+   "id": "ramstein-air-base",
+   "name": "Ramstein Air Base",
+   "host": {
+    "country": "DE"
+   },
+   "lat": 49.4398,
+   "lon": 7.6019,
+   "zoom": 14,
+   "continent": "europe",
+   "region": "germany",
+   "subregion": "Kaiserslautern",
+   "siteType": "foreign-base",
+   "status": "active",
+   "presences": [
+    {
+     "nation": "US",
+     "role": "stationing",
+     "via": "bsr"
+    }
+   ],
+   "organisations": [],
+   "features": [
+    "airfield",
+    "command",
+    "missile-defence",
+    "telecom-station"
+   ],
+   "themes": [
+    "resistance",
+    "drone-warfare",
+    "environment"
+   ],
+   "activities": [],
+   "usPosture": "MOB",
+   "listedIn": [
+    "bsr"
+   ],
+   "sources": [
+    {
+     "url": "https://www.stoppramstein.de",
+     "label": "Stopp Air Base Ramstein"
+    },
+    {
+     "url": "http://www.fluglaerm-kl.de/",
+     "label": "fluglaerm-kl.de"
+    },
+    {
+     "url": "https://www.protectedplanet.net/555521571",
+     "label": "protectedplanet.net"
+    }
+   ],
+   "wikipedia": {
+    "en": "https://en.wikipedia.org/wiki/Ramstein_Air_Base",
+    "de": "https://de.wikipedia.org/wiki/Ramstein_Air_Base"
+   },
+   "notes": [
+    "belongs to: USAG Kaiserslautern – Ramstein",
+    "Additional Facility View: Distributed Command Ground System (Drone Warfare) - EIAMDC European Integrated Air and Missile Defence Center",
+    "Campaign info (DE): Stopp Air Base Ramstein",
+    "Environmental issues: Aircraft noise, PFAS, Oil spill, Groundwater",
+    "Terrestrial Protected Area: Westricher Moorniederung"
+   ],
+   "origin": {
+    "url": "https://visualbases.org/ramstein-air-base/",
+    "lastmod": "2026-10-18",
+    "terms": {
+     "categories": [
+      "foreign-bases",
+      "airfield",
+      "command-center",
+      "missile-defence",
+      "telecommunications",
+      "europe",
+      "de"
+     ],
+     "tags": [
+      "campaign",
+      "de-rlp",
+      "reg_de-rlp-kl",
+      "bsr",
+      "us-mob",
+      "drone-warfare",
+      "environmental-issues"
+     ]
+    }
+   },
+   "relations": [
+    {
+     "type": "member-of",
+     "id": "kaiserslautern-ramstein-community"
+    }
+   ]
+  },
+  {
+   "id": "robertson-barracks",
+   "name": "Robertson Barracks, Northern Territory",
+   "host": {
+    "country": "AU"
+   },
+   "lat": -12.3695,
+   "lon": 130.9323,
+   "zoom": 11,
+   "continent": "oceania",
+   "region": "oceania",
+   "siteType": "foreign-base",
+   "status": "active",
+   "presences": [
+    {
+     "nation": "US",
+     "role": "stationing",
+     "via": "tag"
+    }
+   ],
+   "organisations": [],
+   "features": [
+    "command"
+   ],
+   "themes": [],
+   "activities": [],
+   "listedIn": [],
+   "sources": [],
+   "wikipedia": {
+    "en": "https://en.wikipedia.org/wiki/Robertson_Barracks"
+   },
+   "notes": [],
+   "origin": {
+    "url": "https://visualbases.org/robertson-barracks/",
+    "lastmod": "2026-10-02",
+    "terms": {
+     "categories": [
+      "foreign-bases",
+      "command-center",
+      "australia"
+     ],
+     "tags": [
+      "us"
+     ]
+    }
+   }
+  },
+  {
+   "id": "rudninkai-litauen",
+   "name": "Rudninkai",
+   "host": {
+    "country": "LT"
+   },
+   "lat": 54.439,
+   "lon": 25.1599,
+   "zoom": 12,
+   "continent": "europe",
+   "region": "europe-central-east",
+   "siteType": "shared-base",
+   "status": "active",
+   "presences": [
+    {
+     "nation": "DE",
+     "role": "stationing",
+     "via": "tag"
+    }
+   ],
+   "organisations": [],
+   "features": [
+    "training-area"
+   ],
+   "themes": [],
+   "activities": [],
+   "listedIn": [],
+   "sources": [],
+   "wikipedia": {
+    "lt": "https://lt.wikipedia.org/wiki/R%C5%ABdninkai",
+    "de": "https://de.wikipedia.org/wiki/R%C5%ABdninkai"
+   },
+   "notes": [],
+   "origin": {
+    "url": "https://visualbases.org/rudninkai-litauen/",
+    "lastmod": "2026-09-22",
+    "terms": {
+     "categories": [
+      "shared-bases",
+      "training-area",
+      "east-europe",
+      "europe",
+      "update"
+     ],
+     "tags": [
+      "base-nation-germany"
+     ]
+    }
+   }
+  },
+  {
+   "id": "s-kiruna",
+   "name": "Kiruna: Military camp and training area",
+   "host": {
+    "country": "SE"
+   },
+   "lat": 68.5664,
+   "lon": 20.7422,
+   "zoom": 9,
+   "continent": "europe",
+   "region": "europe-north",
+   "siteType": "shared-base",
+   "status": "active",
+   "presences": [
+    {
+     "nation": "US",
+     "role": "stationing",
+     "via": "tag"
+    }
+   ],
+   "organisations": [],
+   "features": [
+    "training-area"
+   ],
+   "themes": [],
+   "activities": [],
+   "listedIn": [],
+   "sources": [],
+   "wikipedia": {
+    "en": "https://en.wikipedia.org/wiki/Kiruna"
+   },
+   "notes": [],
+   "origin": {
+    "url": "https://visualbases.org/s-kiruna/",
+    "lastmod": "2026-10-01",
+    "updates": [
+     2024
+    ],
+    "terms": {
+     "categories": [
+      "shared-bases",
+      "training-area",
+      "europe",
+      "north-europe"
+     ],
+     "tags": [
+      "update-2024",
+      "us"
+     ]
+    }
+   }
+  },
+  {
+   "id": "sarajevo-military-airport",
+   "name": "Sarajevo Military Airport",
+   "host": {
+    "country": "HR"
+   },
+   "lat": 43.8671,
+   "lon": 18.3141,
+   "zoom": 15,
+   "continent": "europe",
+   "region": "europe-southeast",
+   "siteType": "host-base-foreign-use",
+   "status": "active",
+   "presences": [
+    {
+     "nation": "US",
+     "role": "stationing",
+     "via": "tag"
+    }
+   ],
+   "organisations": [],
+   "features": [
+    "helipad",
+    "civil-airport-use"
+   ],
+   "themes": [],
+   "activities": [
+    "defender-europe-21"
+   ],
+   "listedIn": [],
+   "sources": [],
+   "notes": [],
+   "origin": {
+    "url": "https://visualbases.org/sarajevo-military-airport/",
+    "lastmod": "2026-09-27",
+    "review": true,
+    "terms": {
+     "categories": [
+      "national-base",
+      "helipad",
+      "use-of-civil-airport",
+      "europe",
+      "balkans"
+     ],
+     "tags": [
+      "review1",
+      "defender-2021",
+      "us"
+     ]
+    }
+   }
+  },
+  {
+   "id": "shamsi-airfield-pakistan",
+   "name": "Shamsi Airfield, Washuk / Balochistan",
+   "host": {
+    "country": "PK"
+   },
+   "lat": 27.8457,
+   "lon": 65.1621,
+   "zoom": 13,
+   "continent": "asia",
+   "region": "asia-south",
+   "siteType": "shared-base",
+   "status": "active",
+   "presences": [
+    {
+     "nation": "US",
+     "role": "stationing",
+     "via": "tag"
+    }
+   ],
+   "organisations": [],
+   "features": [
+    "airfield"
+   ],
+   "themes": [
+    "drone-warfare"
+   ],
+   "activities": [],
+   "listedIn": [],
+   "sources": [
+    {
+     "url": "https://asiatimes.com/2021/09/us-troops-lingering-in-pakistan-ring-alarm-bells/",
+     "label": "asiatimes.com"
+    }
+   ],
+   "wikipedia": {
+    "en": "https://en.wikipedia.org/wiki/Shamsi_Airfield",
+    "de": "https://de.wikipedia.org/wiki/Luftwaffenst%C3%BCtzpunkt_Shamsi"
+   },
+   "notes": [
+    "„Shamsi airbase was exclusively used to conduct drone operations in northwest Pakistan and housed several US military personnel. Blackwater employees were also involved in these operations. The CIA and US Air Force jointly developed the airfield, which the US was forced to leave in 2011.„"
+   ],
+   "origin": {
+    "url": "https://visualbases.org/shamsi-airfield-pakistan/",
+    "lastmod": "2026-09-27",
+    "review": true,
+    "updates": [
+     2021
+    ],
+    "terms": {
+     "categories": [
+      "shared-bases",
+      "airfield",
+      "asia",
+      "south-asia"
+     ],
+     "tags": [
+      "review1",
+      "update_21",
+      "us",
+      "drone-warfare"
+     ]
+    }
+   }
+  },
+  {
+   "id": "stock-barracks-illesheim",
+   "name": "Illesheim: Stock Barracks",
+   "host": {
+    "country": "DE"
+   },
+   "lat": 49.4749,
+   "lon": 10.3876,
+   "zoom": 15,
+   "continent": "europe",
+   "region": "germany",
+   "subregion": "Bayern",
+   "siteType": "foreign-base",
+   "status": "active",
+   "presences": [
+    {
+     "nation": "US",
+     "role": "stationing",
+     "via": "tag"
+    }
+   ],
+   "organisations": [],
+   "features": [
+    "helipad"
+   ],
+   "themes": [],
+   "activities": [],
+   "listedIn": [
+    "bsr"
+   ],
+   "sources": [],
+   "wikipedia": {
+    "en": "https://en.wikipedia.org/wiki/Storck_Barracks"
+   },
+   "notes": [],
+   "origin": {
+    "url": "https://visualbases.org/stock-barracks-illesheim/",
+    "lastmod": "2026-09-13",
+    "terms": {
+     "categories": [
+      "foreign-bases",
+      "helipad",
+      "europe",
+      "de"
+     ],
+     "tags": [
+      "us",
+      "de-ba",
+      "bsr"
+     ]
+    }
+   }
+  },
+  {
+   "id": "warrior-preparation-center-einsiedlerhof",
+   "name": "Kaiserslautern-Einsiedlerhof: Warrior Preparation Center",
+   "host": {
+    "country": "DE"
+   },
+   "lat": 49.42867,
+   "lon": 7.65445,
+   "zoom": 17,
+   "continent": "europe",
+   "region": "germany",
+   "subregion": "Kaiserslautern",
+   "siteType": "foreign-base",
+   "status": "active",
+   "presences": [
+    {
+     "nation": "US",
+     "role": "stationing",
+     "via": "tag"
+    }
+   ],
+   "organisations": [],
+   "features": [],
+   "themes": [],
+   "activities": [],
+   "listedIn": [
+    "bsr"
+   ],
+   "sources": [],
+   "notes": [
+    "BSR entry: Einsiedlerhof Storage Annex"
+   ],
+   "origin": {
+    "url": "https://visualbases.org/warrior-preparation-center-einsiedlerhof/",
+    "lastmod": "2026-10-04",
+    "terms": {
+     "categories": [
+      "foreign-bases",
+      "europe",
+      "de"
+     ],
+     "tags": [
+      "us",
+      "de-rlp",
+      "reg_de-rlp-kl",
+      "bsr"
+     ]
+    }
+   }
+  }
+ ]
+}

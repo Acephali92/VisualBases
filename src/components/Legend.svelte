@@ -5,10 +5,10 @@
   let { compact = false }: { compact?: boolean } = $props();
 </script>
 
-<ul class="legend" class:compact aria-label={t('map.legend')}>
+<ul class={['legend', { compact }]} aria-label={t('map.legend')}>
   {#each LEGEND_GROUPS as g}
     <li>
-      <span class="dot" class:ring={g.id === 'aggregate'} style:background={GROUP_COLOR[g.id]}></span>
+      <span class={['dot', { ring: g.id === 'aggregate' }]} style:background={GROUP_COLOR[g.id]}></span>
       {g.label[i18n.lang]}
     </li>
   {/each}

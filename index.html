@@ -2,6 +2,10 @@
 <html lang="de">
   <head>
     <meta charset="UTF-8" />
+    <!-- Content-Security-Policy (GitHub Pages sends no headers): only the app's own scripts; external requests
+         go to the satellite tiles (EOX) and, when a search is submitted, Nominatim. Keep in sync with src/lib/map.ts
+         and src/lib/geocode.ts. Svelte sets style attributes, MapLibre runs its worker from a blob. -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://tiles.maps.eox.at https://nominatim.openstreetmap.org; worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>VisualBases – Fremde Militärbasen weltweit sichtbar gemacht</title>
     <meta name="description" content="Interaktiver Atlas: über 360 ausländische Militärbasen weltweit – mit Quellen, Hintergründen und Widerstand vor Ort. Open Data, ohne Tracking." />

@@ -30,8 +30,15 @@ const clone = (x) => (x === undefined ? undefined : JSON.parse(JSON.stringify(x)
 const sameItem = (a, b) => (a && typeof a === 'object' ? (a.nation ?? JSON.stringify(a)) === (b.nation ?? JSON.stringify(b)) : a === b);
 
 /**
+ * The record already says what the claim says – usually because visualbases.org has made the same
+ * correction. The result is right either way, so this is a warning (`claim-obsolete`), not an error:
+ * an error would stop the weekly import just when the source has improved.
+ */
+const obsolete = (msg) => Object.assign(new Error(`${msg} (claim obsolete?)`), { obsolete: true });
+
+/**
  * Apply one claim to a record (mutates it). Returns { from, to } or throws if the claim no longer fits
- * the data (e.g. the value to remove is gone because the source was corrected) – the validator reports that.
+ * the data – the validator reports that (an obsolete claim as a warning, see above).
  */
 export function applyClaim(b, c) {
   if (!CLAIM_FIELDS.includes(c.field)) throw new Error(`unknown field "${c.field}"`);
@@ -40,7 +47,7 @@ export function applyClaim(b, c) {
   if (c.field === 'position') {
     if (c.op !== 'set') throw new Error('position only supports "set"');
     const from = { lat: b.lat, lon: b.lon };
-    if (from.lat === c.value.lat && from.lon === c.value.lon) throw new Error('value is already set (claim obsolete?)');
+    if (from.lat === c.value.lat && from.lon === c.value.lon) throw obsolete('value is already set');
     b.lat = c.value.lat;
     b.lon = c.value.lon;
     b.positionPrecision = c.value.precision ?? (c.value.approx ? 'town' : 'reference');
@@ -51,7 +58,7 @@ export function applyClaim(b, c) {
     if (c.op !== 'set') throw new Error('presenceForm only supports "set"');
     const p = b.presences.find((x) => x.nation === c.value.nation);
     if (!p) throw new Error(`no presence of "${c.value.nation}" (claim obsolete or in the wrong order?)`);
-    if (p.form === c.value.form) throw new Error('value is already set (claim obsolete?)');
+    if (p.form === c.value.form) throw obsolete('value is already set');
     const from = { nation: p.nation, form: p.form ?? null };
     p.form = c.value.form;
     p.formVia = 'claim';
@@ -59,15 +66,15 @@ export function applyClaim(b, c) {
   }
   const from = clone(b[c.field]);
   if (c.op === 'set') {
-    if (JSON.stringify(stripVia(from)) === JSON.stringify(stripVia(c.value))) throw new Error('value is already set (claim obsolete?)');
+    if (JSON.stringify(stripVia(from)) === JSON.stringify(stripVia(c.value))) throw obsolete('value is already set');
     b[c.field] = c.field === 'presences' ? c.value.map((p) => ({ ...p, via: 'claim' })) : clone(c.value);
   } else if (c.op === 'add') {
     const list = (b[c.field] ??= []);
-    if (list.some((x) => sameItem(x, c.value))) throw new Error('value is already present (claim obsolete?)');
+    if (list.some((x) => sameItem(x, c.value))) throw obsolete('value is already present');
     list.push(c.field === 'presences' ? { ...c.value, via: 'claim' } : c.value);
   } else if (c.op === 'remove') {
     const list = b[c.field] ?? [];
-    if (!list.some((x) => sameItem(x, c.value))) throw new Error('value to remove is not present (claim obsolete?)');
+    if (!list.some((x) => sameItem(x, c.value))) throw obsolete('value to remove is not present');
     b[c.field] = list.filter((x) => !sameItem(x, c.value));
   } else throw new Error(`unknown op "${c.op}"`);
   return { from, to: clone(b[c.field]) };
@@ -184,7 +191,8 @@ const IMAGE_ORDER = { photo: 0, satellite: 1, map: 2, document: 3, logo: 4 };
 
 /**
  * @returns {{ bases: object[], problems: { rule: string, id: string, msg: string }[], notices: { rule: string, id: string, msg: string }[] }}
- * problems are errors (the data does not fit), notices are warnings (e.g. a claim whose source value has changed)
+ * problems are errors (the data does not fit), notices are warnings (e.g. a claim whose source value has changed,
+ * or one the source has caught up with)
  */
 export function resolveBases(input, { claims = [], research = [], corrections = {}, media = {}, wikimedia = {} } = {}) {
   const problems = [];
@@ -220,7 +228,8 @@ export function resolveBases(input, { claims = [], research = [], corrections = 
         if (c.field === 'siteType') b.basis.siteType = 'claim';
         if (c.field === 'status') b.basis.status = 'claim';
       } catch (e) {
-        problems.push({ rule: 'claim-apply', id: b.id, msg: `claim "${c.id}" cannot be applied: ${e.message}` });
+        if (e.obsolete) notices.push({ rule: 'claim-obsolete', id: b.id, msg: `claim "${c.id}" is not needed any more: ${e.message}` });
+        else problems.push({ rule: 'claim-apply', id: b.id, msg: `claim "${c.id}" cannot be applied: ${e.message}` });
       }
     }
 

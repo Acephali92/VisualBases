@@ -10,6 +10,7 @@ import sourceBases from '../../data/bases.json';
 import claimsFile from '../../data/claims.json';
 import researchSources from '../../data/research/sources.json';
 import corrections from '../../data/corrections.json';
+import frozenRecords from './fixtures/frozen-records.json';
 
 const US_ABROAD = [{ nation: 'US', role: 'stationing', via: 'tag', relation: 'foreign' }] as Base['presences'];
 const site = (id: string, lat: number, lon: number, p: Partial<Base> = {}) => resolved({ id, name: id, lat, lon, presences: US_ABROAD, ...p });
@@ -161,10 +162,15 @@ describe('real dataset (public/data/bases.json)', () => {
     // Verified independently (Vincenty/WGS84, separate classification code): buechel-nato-air-base is a
     // shared-base in DE with a foreign (US) presence, active, 43.34 km from the 56068 postcode centre;
     // next (as of 2026-11): frankfurt-hahn (civilian site, 51.4 km). The places behind rank 1 change when new
-    // posts appear on visualbases.org (e.g. Wiesbaden housing areas, 2026-12), so only rank 1 and the order are fixed.
+    // posts appear on visualbases.org (e.g. Wiesbaden housing areas, 2026-12).
+    // The reference runs on the Büchel record frozen on 2026-12-19, so that a moved or new post on
+    // visualbases.org cannot block the weekly data import; the live dataset is checked for the order only.
+    const frozen: Base[] = resolveBases(frozenRecords.records, { claims: claimsFile.claims, research: researchSources, corrections }).bases;
+    const ref = findNearest(frozen, { lat: 50.3533174, lon: 7.5949023 }).ranked.find((r) => r.base.id === 'buechel-nato-air-base')!;
+    expect(ref).toBeDefined();
+    expect(Math.abs(ref.km - 43.34)).toBeLessThan(0.25);
     const { ranked } = findNearest(all, { lat: 50.3533174, lon: 7.5949023 });
-    expect(ranked[0].base.id).toBe('buechel-nato-air-base');
-    expect(Math.abs(ranked[0].km - 43.34)).toBeLessThan(0.25);
+    expect(ranked.length).toBeGreaterThan(0);
     for (let i = 1; i < ranked.length; i++) expect(ranked[i].km).toBeGreaterThanOrEqual(ranked[i - 1].km);
   });
   it('regression: the old ranking put national sites first (Honolulu, Hong Kong, Minnesota)', () => {

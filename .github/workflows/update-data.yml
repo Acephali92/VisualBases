@@ -10,6 +10,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  issues: write # Fehlermeldung als Issue (siehe letzter Schritt)
 
 concurrency:
   group: data-update
@@ -20,15 +21,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
           cache: npm
       - run: npm ci
 
       # crawler cache: only pages changed on visualbases.org are downloaded again
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: .cache
           key: data-cache-${{ github.run_id }}
@@ -50,7 +51,7 @@ jobs:
           npm test
           npm run build
 
-      - uses: peter-evans/create-pull-request@v7
+      - uses: peter-evans/create-pull-request@22a9089034f40e5a961c8808d113e2c98fb63676 # v7.0.11
         with:
           branch: data-update
           delete-branch: true
@@ -65,3 +66,23 @@ jobs:
 
             Tests und Build sind im Workflow durchgelaufen. Bitte kurz durchsehen und zusammenführen.
           labels: daten
+
+      # Ein fehlgeschlagener Import erzeugt keinen Pull Request. Damit das nicht wochenlang unbemerkt
+      # bleibt (Audit 2026-12-19, K4), öffnet der Fehlschlag ein Issue; weitere Fehlschläge kommentieren es.
+      - name: Bei Fehler ein Issue öffnen
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title='Daten-Import fehlgeschlagen'
+          n=$(gh issue list --repo "$REPO" --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then
+            gh issue comment "$n" --repo "$REPO" --body "Erneut fehlgeschlagen: $RUN_URL"
+          else
+            gh issue create --repo "$REPO" --title "$title" --body "$(printf '%s\n\n%s\n\n%s' \
+              "Der Workflow „Daten aktualisieren“ ist fehlgeschlagen, es wurde kein Daten-PR erstellt: $RUN_URL" \
+              'Im Log den ersten fehlgeschlagenen Schritt ansehen. Meist ist es die Validierung (ein Fehler in `npm run data:report`) oder ein Test, der am Datenbestand hängt.' \
+              'Dieses Issue schließen, sobald der Import wieder durchläuft.')"
+          fi
