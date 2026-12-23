@@ -11,6 +11,10 @@ Offene Punkte aus dem [Audit 2026-12-19](audit-2026-12-19.md) (N1, N2 und die Le
 - **Tests hängen nicht mehr an einzelnen Einträgen von visualbases.org.** Die namentlich geprüften Beispiele (Argentia, Büchel, Lualualei, BA 188, Creech, Koblenz → Büchel …) laufen auf 24 Einträgen, die am 2026-12-19 eingefroren wurden (`src/lib/fixtures/frozen-records.json`), mit den echten Claims und Recherchen. Am Live-Bestand prüfen die Tests nur noch Regeln, die für jeden Bestand gelten müssen. Gegenprobe im Probelauf: geänderte Merkmale, Positionen und Status bei allen 24 Einträgen sowie von der Quelle selbst korrigierte Claims lassen alle Tests grün.
 - **Fehlgeschlagener Daten-Import öffnet ein Issue** („Daten-Import fehlgeschlagen“, weitere Fehlschläge kommentieren es). Der Import war vier Wochen lang unbemerkt gescheitert.
 
+### Behoben (nach dem Merge)
+- **Ein PR konnte den Deploy von `main` abbrechen.** Alle Läufe von „CI & Deploy“ teilten sich die Concurrency-Gruppe `pages` mit `cancel-in-progress`. Der Dependabot-PR, eine Minute nach dem Merge von #21 geöffnet, brach so den Produktions-Deploy ab. PR-Läufe brechen jetzt nur ältere Läufe desselben PRs ab; Deploys reihen sich ein.
+- **Dependabot schlägt nur noch Patch- und Minor-Updates vor.** Hauptversionen der Actions ändern Verhalten, das die PR-Prüfung nicht abdeckt (Recherche- und Daten-Workflow laufen nur planmäßig).
+
 ### Sicherheit
 - **Content-Security-Policy** als Meta-Tag (GitHub Pages sendet keine Header). In der App sind nur eigene Skripte erlaubt; Verbindungen gehen nur an die Satellitenkacheln (EOX) und an Nominatim. Auf den statischen Seiten (`b/`, `c/`, `404.html`) ist jedes Inline-Skript nur über seinen Hash erlaubt. Geprüft: Smoke-Test, Worker, Service Worker, Satellitenkacheln, Weiterleitung, Entwicklungsserver.
 - **GitHub Actions auf Commit-Hashes festgelegt**, mit Versionskommentar; Dependabot schlägt monatlich Updates vor (`.github/dependabot.yml`). Die Hashes sind dieselben Commits, auf die die bisherigen Tags zeigen.

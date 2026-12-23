@@ -11,9 +11,12 @@ permissions:
   pages: write
   id-token: write
 
+# PR checks only cancel older runs of the same PR. Deployments of main share the group "pages", queue up and are
+# never cancelled: with one shared group, a PR opened right after a merge (e.g. by Dependabot) used to cancel the
+# deployment (2026-12-22, merge of #21).
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: ${{ github.event_name == 'pull_request' && format('ci-{0}', github.ref) || 'pages' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   build:
