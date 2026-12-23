@@ -12,6 +12,7 @@
  * Images come from the project's own uploads on visualbases.org (permission granted by
  * the project's author) and from Wikimedia Commons (free licences, see data/wikimedia.json).
  */
+import { createHash } from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -56,7 +57,23 @@ export function classify(file, caption = '') {
   return { type: 'photo', credit: 'visualbases.org' };
 }
 
-const slugify = (s) => s.toLowerCase().replace(/\.[a-z0-9]+$/, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
+const slugify = (s) => s.toLowerCase().replace(/\.[a-z0-9]+$/, '').replace(/[^a-z0-9]+/g, '-').slice(0, 80).replace(/^-|-$/g, '');
+
+/**
+ * Output file name for an image URL. Wikimedia thumbnails (`…/thumb/…/<file>/1920px-<file>`)
+ * are named after the original file, because long names become `1920px-thumbnail.jpg`.
+ * Letters outside ASCII are lost in slugify, so names in other scripts shrink to nothing or
+ * to a shared prefix. Such names, and any name another URL already uses, get a short hash
+ * of the URL appended.
+ */
+export function mediaName(url, isTaken = () => false) {
+  const parts = url.split('?')[0].split('/');
+  const file = decodeURIComponent(parts.at(parts.includes('thumb') ? -2 : -1));
+  const slug = slugify(file);
+  if (slug && /^[\x00-\x7f]*$/.test(file) && !isTaken(slug)) return slug;
+  const hash = createHash('sha1').update(url).digest('hex').slice(0, 10);
+  return slug ? `${slug}-${hash}` : hash;
+}
 
 let limitedInARow = 0;
 /** after several rate-limited images in a row, stop downloading for this run (resume later) */
@@ -113,10 +130,18 @@ async function main() {
   for (const w of Object.values(wiki)) if (w?.url) jobs.set(w.url, { caption: w.title ?? '', type: 'photo', credit: w.credit, license: w.license, licenseUrl: w.licenseUrl, sourceUrl: w.page });
 
   let done = 0, skipped = 0;
+  // entries that share a file with another URL (older runs named all long Wikimedia
+  // thumbnails `1920px-thumbnail`) are rebuilt under their own names
+  const bySrc = Object.groupBy(Object.keys(media), (u) => media[u].src);
+  for (const urls of Object.values(bySrc)) if (urls.length > 1) for (const u of urls) delete media[u];
+  // names in use by other URLs; existing entries keep their file names
+  const owner = new Map(Object.entries(media).map(([u, m]) => [path.basename(m.src, '.webp'), u]));
   for (const [url, meta] of jobs) {
     const file = decodeURIComponent(url.split('/').pop().split('?')[0]);
-    const name = slugify(file);
-    const src = path.join(CACHE, file);
+    const name = media[url]
+      ? path.basename(media[url].src, '.webp')
+      : mediaName(url, (n) => owner.has(n) && owner.get(n) !== url);
+    const src = path.join(CACHE, `${name}${path.extname(file)}`);
     const full = path.join(OUT, `${name}.webp`);
     const thumb = path.join(OUT, `${name}-480.webp`);
     if (media[url] && (await fs.access(full).then(() => true, () => false))) { skipped++; continue; }
@@ -138,6 +163,7 @@ async function main() {
         license: meta.license, licenseUrl: meta.licenseUrl, sourceUrl: meta.sourceUrl ?? url,
         ...rightsOf(meta),
       };
+      owner.set(name, url);
       done++;
       if (done % 10 === 0) await fs.writeFile(path.join(ROOT, 'data/media.json'), JSON.stringify(media, null, 1) + '\n');
     } catch (e) {

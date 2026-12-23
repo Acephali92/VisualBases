@@ -3,7 +3,7 @@ import { SITE_TYPES, FEATURES } from './taxonomy';
 // @ts-expect-error – plain ESM build scripts without type declarations
 import { parseDate, parseNewsPage } from '../../scripts/import-news.mjs';
 // @ts-expect-error – plain ESM build scripts without type declarations
-import { classify } from '../../scripts/build-media.mjs';
+import { classify, mediaName } from '../../scripts/build-media.mjs';
 // @ts-expect-error – plain ESM build scripts without type declarations
 import { parseImages, toBase, parsePost, resolveCopiedCoordinates, refineCoordinates, typeRelations } from '../../scripts/import-visualbases.mjs';
 
@@ -29,6 +29,20 @@ describe('media import', () => {
     expect(classify('OSB_Ramstein_complete_13.png').type).toBe('map');
     expect(classify('campaign_Buchel.jpg').type).toBe('logo');
     expect(classify('2021-05-30_Stopp-Ramstein_Fahrradmarathon.jpeg').type).toBe('photo');
+  });
+  it('gives images with non-Latin names a unique file name', () => {
+    const cyr = 'https://upload.wikimedia.org/x/1024px-%D0%90%D1%8D%D1%80%D0%BE%D0%B4%D1%80%D0%BE%D0%BC.jpg';
+    const ar = 'https://upload.wikimedia.org/x/%D9%85%D8%A8%D9%86%D9%89_4.jpg';
+    expect(mediaName('https://visualbases.org/wp-content/uploads/GE_Ramstein_2021.png')).toBe('ge-ramstein-2021');
+    expect(mediaName(cyr)).toMatch(/^1024px-[0-9a-f]{10}$/);
+    expect(mediaName(ar)).toMatch(/^4-[0-9a-f]{10}$/);
+    expect(mediaName(cyr)).not.toBe(mediaName(cyr.replace('/x/', '/y/')));
+    // long Wikimedia names arrive as `1920px-thumbnail.jpg`; the original file name is used
+    const thumb = (f: string) => `https://upload.wikimedia.org/wikipedia/commons/thumb/0/0e/${f}/1920px-thumbnail.jpg`;
+    expect(mediaName(thumb('Camp_Shaheen_2011.jpg'))).toBe('camp-shaheen-2011');
+    expect(mediaName(thumb('Yokota_Air_Base_2013.jpg'))).toBe('yokota-air-base-2013');
+    // a name another URL already uses gets the hash as well
+    expect(mediaName('https://example.org/a/ramstein.jpg', (n: string) => n === 'ramstein')).toMatch(/^ramstein-[0-9a-f]{10}$/);
   });
   it('only keeps the project’s own uploads and full-size links', () => {
     const body = '<a href="https://visualbases.org/wp-content/uploads/GE_X_2021.png"><img src="https://visualbases.org/wp-content/uploads/GE_X_2021-150x150.png" /></a><figcaption>Google Earth 2021</figcaption>'
