@@ -21,19 +21,19 @@ Automatisch erzeugt von `scripts/validate-data.mjs` am 2026-12-24. Regeln: [DATA
 | Position ungeprüft (corrections.json) | 0 |
 | Position ungefähr | 14 |
 | Positionsgenauigkeit: Anlage / Referenzpunkt der Quelle / Ort / Region | 11 / 351 / 9 / 5 |
-| Korrekturen, deren Quellwert sich inzwischen geändert hat | 6 |
+| Korrekturen, deren Quellwert sich inzwischen geändert hat | 0 |
 | Position redaktionell bestätigt (corrections.json) / damit quittierte Geo-Warnungen | 17 / 12 |
 | Bilder: frei lizenziert / Google Earth / eigenes Archiv / ungeklärt (nicht veröffentlicht) | 176 / 65 / 8 / 30 (von 279) |
 | Meldungen | 81 |
 | **Fehler** (blockieren das Deployment) | **0** |
-| Warnungen (blockieren nicht) | 236 |
+| Warnungen (blockieren nicht) | 230 |
 
 ## Entwicklung seit 2026-12-19
 
 | Kennzahl | vorher | jetzt | Änderung |
 |---|---|---|---|
 | Fehler | 0 | 0 | ±0 |
-| Warnungen | 216 | 236 | +20 |
+| Warnungen | 216 | 230 | +14 |
 | mit geprüfter oder von visualbases.org genannter Quelle | 274 | 277 | +3 |
 | Belege gesucht | 91 | 99 | +8 |
 | Position unabhängig belegt | 137 | 136 | -1 |
@@ -288,15 +288,6 @@ Keine.
 - `i-solbiate-olona`: multiple-site-types
 - `sinjajevina-montenegro`: multiple-site-types
 - `rzeszow`: multiple-site-types
-
-### `claim-upstream-changed` (6)
-
-- `naval-comm-station-exmouth`: claim "holt-position": the source value has changed since the decision (expected {"lat":-21.8456,"lon":114.3}, now {"lat":-21.8164,"lon":114.16563})
-- `robertson-barracks`: claim "robertson-position": the source value has changed since the decision (expected {"lat":-12.3695,"lon":130.9323}, now {"lat":-12.445,"lon":130.97444})
-- `aruba`: claim "aruba-position": the source value has changed since the decision (expected {"lat":12.5894,"lon":-69.9654}, now {"lat":12.50363,"lon":-70.01266})
-- `money-island-south-chinese-sea`: claim "money-island-position": the source value has changed since the decision (expected {"lat":16.4907,"lon":111.5593}, now {"lat":16.44777,"lon":111.50975})
-- `muwaffaq-salti-air-base-al-azraq-jordan`: claim "muwaffaq-salti-position": the source value has changed since the decision (expected {"lat":31.8361,"lon":36.9645}, now {"lat":31.83417,"lon":36.78722})
-- `jungle-warfare-training-center`: claim "jwtc-position": the source value has changed since the decision (expected {"lat":26.7364,"lon":128.3976}, now {"lat":26.68897,"lon":128.22916})
 
 ### `issue-no-site-type` (6)
 
