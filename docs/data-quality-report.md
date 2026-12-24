@@ -1,66 +1,66 @@
 # Datenqualitätsbericht
 
-Automatisch erzeugt von `scripts/validate-data.mjs` am 2026-12-19. Regeln: [DATA-QUALITY.md](DATA-QUALITY.md).
+Automatisch erzeugt von `scripts/validate-data.mjs` am 2026-12-24. Regeln: [DATA-QUALITY.md](DATA-QUALITY.md).
 
 ## Überblick
 
 | Kennzahl | Wert |
 |---|---|
-| Standorte | 365 |
-| **Belegstufe** (mit Recherche): geprüft belegt / umstritten / nur Kontext / Quelle von visualbases.org / nur Wikipedia / ohne Beleg | 205 / 0 / 34 / 69 / 51 / 6 |
-| Belege gesucht (nur Kontext, nur Wikipedia, ohne Beleg) | 91 |
-| laut visualbases.org: mit eigener Quelle (außer Wikipedia) | 74 |
-| laut visualbases.org: nur Wikipedia | 218 |
-| laut visualbases.org: ohne jede Quelle | 73 |
+| Standorte | 376 |
+| **Belegstufe** (mit Recherche): geprüft belegt / umstritten / nur Kontext / Quelle von visualbases.org / nur Wikipedia / ohne Beleg | 205 / 0 / 34 / 72 / 57 / 8 |
+| Belege gesucht (nur Kontext, nur Wikipedia, ohne Beleg) | 99 |
+| laut visualbases.org: mit eigener Quelle (außer Wikipedia) | 77 |
+| laut visualbases.org: nur Wikipedia | 224 |
+| laut visualbases.org: ohne jede Quelle | 75 |
 | Standorte mit widersprochener Aussage (Recherche oder offener Vorschlag) | 2 |
 | auf visualbases.org als „Review“ markiert | 21 |
 | angewandte Korrekturen (claims.json) / offene Vorschläge | 96 / 1 |
-| Einträge mit Prüfhinweis | 83 |
+| Einträge mit Prüfhinweis | 87 |
 | Kontext-Standorte (eigenes Staatsgebiet) | 9 |
-| Präsenzen nach Art: fest / Rotation / Zugangsrecht / Übung / gemeinsam / historisch (davon abgeleitet) / geplant / nicht angegeben | 2 / 10 / 20 / 2 / 3 / 31 (31) / 3 / 287 |
+| Präsenzen nach Art: fest / Rotation / Zugangsrecht / Übung / gemeinsam / historisch (davon abgeleitet) / geplant / nicht angegeben | 2 / 10 / 20 / 2 / 3 / 31 (31) / 3 / 297 |
 | Position ungeprüft (corrections.json) | 0 |
 | Position ungefähr | 14 |
-| Positionsgenauigkeit: Anlage / Referenzpunkt der Quelle / Ort / Region | 11 / 340 / 9 / 5 |
-| Korrekturen, deren Quellwert sich inzwischen geändert hat | 0 |
+| Positionsgenauigkeit: Anlage / Referenzpunkt der Quelle / Ort / Region | 11 / 351 / 9 / 5 |
+| Korrekturen, deren Quellwert sich inzwischen geändert hat | 6 |
 | Position redaktionell bestätigt (corrections.json) / damit quittierte Geo-Warnungen | 17 / 12 |
-| Bilder: frei lizenziert / Google Earth / eigenes Archiv / ungeklärt (nicht veröffentlicht) | 61 / 65 / 8 / 30 (von 164) |
-| Meldungen | 78 |
+| Bilder: frei lizenziert / Google Earth / eigenes Archiv / ungeklärt (nicht veröffentlicht) | 176 / 65 / 8 / 30 (von 279) |
+| Meldungen | 81 |
 | **Fehler** (blockieren das Deployment) | **0** |
-| Warnungen (blockieren nicht) | 216 |
+| Warnungen (blockieren nicht) | 236 |
 
-## Entwicklung seit 2026-12-18
+## Entwicklung seit 2026-12-19
 
 | Kennzahl | vorher | jetzt | Änderung |
 |---|---|---|---|
 | Fehler | 0 | 0 | ±0 |
-| Warnungen | 200 | 216 | +16 |
-| mit geprüfter oder von visualbases.org genannter Quelle | 274 | 274 | ±0 |
-| Belege gesucht | 91 | 91 | ±0 |
-| Position unabhängig belegt | 118 | 137 | +19 |
-| Position ungefähr | 8 | 14 | +6 |
-| geografische Warnungen | 23 | 8 | -15 |
-| ungeklärte Dubletten | 1 | 0 | -1 |
+| Warnungen | 216 | 236 | +20 |
+| mit geprüfter oder von visualbases.org genannter Quelle | 274 | 277 | +3 |
+| Belege gesucht | 91 | 99 | +8 |
+| Position unabhängig belegt | 137 | 136 | -1 |
+| Position ungefähr | 14 | 14 | ±0 |
+| geografische Warnungen | 8 | 10 | +2 |
+| ungeklärte Dubletten | 0 | 0 | ±0 |
 | Standorte mit widersprochener Aussage | 2 | 2 | ±0 |
 | offene Vorschläge | 1 | 1 | ±0 |
-| angewandte Korrekturen | 87 | 96 | +9 |
+| angewandte Korrekturen | 96 | 96 | ±0 |
 
 ## Geografie
 
 | Kennzahl | Wert |
 |---|---|
-| Standorte mit Koordinate | 365 |
-| Position unabhängig belegt (mind. ein Beleg) | 137 |
+| Standorte mit Koordinate | 376 |
+| Position unabhängig belegt (mind. ein Beleg) | 136 |
 | … durch angenommene Positionskorrektur (claims.json) | 15 |
 | … durch geprüfte Quelle zur Lage (sources.json) | 1 |
 | … redaktionell bestätigt (corrections.json) | 17 |
-| … OpenStreetMap: Militärgelände ≤ 1 km an der aktuellen Position | 110 |
-| Position ohne unabhängigen Beleg (nur Kartenlink der Quelle) | 228 |
-| Genauigkeit: Anlage / Referenzpunkt der Quelle / Ort / Region | 11 / 340 / 9 / 5 |
+| … OpenStreetMap: Militärgelände ≤ 1 km an der aktuellen Position | 109 |
+| Position ohne unabhängigen Beleg (nur Kartenlink der Quelle) | 240 |
+| Genauigkeit: Anlage / Referenzpunkt der Quelle / Ort / Region | 11 / 351 / 9 / 5 |
 | Koordinate außerhalb des Gastlands (`coords-country`) | 0 |
 | in umstrittenem Gebiet / auf See (`coords-country-disputed`, `coords-offshore`) | 0 / 0 |
 | ungeklärte Dubletten (`duplicate-position-facility`, `duplicate-name-near`) | 0 |
 | Abweichung von Wikidata / kein Militärgelände in OSM | 0 / 1 |
-| OSM-Prüfung veraltet (Position seither geändert) | 7 |
+| OSM-Prüfung veraltet (Position seither geändert) | 9 |
 | quittierte Geo-Warnungen (corrections.json, `confirmed`) | 12 |
 
 ## Fehler
@@ -69,7 +69,7 @@ Keine.
 
 ## Warnungen
 
-### `sources-wikipedia-only` (51)
+### `sources-wikipedia-only` (57)
 
 - `al-minhad-ab`: only Wikipedia as source
 - `herat-unnamed`: only Wikipedia as source
@@ -90,6 +90,12 @@ Keine.
 - `jsdf-base-djibouti`: only Wikipedia as source
 - `boufarik-base`: only Wikipedia as source
 - `nurmsi-airfield-estonia`: only Wikipedia as source
+- `uk-cawdor-barracks`: only Wikipedia as source
+- `uk-coulport`: only Wikipedia as source
+- `uk-northwood-headquarters-london`: only Wikipedia as source
+- `uk-raf-lossiemouth`: only Wikipedia as source
+- `uk-raf-cambridgeshire`: only Wikipedia as source
+- `uk-yeovilton-somerset`: only Wikipedia as source
 - `lugar-research-center-georgia`: only Wikipedia as source
 - `camp-century-greenland`: only Wikipedia as source
 - `guam-naval-base`: only Wikipedia as source
@@ -105,13 +111,7 @@ Keine.
 - `camp-kim-yongsan`: only Wikipedia as source
 - `siauliai-lithuania`: only Wikipedia as source
 - `inezgane-airport`: only Wikipedia as source
-- `krivolak-training-area`: only Wikipedia as source
-- `bamako-mali`: only Wikipedia as source
-- `windhoek-namibia`: only Wikipedia as source
-- `dirkou-ab-niger`: only Wikipedia as source
-- `ajf-brunssum`: only Wikipedia as source
-- `masirah-ab`: only Wikipedia as source
-- … und 11 weitere
+- … und 17 weitere
 
 ### `media-rights-unclear` (30)
 
@@ -175,7 +175,7 @@ Keine.
 - `fort-lamy-ab-djamena`: site-type-from-status
 - `johnston-atoll`: site-type-from-status
 
-### `issue-nation-missing` (25)
+### `issue-nation-missing` (26)
 
 - `kucova-albania`: nation-missing
 - `bdf-glen-valley-botswana`: nation-missing
@@ -188,6 +188,7 @@ Keine.
 - `oberlausitz-training-area`: nation-missing
 - `marinestutzpunkt-hohe-dune-rostock`: nation-missing
 - `wilhelmsburg-barracks-ulm`: nation-missing
+- `uk-coulport`: nation-missing
 - `raf-digby`: nation-missing
 - `camp-ayanganna`: nation-missing
 - `namfi-souda-bay`: nation-missing
@@ -244,6 +245,29 @@ Keine.
 - `secon-thomas-shoal`: approximate position (precision "region", set by a position claim)
 - `vieques-island-training-area`: approximate position (precision "region", confirmed in corrections.json)
 
+### `position-check-stale` (9)
+
+- `camp-shaheen-camp-mike-spann`: OSM check refers to a position 3.1 km away – run scripts/research/osm-check.mjs again
+- `naval-comm-station-exmouth`: OSM check refers to a position 14.3 km away – run scripts/research/osm-check.mjs again
+- `robertson-barracks`: OSM check refers to a position 8.9 km away – run scripts/research/osm-check.mjs again
+- `aruba`: OSM check refers to a position 11.1 km away – run scripts/research/osm-check.mjs again
+- `ouagadougou`: OSM check refers to a position 7.9 km away – run scripts/research/osm-check.mjs again
+- `bezmer-air-base`: OSM check refers to a position 5.4 km away – run scripts/research/osm-check.mjs again
+- `money-island-south-chinese-sea`: OSM check refers to a position 7.3 km away – run scripts/research/osm-check.mjs again
+- `bergen-training-area`: OSM check refers to a position 3.4 km away – run scripts/research/osm-check.mjs again
+- `munster-training-area`: OSM check refers to a position 5.3 km away – run scripts/research/osm-check.mjs again
+
+### `sources-none` (8)
+
+- `eichbuck-illesheim`: no source at all
+- `radio-relay-site-rummelsberg`: no source at all
+- `de-wiesbaden-aukamm-housing-area`: no source at all
+- `de-wiesbaden-hainerberg-housing-area`: no source at all
+- `vicenza-padova`: no source at all
+- `deblin-irena-air-base`: no source at all
+- `nadarzyce-air-base`: no source at all
+- `unnamed-syria-airfield`: no source at all
+
 ### `coords-precision` (8)
 
 - `herat-unnamed`: low precision (34.2034, 62.25)
@@ -255,18 +279,9 @@ Keine.
 - `kadena-ammunition-okinawa`: low precision (26.3989, 127.81)
 - `ramsund-naval-station`: low precision (68.46, 16.5371)
 
-### `position-check-stale` (7)
+### `issue-multiple-site-types` (7)
 
-- `camp-shaheen-camp-mike-spann`: OSM check refers to a position 3.1 km away – run scripts/research/osm-check.mjs again
-- `naval-comm-station-exmouth`: OSM check refers to a position 14.3 km away – run scripts/research/osm-check.mjs again
-- `robertson-barracks`: OSM check refers to a position 8.9 km away – run scripts/research/osm-check.mjs again
-- `aruba`: OSM check refers to a position 11.1 km away – run scripts/research/osm-check.mjs again
-- `ouagadougou`: OSM check refers to a position 7.9 km away – run scripts/research/osm-check.mjs again
-- `bezmer-air-base`: OSM check refers to a position 5.4 km away – run scripts/research/osm-check.mjs again
-- `money-island-south-chinese-sea`: OSM check refers to a position 7.3 km away – run scripts/research/osm-check.mjs again
-
-### `issue-multiple-site-types` (6)
-
+- `au-cocos-islands`: multiple-site-types
 - `deu-bellheim`: multiple-site-types
 - `satcom-landstuhl`: multiple-site-types
 - `sennelager`: multiple-site-types
@@ -274,14 +289,23 @@ Keine.
 - `sinjajevina-montenegro`: multiple-site-types
 - `rzeszow`: multiple-site-types
 
-### `sources-none` (6)
+### `claim-upstream-changed` (6)
 
-- `eichbuck-illesheim`: no source at all
-- `radio-relay-site-rummelsberg`: no source at all
-- `vicenza-padova`: no source at all
-- `deblin-irena-air-base`: no source at all
-- `nadarzyce-air-base`: no source at all
-- `unnamed-syria-airfield`: no source at all
+- `naval-comm-station-exmouth`: claim "holt-position": the source value has changed since the decision (expected {"lat":-21.8456,"lon":114.3}, now {"lat":-21.8164,"lon":114.16563})
+- `robertson-barracks`: claim "robertson-position": the source value has changed since the decision (expected {"lat":-12.3695,"lon":130.9323}, now {"lat":-12.445,"lon":130.97444})
+- `aruba`: claim "aruba-position": the source value has changed since the decision (expected {"lat":12.5894,"lon":-69.9654}, now {"lat":12.50363,"lon":-70.01266})
+- `money-island-south-chinese-sea`: claim "money-island-position": the source value has changed since the decision (expected {"lat":16.4907,"lon":111.5593}, now {"lat":16.44777,"lon":111.50975})
+- `muwaffaq-salti-air-base-al-azraq-jordan`: claim "muwaffaq-salti-position": the source value has changed since the decision (expected {"lat":31.8361,"lon":36.9645}, now {"lat":31.83417,"lon":36.78722})
+- `jungle-warfare-training-center`: claim "jwtc-position": the source value has changed since the decision (expected {"lat":26.7364,"lon":128.3976}, now {"lat":26.68897,"lon":128.22916})
+
+### `issue-no-site-type` (6)
+
+- `gitmo-guantanamo-bay`: no-site-type
+- `de-wiesbaden-aukamm-housing-area`: no-site-type
+- `de-wiesbaden-hainerberg-housing-area`: no-site-type
+- `white-beach-okinawa`: no-site-type
+- `jpn-yonaguni`: no-site-type
+- `marshall-islands`: no-site-type
 
 ### `news-date-vague` (6)
 
@@ -300,13 +324,6 @@ Keine.
 - `johnston-atoll`: continent-check
 - `naval-radio-transmitter-lualualei`: continent-check
 
-### `issue-no-site-type` (4)
-
-- `gitmo-guantanamo-bay`: no-site-type
-- `white-beach-okinawa`: no-site-type
-- `jpn-yonaguni`: no-site-type
-- `marshall-islands`: no-site-type
-
 ### `issue-foreign-without-foreign-presence` (3)
 
 - `pratas-islands-south-china-sea`: foreign-without-foreign-presence
@@ -323,7 +340,7 @@ Keine.
 
 ### `duplicate-position-reviewed` (1)
 
-- `de-kl-warrior-preparation-center`: same position as warrior-preparation-center-einsiedlerhof (194 m) – de-kl-warrior-preparation-center is marked as duplicate entry in claims.json
+- `warrior-preparation-center-einsiedlerhof`: same position as de-kl-warrior-preparation-center (194 m) – de-kl-warrior-preparation-center is marked as duplicate entry in claims.json
 
 ### `position-osm-none` (1)
 
