@@ -1,6 +1,6 @@
 # Datenqualitätsbericht
 
-Automatisch erzeugt von `scripts/validate-data.mjs` am 2026-12-24. Regeln: [DATA-QUALITY.md](DATA-QUALITY.md).
+Automatisch erzeugt von `scripts/validate-data.mjs` am 2026-12-25. Regeln: [DATA-QUALITY.md](DATA-QUALITY.md).
 
 ## Überblick
 
@@ -26,19 +26,19 @@ Automatisch erzeugt von `scripts/validate-data.mjs` am 2026-12-24. Regeln: [DATA
 | Bilder: frei lizenziert / Google Earth / eigenes Archiv / ungeklärt (nicht veröffentlicht) | 176 / 65 / 8 / 30 (von 279) |
 | Meldungen | 81 |
 | **Fehler** (blockieren das Deployment) | **0** |
-| Warnungen (blockieren nicht) | 230 |
+| Warnungen (blockieren nicht) | 222 |
 
-## Entwicklung seit 2026-12-19
+## Entwicklung seit 2026-12-24
 
 | Kennzahl | vorher | jetzt | Änderung |
 |---|---|---|---|
 | Fehler | 0 | 0 | ±0 |
-| Warnungen | 216 | 230 | +14 |
-| mit geprüfter oder von visualbases.org genannter Quelle | 274 | 277 | +3 |
-| Belege gesucht | 91 | 99 | +8 |
-| Position unabhängig belegt | 137 | 136 | -1 |
+| Warnungen | 230 | 222 | -8 |
+| mit geprüfter oder von visualbases.org genannter Quelle | 277 | 277 | ±0 |
+| Belege gesucht | 99 | 99 | ±0 |
+| Position unabhängig belegt | 136 | 174 | +38 |
 | Position ungefähr | 14 | 14 | ±0 |
-| geografische Warnungen | 8 | 10 | +2 |
+| geografische Warnungen | 10 | 2 | -8 |
 | ungeklärte Dubletten | 0 | 0 | ±0 |
 | Standorte mit widersprochener Aussage | 2 | 2 | ±0 |
 | offene Vorschläge | 1 | 1 | ±0 |
@@ -49,18 +49,18 @@ Automatisch erzeugt von `scripts/validate-data.mjs` am 2026-12-24. Regeln: [DATA
 | Kennzahl | Wert |
 |---|---|
 | Standorte mit Koordinate | 376 |
-| Position unabhängig belegt (mind. ein Beleg) | 136 |
+| Position unabhängig belegt (mind. ein Beleg) | 174 |
 | … durch angenommene Positionskorrektur (claims.json) | 15 |
 | … durch geprüfte Quelle zur Lage (sources.json) | 1 |
 | … redaktionell bestätigt (corrections.json) | 17 |
-| … OpenStreetMap: Militärgelände ≤ 1 km an der aktuellen Position | 109 |
-| Position ohne unabhängigen Beleg (nur Kartenlink der Quelle) | 240 |
+| … OpenStreetMap: Militärgelände ≤ 1 km an der aktuellen Position | 155 |
+| Position ohne unabhängigen Beleg (nur Kartenlink der Quelle) | 202 |
 | Genauigkeit: Anlage / Referenzpunkt der Quelle / Ort / Region | 11 / 351 / 9 / 5 |
 | Koordinate außerhalb des Gastlands (`coords-country`) | 0 |
 | in umstrittenem Gebiet / auf See (`coords-country-disputed`, `coords-offshore`) | 0 / 0 |
 | ungeklärte Dubletten (`duplicate-position-facility`, `duplicate-name-near`) | 0 |
-| Abweichung von Wikidata / kein Militärgelände in OSM | 0 / 1 |
-| OSM-Prüfung veraltet (Position seither geändert) | 9 |
+| Abweichung von Wikidata / kein Militärgelände in OSM | 0 / 2 |
+| OSM-Prüfung veraltet (Position seither geändert) | 0 |
 | quittierte Geo-Warnungen (corrections.json, `confirmed`) | 12 |
 
 ## Fehler
@@ -245,18 +245,6 @@ Keine.
 - `secon-thomas-shoal`: approximate position (precision "region", set by a position claim)
 - `vieques-island-training-area`: approximate position (precision "region", confirmed in corrections.json)
 
-### `position-check-stale` (9)
-
-- `camp-shaheen-camp-mike-spann`: OSM check refers to a position 3.1 km away – run scripts/research/osm-check.mjs again
-- `naval-comm-station-exmouth`: OSM check refers to a position 14.3 km away – run scripts/research/osm-check.mjs again
-- `robertson-barracks`: OSM check refers to a position 8.9 km away – run scripts/research/osm-check.mjs again
-- `aruba`: OSM check refers to a position 11.1 km away – run scripts/research/osm-check.mjs again
-- `ouagadougou`: OSM check refers to a position 7.9 km away – run scripts/research/osm-check.mjs again
-- `bezmer-air-base`: OSM check refers to a position 5.4 km away – run scripts/research/osm-check.mjs again
-- `money-island-south-chinese-sea`: OSM check refers to a position 7.3 km away – run scripts/research/osm-check.mjs again
-- `bergen-training-area`: OSM check refers to a position 3.4 km away – run scripts/research/osm-check.mjs again
-- `munster-training-area`: OSM check refers to a position 5.3 km away – run scripts/research/osm-check.mjs again
-
 ### `sources-none` (8)
 
 - `eichbuck-illesheim`: no source at all
@@ -321,6 +309,11 @@ Keine.
 - `money-island-south-chinese-sea`: foreign-without-foreign-presence
 - `pattle-island`: foreign-without-foreign-presence
 
+### `position-osm-none` (2)
+
+- `au-cocos-islands`: OpenStreetMap shows no military area or aerodrome within 3 km
+- `darmstadt-training-center`: OpenStreetMap shows no military area or aerodrome within 3 km
+
 ### `issue-duplicate-entry` (1)
 
 - `de-kl-warrior-preparation-center`: duplicate-entry
@@ -332,8 +325,4 @@ Keine.
 ### `duplicate-position-reviewed` (1)
 
 - `warrior-preparation-center-einsiedlerhof`: same position as de-kl-warrior-preparation-center (194 m) – de-kl-warrior-preparation-center is marked as duplicate entry in claims.json
-
-### `position-osm-none` (1)
-
-- `darmstadt-training-center`: OpenStreetMap shows no military area or aerodrome within 3 km
 
