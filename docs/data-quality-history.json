@@ -45,5 +45,20 @@
   "disputed": 2,
   "proposals": 1,
   "corrections": 96
+ },
+ {
+  "date": "2026-12-24",
+  "errors": 0,
+  "warnings": 230,
+  "bases": 376,
+  "sourced": 277,
+  "sourceWanted": 99,
+  "positionEvidence": 136,
+  "approximate": 14,
+  "geoWarnings": 10,
+  "unresolvedDuplicates": 0,
+  "disputed": 2,
+  "proposals": 1,
+  "corrections": 96
  }
 ]

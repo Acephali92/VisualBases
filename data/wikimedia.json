@@ -1047,5 +1047,46 @@
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
   "page": "https://commons.wikimedia.org/wiki/File:Amerikanische_Milit%C3%A4rst%C3%BCtzpunkte_in_S%C3%BCdamerika.png"
  },
- "dakar-senegal": null
+ "dakar-senegal": null,
+ "uk-cawdor-barracks": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Brawdy_Airfield%2C_Brawdy%2C_Pembrokeshire_-_geograph.org.uk_-_477566.jpg",
+  "title": "Brawdy Airfield, Brawdy, Pembrokeshire - geograph.org.uk - 477566",
+  "credit": "Robin Lucas",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Brawdy_Airfield,_Brawdy,_Pembrokeshire_-_geograph.org.uk_-_477566.jpg"
+ },
+ "uk-coulport": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/2/20/RNAD_Coulport.jpg",
+  "title": "RNAD Coulport",
+  "credit": "\"Ofog direktaktion för fred\"",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:RNAD_Coulport.jpg"
+ },
+ "uk-devonport-plymouth": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/15/Devonport.jpg",
+  "title": "Devonport",
+  "credit": "Tony Atkin",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Devonport.jpg"
+ },
+ "uk-northwood-headquarters-london": null,
+ "uk-raf-lossiemouth": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Eurofighter_Typhoon%2C_ZK312_%2819451923880%29.jpg",
+  "title": "Eurofighter Typhoon, ZK312 (19451923880)",
+  "credit": "Mark Harkin",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Eurofighter_Typhoon,_ZK312_(19451923880).jpg"
+ },
+ "uk-raf-cambridgeshire": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/78/Entrance_to_RAF_Wyton_-_geograph.org.uk_-_262207.jpg",
+  "title": "Entrance to RAF Wyton - geograph.org.uk - 262207",
+  "credit": "Gordon Brown",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "page": "https://commons.wikimedia.org/wiki/File:Entrance_to_RAF_Wyton_-_geograph.org.uk_-_262207.jpg"
+ }
 }

@@ -688,6 +688,73 @@
   }
  },
  {
+  "id": "au-cocos-islands",
+  "name": "Cocos Islands",
+  "host": {
+   "country": "AU"
+  },
+  "lat": -12.1599,
+  "lon": 96.8585,
+  "zoom": 13,
+  "continent": "oceania",
+  "region": "oceania",
+  "siteType": "foreign-base",
+  "status": "active",
+  "presences": [
+   {
+    "nation": "US",
+    "role": "stationing",
+    "via": "tag"
+   }
+  ],
+  "organisations": [],
+  "features": [
+   "airfield",
+   "telecom-station"
+  ],
+  "themes": [],
+  "activities": [],
+  "listedIn": [],
+  "sources": [
+   {
+    "url": "https://wikimapia.org/40858976/ASD-Cocos-Islands-Signals-Intelligence-Station",
+    "label": "wikimapia.org"
+   },
+   {
+    "url": "https://www.manova.news/artikel/geheimer-militarstutzpunkt",
+    "label": "Mainova.news (Nov. 28. 2026)"
+   }
+  ],
+  "wikipedia": {
+   "en": "https://en.wikipedia.org/wiki/Cocos_(Keeling)_Islands"
+  },
+  "notes": [
+   "Cocos Islands Signals Intelligence Station",
+   "Mainova.news (Nov. 28. 2026)",
+   "Australiens Kokosinseln (Keelinginseln) werden auf eine bedeutende neue Rolle in einem künftigen militärischen Konflikt der USA mit China vorbereitet, wie aus australischen und US-amerikanischen Militärplänen hervorgeht. Der Standort wurde noch nicht öffentlich als neuer US-Militärstützpunkt bekanntgegeben. Stattdessen schreiten die militärischen Bauarbeiten voran, getarnt durch separate australische Bauprojekte, Ausschreibungen des US-Militärs, Vereinbarungen zur Stationierung von Bündnisstreitkräften und kommerzielle Hafeninfrastruktur. Der US-Militärplan für die Inseln wurde der Öffentli…"
+  ],
+  "origin": {
+   "url": "https://visualbases.org/au-cocos-islands/",
+   "lastmod": "2026-11-30",
+   "updates": [
+    2026
+   ],
+   "terms": {
+    "categories": [
+     "foreign-bases",
+     "extra-facility",
+     "airfield",
+     "telecommunications",
+     "australia"
+    ],
+    "tags": [
+     "update-2026",
+     "us"
+    ]
+   }
+  }
+ },
+ {
   "id": "darwin-raaf-base",
   "name": "Darwin RAAF Base",
   "host": {
@@ -877,9 +944,10 @@
   "host": {
    "country": "AU"
   },
-  "lat": -21.8456,
-  "lon": 114.3,
+  "lat": -21.8164,
+  "lon": 114.16563,
   "zoom": 11,
+  "positionFrom": "text",
   "continent": "oceania",
   "region": "oceania",
   "siteType": "foreign-base",
@@ -932,9 +1000,10 @@
   "host": {
    "country": "AU"
   },
-  "lat": -12.3695,
-  "lon": 130.9323,
+  "lat": -12.445,
+  "lon": 130.97444,
   "zoom": 11,
+  "positionFrom": "text",
   "continent": "oceania",
   "region": "oceania",
   "siteType": "foreign-base",
@@ -1082,9 +1151,10 @@
    "country": "NL",
    "territory": "AW"
   },
-  "lat": 12.5894,
-  "lon": -69.9654,
+  "lat": 12.50363,
+  "lon": -70.01266,
   "zoom": 11,
+  "positionFrom": "text",
   "continent": "america",
   "region": "caribbean",
   "siteType": "civilian-site",
@@ -2275,9 +2345,10 @@
   "host": {
    "country": "CN"
   },
-  "lat": 16.4907,
-  "lon": 111.5593,
+  "lat": 16.44777,
+  "lon": 111.50975,
   "zoom": 11,
+  "positionFrom": "text",
   "continent": "asia",
   "region": "pacific",
   "siteType": "foreign-base",
@@ -3946,9 +4017,10 @@
   "host": {
    "country": "DE"
   },
-  "lat": 52.8285,
-  "lon": 9.8599,
+  "lat": 52.8258,
+  "lon": 9.80878,
   "zoom": 11,
+  "positionFrom": "google-earth",
   "continent": "europe",
   "region": "germany",
   "siteType": "host-base-foreign-use",
@@ -5171,62 +5243,6 @@
   }
  },
  {
-  "id": "de-kl-warrior-preparation-center",
-  "name": "Kaiserslautern-Einsiedlehof: Warrior Preparation Center",
-  "host": {
-   "country": "DE"
-  },
-  "lat": 49.42907,
-  "lon": 7.65706,
-  "zoom": 19,
-  "continent": "europe",
-  "region": "germany",
-  "subregion": "Kaiserslautern",
-  "siteType": "special-facility",
-  "status": "active",
-  "presences": [
-   {
-    "nation": "US",
-    "role": "stationing",
-    "via": "tag"
-   }
-  ],
-  "organisations": [],
-  "features": [
-   "depot"
-  ],
-  "themes": [],
-  "activities": [],
-  "listedIn": [],
-  "sources": [],
-  "notes": [
-   "Belongs to: Ramstein Air Base"
-  ],
-  "origin": {
-   "url": "https://visualbases.org/de-kl-warrior-preparation-center/",
-   "lastmod": "2026-10-18",
-   "terms": {
-    "categories": [
-     "extra-facility",
-     "depot",
-     "europe",
-     "de"
-    ],
-    "tags": [
-     "us",
-     "de-rlp",
-     "reg_de-rlp-kl"
-    ]
-   }
-  },
-  "relations": [
-   {
-    "type": "part-of",
-    "id": "ramstein-air-base"
-   }
-  ]
- },
- {
   "id": "warrior-preparation-center-einsiedlerhof",
   "name": "Kaiserslautern-Einsiedlerhof: Warrior Preparation Center",
   "host": {
@@ -5275,6 +5291,62 @@
     ]
    }
   }
+ },
+ {
+  "id": "de-kl-warrior-preparation-center",
+  "name": "Kaiserslautern-Einsiedlerhof: Warrior Preparation Center",
+  "host": {
+   "country": "DE"
+  },
+  "lat": 49.42907,
+  "lon": 7.65706,
+  "zoom": 19,
+  "continent": "europe",
+  "region": "germany",
+  "subregion": "Kaiserslautern",
+  "siteType": "special-facility",
+  "status": "active",
+  "presences": [
+   {
+    "nation": "US",
+    "role": "stationing",
+    "via": "tag"
+   }
+  ],
+  "organisations": [],
+  "features": [
+   "depot"
+  ],
+  "themes": [],
+  "activities": [],
+  "listedIn": [],
+  "sources": [],
+  "notes": [
+   "Belongs to: Ramstein Air Base"
+  ],
+  "origin": {
+   "url": "https://visualbases.org/de-kl-warrior-preparation-center/",
+   "lastmod": "2026-11-10",
+   "terms": {
+    "categories": [
+     "extra-facility",
+     "depot",
+     "europe",
+     "de"
+    ],
+    "tags": [
+     "us",
+     "de-rlp",
+     "reg_de-rlp-kl"
+    ]
+   }
+  },
+  "relations": [
+   {
+    "type": "part-of",
+    "id": "ramstein-air-base"
+   }
+  ]
  },
  {
   "id": "kapaun-air-station-kaiserslautern",
@@ -6136,9 +6208,10 @@
   "host": {
    "country": "DE"
   },
-  "lat": 52.9978,
-  "lon": 10.1297,
+  "lat": 53.04392,
+  "lon": 10.11117,
   "zoom": 11,
+  "positionFrom": "google-earth",
   "continent": "europe",
   "region": "germany",
   "siteType": "host-base-foreign-use",
@@ -7695,6 +7768,116 @@
   }
  },
  {
+  "id": "de-wiesbaden-aukamm-housing-area",
+  "name": "Wiesbaden Aukamm Housing Area",
+  "host": {
+   "country": "DE"
+  },
+  "lat": 50.0921,
+  "lon": 8.2772,
+  "zoom": 15,
+  "continent": "europe",
+  "region": "germany",
+  "subregion": "Hessen",
+  "siteType": "unspecified",
+  "status": "active",
+  "presences": [
+   {
+    "nation": "US",
+    "role": "stationing",
+    "via": "tag"
+   }
+  ],
+  "organisations": [],
+  "features": [],
+  "themes": [],
+  "activities": [],
+  "listedIn": [],
+  "sources": [],
+  "notes": [
+   "Belongs to: Wiesbaden Military Community / U.S. Army Garrison Wiesbaden"
+  ],
+  "origin": {
+   "url": "https://visualbases.org/de-wiesbaden-aukamm-housing-area/",
+   "lastmod": "2026-12-01",
+   "updates": [
+    2026
+   ],
+   "terms": {
+    "categories": [
+     "europe",
+     "de"
+    ],
+    "tags": [
+     "update-2026",
+     "us",
+     "de-he"
+    ]
+   }
+  },
+  "relations": [
+   {
+    "type": "member-of",
+    "id": "wiesbaden-military-community"
+   }
+  ]
+ },
+ {
+  "id": "de-wiesbaden-hainerberg-housing-area",
+  "name": "Wiesbaden Hainerberg Housing Area",
+  "host": {
+   "country": "DE"
+  },
+  "lat": 50.072,
+  "lon": 8.2676,
+  "zoom": 15,
+  "continent": "europe",
+  "region": "germany",
+  "subregion": "Hessen",
+  "siteType": "unspecified",
+  "status": "active",
+  "presences": [
+   {
+    "nation": "US",
+    "role": "stationing",
+    "via": "tag"
+   }
+  ],
+  "organisations": [],
+  "features": [],
+  "themes": [],
+  "activities": [],
+  "listedIn": [],
+  "sources": [],
+  "notes": [
+   "Belongs to: Wiesbaden Military Community / U.S. Army Garrison Wiesbaden"
+  ],
+  "origin": {
+   "url": "https://visualbases.org/de-wiesbaden-hainerberg-housing-area/",
+   "lastmod": "2026-12-01",
+   "updates": [
+    2026
+   ],
+   "terms": {
+    "categories": [
+     "europe",
+     "de"
+    ],
+    "tags": [
+     "update-2026",
+     "us",
+     "de-he"
+    ]
+   }
+  },
+  "relations": [
+   {
+    "type": "member-of",
+    "id": "wiesbaden-military-community"
+   }
+  ]
+ },
+ {
   "id": "deu-wiesbaden-mainz-kastel",
   "name": "Wiesbaden Mainz-Kastel Storage Station",
   "host": {
@@ -7733,11 +7916,15 @@
    "de": "https://de.wikipedia.org/wiki/US-Heeresgarnison_Wiesbaden"
   },
   "notes": [
-   "Location of: Multi-Domain Task Force (MDTF) and 56th Artillery Command"
+   "Location of: Multi-Domain Task Force (MDTF) and 56th Artillery Command",
+   "Das Areal ist 25 ha groß. Die „Storage Station“ im Wiesbadener Vorort Mainz-Kastel, mitten im Wohngebiet, sollte vor ca. 10 Jahen aufgegeben werden. Die Stadt hatte daraufhin eine zivile Nachnutzung im Flächennutzungsplan festgelgt. Dann folgte ja die Kehrtwende und seit 2021, also vor Begin des Krieges von Russland, wurden die 2.MDTF und das 56. Artilleriekommando zur Steuerung der zur Stationierung in Deutschland vorgesehenen weitreichenden US-Mittelstreckenraketen stationiert. Inzwischen ist dieses Kommando in die MDTF integriert worden.",
+   "Ein mehrere hundert Millionen teurer Ausbau des Geländes ist vorgesehen.",
+   "Von hier aus und dem NATO-Unterstützungskommando für die Ukraine in der Clay-Kaserne, Wiesbaden-Erbenheim, werden Kriegseinsätze gegen Russland geplant und gesteuert. Die NYT hatte hierüber bereits am 29.3.2025 berichtet. Nun ist dort seit ein paar Wochen dort eine neue Einheit stationiert, die EFDI (Eastern Flank Deterence Initiative). Hier sollen mit KI Hightech Waffen, wie etwas Drohnen, entwickelt und getestet werden. Bei NATO-Manövern war die Clay-Kaserne eine wichtige Kommandozentrale.",
+   "(Quelle: G.S. – 24.11.26)"
   ],
   "origin": {
    "url": "https://visualbases.org/deu-wiesbaden-mainz-kastel/",
-   "lastmod": "2026-09-21",
+   "lastmod": "2026-11-25",
    "terms": {
     "categories": [
      "foreign-bases",
@@ -8487,9 +8674,10 @@
   "host": {
    "country": "EE"
   },
-  "lat": 59.3738,
-  "lon": 26.0379,
+  "lat": 59.368,
+  "lon": 25.824,
   "zoom": 11,
+  "positionFrom": "google-earth",
   "continent": "europe",
   "region": "europe-central-east",
   "siteType": "shared-base",
@@ -8868,6 +9056,173 @@
   }
  },
  {
+  "id": "uk-cawdor-barracks",
+  "name": "Cawdor Barracks",
+  "host": {
+   "country": "GB"
+  },
+  "lat": 51.883,
+  "lon": -5.1234,
+  "zoom": 14,
+  "continent": "europe",
+  "region": "united-kingdom",
+  "siteType": "shared-base",
+  "status": "active",
+  "presences": [
+   {
+    "nation": "US",
+    "role": "stationing",
+    "via": "tag"
+   }
+  ],
+  "organisations": [],
+  "features": [
+   "airfield",
+   "telecom-station"
+  ],
+  "themes": [],
+  "activities": [],
+  "listedIn": [],
+  "sources": [],
+  "wikipedia": {
+   "en": "https://en.wikipedia.org/wiki/Cawdor_Barracks"
+  },
+  "notes": [
+   "51.88304/-5.1283",
+   "US/UK are attempting to build a high powered Deep Space Advanced Radar Capability (DARC)"
+  ],
+  "origin": {
+   "url": "https://visualbases.org/uk-cawdor-barracks/",
+   "lastmod": "2026-11-30",
+   "updates": [
+    2026
+   ],
+   "terms": {
+    "categories": [
+     "shared-bases",
+     "airfield",
+     "telecommunications",
+     "uk"
+    ],
+    "tags": [
+     "update-2026",
+     "us"
+    ]
+   }
+  }
+ },
+ {
+  "id": "uk-coulport",
+  "name": "Coulport, Glasgow",
+  "host": {
+   "country": "GB"
+  },
+  "lat": 56.0557,
+  "lon": -4.8639,
+  "zoom": 14,
+  "continent": "europe",
+  "region": "united-kingdom",
+  "siteType": "shared-base",
+  "status": "active",
+  "presences": [],
+  "organisations": [],
+  "features": [
+   "command",
+   "naval-port",
+   "signals-intelligence"
+  ],
+  "themes": [
+   "drone-warfare"
+  ],
+  "activities": [],
+  "listedIn": [
+   "wikipedia-list"
+  ],
+  "sources": [],
+  "wikipedia": {
+   "en": "https://en.wikipedia.org/wiki/RNAD_Coulport"
+  },
+  "notes": [
+   "Storage of nuclear warheads for Trident"
+  ],
+  "origin": {
+   "url": "https://visualbases.org/uk-coulport/",
+   "lastmod": "2026-11-30",
+   "terms": {
+    "categories": [
+     "shared-bases",
+     "command-center",
+     "marine-port",
+     "europe",
+     "uk"
+    ],
+    "tags": [
+     "source-wikipedia",
+     "drone-warfare",
+     "listening"
+    ]
+   }
+  }
+ },
+ {
+  "id": "uk-devonport-plymouth",
+  "name": "Devonport, Plymouth",
+  "host": {
+   "country": "GB"
+  },
+  "lat": 50.3816,
+  "lon": -4.1795,
+  "zoom": 14,
+  "continent": "europe",
+  "region": "united-kingdom",
+  "siteType": "shared-base",
+  "status": "active",
+  "presences": [
+   {
+    "nation": "US",
+    "role": "stationing",
+    "via": "tag"
+   }
+  ],
+  "organisations": [],
+  "features": [
+   "civil-port-use"
+  ],
+  "themes": [],
+  "activities": [],
+  "listedIn": [],
+  "sources": [
+   {
+    "url": "https://cnduk.org/resources/devonport-naval-bases-nuclear-role/",
+    "label": "cnduk.org"
+   }
+  ],
+  "wikipedia": {
+   "en": "https://en.wikipedia.org/wiki/Devonport,_Plymouth"
+  },
+  "notes": [
+   "Nuclear submarines are maintained and refuelled (near Plymouth in Devon –"
+  ],
+  "origin": {
+   "url": "https://visualbases.org/uk-devonport-plymouth/",
+   "lastmod": "2026-11-30",
+   "updates": [
+    2026
+   ],
+   "terms": {
+    "categories": [
+     "shared-bases",
+     "use-of-civil-naval-port",
+     "uk"
+    ],
+    "tags": [
+     "update-2026",
+     "us"
+    ]
+   }
+  }
+ },
+ {
   "id": "gchq-bude",
   "name": "GCHQ Bude",
   "host": {
@@ -9006,6 +9361,57 @@
      "campaign",
      "bsr",
      "listening"
+    ]
+   }
+  }
+ },
+ {
+  "id": "uk-northwood-headquarters-london",
+  "name": "Northwood Headquarters, London",
+  "host": {
+   "country": "GB"
+  },
+  "lat": 51.6172,
+  "lon": -0.4053,
+  "zoom": 13,
+  "continent": "europe",
+  "region": "united-kingdom",
+  "siteType": "shared-base",
+  "status": "active",
+  "presences": [
+   {
+    "nation": "US",
+    "role": "stationing",
+    "via": "tag"
+   }
+  ],
+  "organisations": [
+   "nato"
+  ],
+  "features": [],
+  "themes": [],
+  "activities": [],
+  "listedIn": [],
+  "sources": [],
+  "wikipedia": {
+   "en": "https://en.wikipedia.org/wiki/Northwood_Headquarters"
+  },
+  "notes": [],
+  "origin": {
+   "url": "https://visualbases.org/uk-northwood-headquarters-london/",
+   "lastmod": "2026-11-30",
+   "updates": [
+    2026
+   ],
+   "terms": {
+    "categories": [
+     "shared-bases",
+     "uk"
+    ],
+    "tags": [
+     "update-2026",
+     "us",
+     "nato"
     ]
    }
   }
@@ -9600,6 +10006,57 @@
   }
  },
  {
+  "id": "uk-raf-lossiemouth",
+  "name": "RAF Lossiemouth",
+  "host": {
+   "country": "GB"
+  },
+  "lat": 57.693,
+  "lon": -3.3265,
+  "zoom": 12,
+  "continent": "europe",
+  "region": "united-kingdom",
+  "siteType": "shared-base",
+  "status": "active",
+  "presences": [
+   {
+    "nation": "US",
+    "role": "stationing",
+    "via": "tag"
+   }
+  ],
+  "organisations": [],
+  "features": [
+   "airfield"
+  ],
+  "themes": [],
+  "activities": [],
+  "listedIn": [],
+  "sources": [],
+  "wikipedia": {
+   "en": "https://en.wikipedia.org/wiki/RAF_Lossiemouth"
+  },
+  "notes": [],
+  "origin": {
+   "url": "https://visualbases.org/uk-raf-lossiemouth/",
+   "lastmod": "2026-11-30",
+   "updates": [
+    2026
+   ],
+   "terms": {
+    "categories": [
+     "shared-bases",
+     "airfield",
+     "uk"
+    ],
+    "tags": [
+     "update-2026",
+     "us"
+    ]
+   }
+  }
+ },
+ {
   "id": "raf-mildenhall",
   "name": "RAF Mildenhall",
   "host": {
@@ -9817,6 +10274,115 @@
      "uk"
     ],
     "tags": [
+     "us"
+    ]
+   }
+  }
+ },
+ {
+  "id": "uk-raf-cambridgeshire",
+  "name": "RAF Wyton, Cambridgeshire",
+  "host": {
+   "country": "GB"
+  },
+  "lat": 52.3517,
+  "lon": -0.119,
+  "zoom": 14,
+  "continent": "europe",
+  "region": "united-kingdom",
+  "siteType": "shared-base",
+  "status": "active",
+  "presences": [
+   {
+    "nation": "US",
+    "role": "stationing",
+    "via": "tag"
+   }
+  ],
+  "organisations": [],
+  "features": [
+   "airfield"
+  ],
+  "themes": [],
+  "activities": [],
+  "listedIn": [],
+  "sources": [],
+  "wikipedia": {
+   "en": "https://en.wikipedia.org/wiki/RAF_Wyton"
+  },
+  "notes": [
+   "Britain’s National Centre for Geospatial Intelligence and provides intelligence support to UK Armed Forces on operations globally"
+  ],
+  "origin": {
+   "url": "https://visualbases.org/uk-raf-cambridgeshire/",
+   "lastmod": "2026-11-30",
+   "updates": [
+    2026
+   ],
+   "terms": {
+    "categories": [
+     "shared-bases",
+     "airfield",
+     "uk"
+    ],
+    "tags": [
+     "update-2026",
+     "us"
+    ]
+   }
+  }
+ },
+ {
+  "id": "uk-yeovilton-somerset",
+  "name": "Yeovilton, Somerset",
+  "host": {
+   "country": "GB"
+  },
+  "lat": 51.0173,
+  "lon": -2.6441,
+  "zoom": 13,
+  "continent": "europe",
+  "region": "united-kingdom",
+  "siteType": "shared-base",
+  "status": "active",
+  "presences": [
+   {
+    "nation": "US",
+    "role": "stationing",
+    "via": "tag"
+   }
+  ],
+  "organisations": [],
+  "features": [
+   "airfield",
+   "telecom-station"
+  ],
+  "themes": [],
+  "activities": [],
+  "listedIn": [],
+  "sources": [],
+  "wikipedia": {
+   "en": "https://en.wikipedia.org/wiki/RNAS_Yeovilton"
+  },
+  "notes": [
+   "51.00946/-2.63928",
+   "Nato’s Joint Electronic Warfare Core Staff (JEWCS)"
+  ],
+  "origin": {
+   "url": "https://visualbases.org/uk-yeovilton-somerset/",
+   "lastmod": "2026-11-30",
+   "updates": [
+    2026
+   ],
+   "terms": {
+    "categories": [
+     "shared-bases",
+     "airfield",
+     "telecommunications",
+     "uk"
+    ],
+    "tags": [
+     "update-2026",
      "us"
     ]
    }
@@ -10967,9 +11533,10 @@
   "host": {
    "country": "HR"
   },
-  "lat": 45.0876,
-  "lon": 15.5608,
+  "lat": 45.11274,
+  "lon": 15.53141,
   "zoom": 11,
+  "positionFrom": "google-earth",
   "continent": "europe",
   "region": "europe-southeast",
   "siteType": "shared-base",
@@ -11913,9 +12480,10 @@
   "host": {
    "country": "IT"
   },
-  "lat": 38.9455,
-  "lon": 8.6998,
+  "lat": 38.9276,
+  "lon": 8.6474,
   "zoom": 11,
+  "positionFrom": "google-earth",
   "continent": "europe",
   "region": "italy",
   "siteType": "shared-base",
@@ -12166,9 +12734,10 @@
   "host": {
    "country": "IT"
   },
-  "lat": 43.6358,
-  "lon": 10.378,
+  "lat": 43.63511,
+  "lon": 10.33351,
   "zoom": 11,
+  "positionFrom": "google-earth",
   "continent": "europe",
   "region": "italy",
   "siteType": "foreign-base",
@@ -12431,9 +13000,10 @@
   "host": {
    "country": "JO"
   },
-  "lat": 31.8361,
-  "lon": 36.9645,
+  "lat": 31.83417,
+  "lon": 36.78722,
   "zoom": 11,
+  "positionFrom": "text",
   "continent": "asia",
   "region": "asia-west",
   "siteType": "shared-base",
@@ -12861,9 +13431,10 @@
   "host": {
    "country": "JP"
   },
-  "lat": 26.7364,
-  "lon": 128.3976,
+  "lat": 26.68897,
+  "lon": 128.22916,
   "zoom": 11,
+  "positionFrom": "text",
   "continent": "asia",
   "region": "japan",
   "subregion": "Okinawa",
@@ -13762,6 +14333,10 @@
    {
     "url": "http://savejejunow.org/",
     "label": "savejejunow.org"
+   },
+   {
+    "url": "https://worldbeyondwar.org/anti-bases-movement-going-strong-on-jeju-island/",
+    "label": "worldbeyondwar.org"
    }
   ],
   "wikipedia": {
@@ -13777,7 +14352,7 @@
   ],
   "origin": {
    "url": "https://visualbases.org/jeju-island-naval-base-gangjeong/",
-   "lastmod": "2026-10-02",
+   "lastmod": "2026-11-25",
    "terms": {
     "categories": [
      "national-base",
@@ -14495,9 +15070,10 @@
   "host": {
    "country": "LT"
   },
-  "lat": 55.0093,
-  "lon": 24.3927,
+  "lat": 55.02306,
+  "lon": 24.38451,
   "zoom": 11,
+  "positionFrom": "google-earth",
   "continent": "europe",
   "region": "europe-central-east",
   "siteType": "shared-base",
@@ -14708,9 +15284,10 @@
   "host": {
    "country": "ME"
   },
-  "lat": 42.9878,
-  "lon": 19.4424,
+  "lat": 42.9583,
+  "lon": 19.3333,
   "zoom": 11,
+  "positionFrom": "google-earth",
   "continent": "europe",
   "region": "europe-southeast",
   "siteType": "shared-base",
@@ -16785,9 +17362,10 @@
   "host": {
    "country": "PL"
   },
-  "lat": 53.7048,
-  "lon": 22.283,
+  "lat": 53.72449,
+  "lon": 22.05155,
   "zoom": 11,
+  "positionFrom": "google-earth",
   "continent": "europe",
   "region": "europe-central-east",
   "siteType": "shared-base",
@@ -16842,6 +17420,71 @@
      "defender-2020",
      "uk",
      "us"
+    ]
+   }
+  }
+ },
+ {
+  "id": "pl-camp-kosciuszko",
+  "name": "Camp Kosciuszko, Poznan",
+  "host": {
+   "country": "PL"
+  },
+  "lat": 52.40716,
+  "lon": 16.89809,
+  "zoom": 17,
+  "continent": "europe",
+  "region": "europe-central-east",
+  "siteType": "shared-base",
+  "status": "active",
+  "presences": [
+   {
+    "nation": "DE",
+    "role": "co-user",
+    "via": "tag"
+   }
+  ],
+  "organisations": [
+   "nato"
+  ],
+  "features": [
+   "depot"
+  ],
+  "themes": [],
+  "activities": [],
+  "listedIn": [],
+  "sources": [
+   {
+    "url": "https://14wog.wp.mil.pl/",
+    "label": "14wog.wp.mil.pl"
+   },
+   {
+    "url": "https://www.stripes.com/theaters/europe/2026-11-11/american-poland-military-base-plan-23431315.html",
+    "label": "stripes.com"
+   }
+  ],
+  "notes": [
+   "The U.S. Army established its first permanent garrison in the country in 2023 at Camp Kosciuszko in Poznan",
+   "Source – Stars and Stripes"
+  ],
+  "origin": {
+   "url": "https://visualbases.org/pl-camp-kosciuszko/",
+   "lastmod": "2026-11-28",
+   "updates": [
+    2025
+   ],
+   "terms": {
+    "categories": [
+     "shared-bases",
+     "depot",
+     "east-europe",
+     "europe",
+     "update"
+    ],
+    "tags": [
+     "update-2025",
+     "de",
+     "nato"
     ]
    }
   }
@@ -16902,9 +17545,10 @@
   "host": {
    "country": "PL"
   },
-  "lat": 53.3977,
-  "lon": 15.855,
+  "lat": 53.43327,
+  "lon": 15.76435,
   "zoom": 11,
+  "positionFrom": "google-earth",
   "continent": "europe",
   "region": "europe-central-east",
   "siteType": "shared-base",
@@ -17315,7 +17959,7 @@
   ],
   "origin": {
    "url": "https://visualbases.org/rzeszow/",
-   "lastmod": "2026-09-22",
+   "lastmod": "2026-11-27",
    "updates": [
     2025
    ],
@@ -17452,9 +18096,10 @@
    "country": "US",
    "territory": "PR"
   },
-  "lat": 18.1491,
-  "lon": -65.3045,
+  "lat": 18.12961,
+  "lon": -65.41116,
   "zoom": 11,
+  "positionFrom": "text",
   "continent": "america",
   "region": "caribbean",
   "subregion": "US overseas",
@@ -19943,9 +20588,10 @@
   "host": {
    "country": "US"
   },
-  "lat": 64.2881,
-  "lon": -149.1761,
+  "lat": 64.29056,
+  "lon": -149.18694,
   "zoom": 11,
+  "positionFrom": "text",
   "continent": "america",
   "region": "america-north",
   "siteType": "domestic-global",
@@ -20056,9 +20702,10 @@
   "host": {
    "country": "US"
   },
-  "lat": 63.9829,
-  "lon": -145.6643,
+  "lat": 63.97306,
+  "lon": -145.71806,
   "zoom": 11,
+  "positionFrom": "text",
   "continent": "america",
   "region": "america-north",
   "siteType": "domestic-global",
@@ -20163,9 +20810,10 @@
   "host": {
    "country": "US"
   },
-  "lat": 34.7185,
-  "lon": -120.5362,
+  "lat": 34.73134,
+  "lon": -120.57463,
   "zoom": 11,
+  "positionFrom": "text",
   "continent": "america",
   "region": "america-north",
   "siteType": "domestic-global",

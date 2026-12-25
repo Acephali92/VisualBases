@@ -790,8 +790,8 @@
     "precision": "site"
    },
    "expect": {
-    "lat": 31.8361,
-    "lon": 36.9645
+    "lat": 31.83417,
+    "lon": 36.78722
    },
    "status": "accepted",
    "decided": "2026-11-07",
@@ -838,8 +838,8 @@
     "precision": "region"
    },
    "expect": {
-    "lat": 26.7364,
-    "lon": 128.3976
+    "lat": 26.68897,
+    "lon": 128.22916
    },
    "status": "accepted",
    "decided": "2026-11-07",
@@ -862,8 +862,8 @@
     "precision": "site"
    },
    "expect": {
-    "lat": -21.8456,
-    "lon": 114.3
+    "lat": -21.8164,
+    "lon": 114.16563
    },
    "status": "accepted",
    "decided": "2026-11-07",
@@ -1782,8 +1782,8 @@
     "precision": "site"
    },
    "expect": {
-    "lat": -12.3695,
-    "lon": 130.9323
+    "lat": -12.445,
+    "lon": 130.97444
    },
    "status": "accepted",
    "decided": "2026-11-08",
@@ -1830,8 +1830,8 @@
     "precision": "site"
    },
    "expect": {
-    "lat": 16.4907,
-    "lon": 111.5593
+    "lat": 16.44777,
+    "lon": 111.50975
    },
    "status": "accepted",
    "decided": "2026-11-08",
@@ -1878,8 +1878,8 @@
     "precision": "site"
    },
    "expect": {
-    "lat": 12.5894,
-    "lon": -69.9654
+    "lat": 12.50363,
+    "lon": -70.01266
    },
    "status": "accepted",
    "decided": "2026-11-08",
