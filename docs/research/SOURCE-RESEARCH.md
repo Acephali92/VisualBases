@@ -43,23 +43,23 @@ Wikipedia dient nur als Einstieg: Die Einzelnachweise der Artikel werden als Kan
 ## 2. Ergebnisse in Zahlen
 
 <!-- summary:start -->
-_Erzeugt mit `node scripts/research/summarize.mjs` – 2026-11-08._
+_Erzeugt mit `node scripts/research/summarize.mjs` – 2026-12-25._
 
 ### Abdeckung der Standorte ohne eigene Quelle
 
-| Belegstand nach der Recherche | ohne eigene Quelle (291) | davon ganz ohne Quelle (73) |
+| Belegstand nach der Recherche | ohne eigene Quelle (299) | davon ganz ohne Quelle (75) |
 | --- | ---: | ---: |
-| Präsenz von Hand belegt | 200 (69 %) | 56 (77 %) |
-| nur Kontext oder Widerspruch | 34 (12 %) | 11 (15 %) |
-| nur ungeprüfte Hinweise | 51 (18 %) | 0 (0 %) |
+| Präsenz von Hand belegt | 200 (67 %) | 56 (75 %) |
+| nur Kontext oder Widerspruch | 34 (11 %) | 11 (15 %) |
+| nur ungeprüfte Hinweise | 59 (20 %) | 2 (3 %) |
 | nichts gefunden | 6 (2 %) | 6 (8 %) |
 
 ### Belegte Aussagen (Standorte ohne eigene Quelle)
 
 | Aussage | Standorte mit handgeprüfter stützender Quelle |
 | --- | ---: |
-| presence | 200 (69 %) |
-| nation | 190 (65 %) |
+| presence | 200 (67 %) |
+| nation | 190 (64 %) |
 | position | 1 (0 %) |
 | status | 9 (3 %) |
 | facility | 24 (8 %) |
@@ -74,19 +74,19 @@ _Erzeugt mit `node scripts/research/summarize.mjs` – 2026-11-08._
 | media | 62 | 60 | 46 | 8 | 8 |
 | geodata | 16 | 16 | 0 | 16 | 0 |
 
-Sammler: manual 133, bsr 154 Quelleneinträge; davon 32 noch ungeprüft.
+Sammler: manual 133, bsr 156 Quelleneinträge; davon 34 noch ungeprüft.
 
 ### Nach Gastland (Standorte ohne eigene Quelle)
 
 | Land | Standorte | belegt | nur Kontext | nur Hinweise | nichts |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| DE | 50 | 41 | 3 | 4 | 2 |
+| DE | 52 | 41 | 3 | 6 | 2 |
 | JP | 16 | 12 | 1 | 3 | 0 |
+| GB | 15 | 9 | 0 | 6 | 0 |
 | IT | 13 | 7 | 3 | 2 | 1 |
 | KR | 11 | 9 | 1 | 1 | 0 |
 | SE | 11 | 9 | 0 | 2 | 0 |
 | PL | 10 | 6 | 1 | 1 | 2 |
-| GB | 9 | 9 | 0 | 0 | 0 |
 | CO | 8 | 7 | 0 | 1 | 0 |
 | AF | 7 | 0 | 4 | 3 | 0 |
 | AU | 7 | 7 | 0 | 0 | 0 |
@@ -105,14 +105,14 @@ Weitere 69 Länder mit weniger als 4 solchen Standorten: 111 Standorte, davon 62
 
 | Prüfung | Ergebnis |
 | --- | ---: |
-| BSR-FY2023-Treffer | 153 |
+| BSR-FY2023-Treffer | 155 |
 | BSR nur FY2019 (Statusfrage) | 2 |
-| Wikidata-Objekt gefunden | 265 |
-| Wikidata-Position > 2 km entfernt | 102 |
+| Wikidata-Objekt gefunden | 273 |
+| Wikidata-Position > 2 km entfernt | 91 |
 | Wikidata: Schließungs-/Auflösungsdatum | 10 |
-| OSM: militärisches Objekt ≤ 1 km | 110 |
-| OSM: militärisches Objekt 1–3 km | 17 |
-| OSM: nichts im Umkreis von 3 km | 14 |
+| OSM: militärisches Objekt ≤ 1 km | 155 |
+| OSM: militärisches Objekt 1–3 km | 27 |
+| OSM: nichts im Umkreis von 3 km | 10 |
 
 ### Gefundene Widersprüche (30 Standorte)
 
@@ -147,9 +147,9 @@ Weitere 69 Länder mit weniger als 4 solchen Standorten: 111 Standorte, davon 62
 - **Fort-Lamy Air Base, N’Djamena (Chad)** (`fort-lamy-ab-djamena`, TD): Status: the French air base at Dakar-Ouakam and the French base at N'Djamena (Kossei, the former Fort-Lamy air base) are no longer French bases. Identifying Kossei with the dataset entry 'Fort-Lamy' is our own assumption and needs checking.
 - **Creech Air Force Base, Nevada** (`creech-air-force-base`, US): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation.
 
-### Weiterhin ohne geprüften Beleg (57 Standorte)
+### Weiterhin ohne geprüften Beleg (65 Standorte)
 
-`al-minhad-ab`, `herat-unnamed`, `kandahar-airfield`, `masar-i-sharif-communnity`, `ushuaia`, `savaneta-kamp`, `bujumbura-burundi`, `bdf-glen-valley-botswana`, `air-force-301-cameroon`, `pratas-islands-south-china-sea`, `arauca`, `telecom-cape-verde`, `conversion-area-bitburg`, `eichbuck-illesheim`, `tirpitzhafen-kiel`, `oberauerbach-polygone`, `satellite-ground-system-ramstein`, `radio-relay-site-rummelsberg`, `jsdf-base-djibouti`, `boufarik-base`, `nurmsi-airfield-estonia`, `lugar-research-center-georgia`, `camp-century-greenland`, `guam-naval-base`, `gracias-a-dios-honduras`, `training-area-eugen-kvaternik`, `dimona-radar-facility`, `camp-speicher`, `salto-di-quirra-sardinia`, `decimomannu-ab-sardinia`, `vicenza-padova`, `okinawa`, `tachikawa-air-base-tokyo`, `jpn-yonaguni`, `camp-kim-yongsan`, `siauliai-lithuania`, `inezgane-airport`, `krivolak-training-area`, `bamako-mali`, `windhoek-namibia`, `dirkou-ab-niger`, `ajf-brunssum`, `masirah-ab`, `iquitos-airport`, `mount-st-rita-naval-link-station`, `makran-pakistan`, `deblin-irena-air-base`, `21-centralny-poligon-lotniczy`, `nadarzyce-air-base`, `maria-argana-paraguay`, `training-centre-general-popescu`, `five-eyes-station-lerkil`, `forsvarets-radioanstalt-lovon`, `dakar-senegal`, `principe-island-sao-tome`, `unnamed-syria-airfield`, `bizerte-sidi-ahmed-air-base`
+`al-minhad-ab`, `herat-unnamed`, `kandahar-airfield`, `masar-i-sharif-communnity`, `ushuaia`, `savaneta-kamp`, `bujumbura-burundi`, `bdf-glen-valley-botswana`, `air-force-301-cameroon`, `pratas-islands-south-china-sea`, `arauca`, `telecom-cape-verde`, `conversion-area-bitburg`, `eichbuck-illesheim`, `tirpitzhafen-kiel`, `oberauerbach-polygone`, `satellite-ground-system-ramstein`, `radio-relay-site-rummelsberg`, `de-wiesbaden-aukamm-housing-area`, `de-wiesbaden-hainerberg-housing-area`, `jsdf-base-djibouti`, `boufarik-base`, `nurmsi-airfield-estonia`, `uk-cawdor-barracks`, `uk-coulport`, `uk-northwood-headquarters-london`, `uk-raf-lossiemouth`, `uk-raf-cambridgeshire`, `uk-yeovilton-somerset`, `lugar-research-center-georgia`, `camp-century-greenland`, `guam-naval-base`, `gracias-a-dios-honduras`, `training-area-eugen-kvaternik`, `dimona-radar-facility`, `camp-speicher`, `salto-di-quirra-sardinia`, `decimomannu-ab-sardinia`, `vicenza-padova`, `okinawa`, `tachikawa-air-base-tokyo`, `jpn-yonaguni`, `camp-kim-yongsan`, `siauliai-lithuania`, `inezgane-airport`, `krivolak-training-area`, `bamako-mali`, `windhoek-namibia`, `dirkou-ab-niger`, `ajf-brunssum`, `masirah-ab`, `iquitos-airport`, `mount-st-rita-naval-link-station`, `makran-pakistan`, `deblin-irena-air-base`, `21-centralny-poligon-lotniczy`, `nadarzyce-air-base`, `maria-argana-paraguay`, `training-centre-general-popescu`, `five-eyes-station-lerkil`, `forsvarets-radioanstalt-lovon`, `dakar-senegal`, `principe-island-sao-tome`, `unnamed-syria-airfield`, `bizerte-sidi-ahmed-air-base`
 
 <!-- summary:end -->
 
