@@ -4,31 +4,32 @@ al-dhafra-air-base,Abu Dhabi: Al Dhafra Air Base,AE,FR US,1,yes,candidates,,0,0,
 al-minhad-ab,Dubai: Al Minhad Air Base,AE,GB,0,yes,candidates,,0,0,0,0,11,,,Q1934988,3.4,,confirmed,0,Wikidata position 3.4 km away
 bagram-air-base,Bagram Air Base,AF,US,0,yes,context,,1,1,0,0,20,,,Q800126,1,,confirmed,0,contradicts (status): Status: Bagram has not been a US base since July 2021 (historical).
 camp-marmal-john-pratt,"Camp Marmal / John Pratt, Masar-i Sharif",AF,US DE,0,yes,context,,1,1,0,0,10,,,Q470684,2.8,,confirmed,0.53,contradicts (status): Status: Camp Marmal is a former base (since June 2021). It was mainly a German camp – the dataset lists only the US as stationing nation. | Wikidata position 2.8 km away
-camp-shaheen-camp-mike-spann,"Camp Shaheen / Camp Mike Spann, Masar-i Sharif",AF,US,0,yes,context,,1,1,0,0,14,,,Q29546985,12.3,,near,1.99,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation. | Wikidata position 12.3 km away"
-herat-unnamed,Herat Unnamed,AF,US,0,yes,candidates,,0,0,0,0,14,,,,,,near,1.38,
+camp-shaheen-camp-mike-spann,"Camp Shaheen / Camp Mike Spann, Masar-i Sharif",AF,US,0,yes,context,,1,1,0,0,14,,,Q29546985,13.8,,confirmed,0.19,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation. | Wikidata position 13.8 km away"
+herat-unnamed,Herat Unnamed,AF,US,0,yes,candidates,,0,0,0,0,15,,,,,,near,1.38,
 kabul-isaf-headquarters,Kabul ISAF,AF,US,0,no,context,,1,1,0,0,0,,,,,,confirmed,0.3,contradicts (status): Status: the dataset still shows the Kabul ISAF/RS headquarters as an active site – it has been closed since 2021 (historical).
 kandahar-airfield,Kandahar Airfield,AF,US,0,yes,candidates,,0,0,0,0,21,,,Q33156,1.7,,confirmed,0.16,
 masar-i-sharif-communnity,Masar-i Sharif Communnity,AF,US,0,yes,candidates,,0,0,0,0,20,,,Q130469,4.8,,none,,Wikidata position 4.8 km away | OSM: no military feature within 3 km
 durres-albania,Durres,AL,US,0,no,verified,presence nation activity,1,0,0,0,0,,,,,,confirmed,0.77,
 kucova-albania,Kucova,AL,,0,yes,verified,presence facility,1,0,0,0,16,,,Q18774,3.1,,confirmed,0.46,Wikidata position 3.1 km away
 ushuaia,Isla Grande de Tierra del Fuego: Ushuaia Base Naval,AR,US,0,yes,candidates,,0,0,0,0,21,,,Q44254,1.7,,confirmed,0.65,
+au-cocos-islands,Cocos Islands,AU,US,2,yes,candidates,,0,0,0,0,20,,,Q36004,6.2,,none,,Wikidata position 6.2 km away | OSM: no military feature within 3 km
 darwin-raaf-base,Darwin RAAF Base,AU,US,0,no,verified,presence nation,1,0,0,0,0,Royal Australian Air Force Base Darwin,,,,,near,5.22,
 east-chapman-satellite-station,East Chapman Australian Defence Satellite Comm. Station,AU,US,0,no,verified,presence nation facility,1,0,0,0,0,,,,,,confirmed,0.42,
 ghan-joint-defence-pine-gap,"Ghan Joint Defence Facility, Pine Gap",AU,US,0,no,verified,presence nation,1,0,0,0,0,,,,,,confirmed,0.38,
 learmonth-raaf-base,Learmonth RAAF Base,AU,US,0,no,verified,presence nation,1,0,0,0,0,,,,,,near,1.76,
-naval-comm-station-exmouth,Northwest Cape Exmouth: Naval Comm. Station Holt,AU,US,0,yes,verified,presence nation,2,1,0,0,20,NAVCOMMSTA H E Holt Exmouth,NAVCOMMSTA H E Holt Exmouth,Q1898404,14.2,,none,,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation. | Wikidata position 14.2 km away | OSM: no military feature within 3 km"
-robertson-barracks,"Robertson Barracks, Northern Territory",AU,US,0,yes,verified,presence nation activity,2,1,0,0,10,,,Q7352085,9.5,,near,5.78,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation. | Wikidata position 9.5 km away"
+naval-comm-station-exmouth,Northwest Cape Exmouth: Naval Comm. Station Holt,AU,US,0,yes,verified,presence nation,2,1,0,0,20,NAVCOMMSTA H E Holt Exmouth,NAVCOMMSTA H E Holt Exmouth,Q1898404,0.3,,confirmed,0.48,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation."
+robertson-barracks,"Robertson Barracks, Northern Territory",AU,US,0,yes,verified,presence nation activity,2,1,0,0,10,,,Q7352085,0.9,,confirmed,0.02,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation."
 tindal-raaf-base,Tindal RAAF Base,AU,US,0,yes,verified,presence nation facility,1,0,0,0,7,,,Q1551495,0.5,,confirmed,0.63,
 savaneta-kamp,"Antilles, Aruba: Korps Mariniers / Savaneta Kamp",AW,US NL,0,yes,candidates,,0,0,0,0,21,,,Q1311437,,,confirmed,0.16,
-aruba,"Antilles, Aruba: Queen Beatrix International Airport",AW,US,0,yes,context,,1,1,0,0,11,,,Q6857712,,,none,,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation. | OSM: no military feature within 3 km"
+aruba,"Antilles, Aruba: Queen Beatrix International Airport",AW,US,0,yes,context,,1,1,0,0,11,,,Q6857712,,,confirmed,0.15,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation."
 chievres-ab,Chievres Air Base,BE,US,0,yes,verified,presence nation,1,0,0,0,16,Chievres AB,Chievres AB,Q43363,0.6,,confirmed,0.76,
 kleine-brogel-air-base,Kleine Brogel Air Base,BE,US,0,yes,verified,presence nation,1,0,0,0,21,Kleine Brogel AB,Kleine Brogel AB,Q1857706,0.9,,confirmed,0.79,
 kleine-brogel-nuclear,Kleine Brogel Nuclear Weapons Depot,BE,US,0,no,verified,presence nation facility,2,0,1,0,0,Kleine Brogel AB,,,,,confirmed,0.06,
 shape-mons,"Supreme HQ Allied Powers Europe, Mons",BE,US,0,yes,verified,presence nation,1,0,0,0,21,Shape Headquarters,,Q1432908,0.8,,confirmed,0.21,
 zutendaal-ab-belgium,Zutendaal Air Base,BE,US,0,yes,verified,presence nation,1,0,0,0,8,Zutendaal,Zutendaal,Q8075444,0.3,,confirmed,0.2,
-ouagadougou,Ouagadougou,BF,US,0,no,context,,1,1,0,0,0,,,,,,none,,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation. | OSM: no military feature within 3 km"
+ouagadougou,Ouagadougou,BF,US,0,no,context,,1,1,0,0,0,,,,,,confirmed,0.13,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation."
 aitos-bulgaria,Aitos Logistic Center,BG,US,0,no,verified,presence nation,1,0,0,0,0,,,,,,confirmed,0.93,
-bezmer-air-base,Bezmer Air Base,BG,US,0,yes,verified,presence nation,2,1,0,0,10,,,Q4900372,6.1,,none,,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation. | Wikidata position 6.1 km away | OSM: no military feature within 3 km"
+bezmer-air-base,Bezmer Air Base,BG,US,0,yes,verified,presence nation,2,1,0,0,10,,,Q4900372,0.6,,confirmed,0.55,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation."
 graf-ignatievo-ab-bulgaria,Graf Ignatievo Air Base,BG,US,0,yes,verified,presence nation,1,0,0,1,12,Graf Ignatievo Air Base,,Q3914569,0.3,,confirmed,0,
 novo-selo,Novo Selo,BG,US,0,no,verified,presence nation,1,0,0,1,0,Novo Selo Training Area,Novo Selo Training Area,,,,confirmed,0.5,
 bahrain,Bahrain,BH,US,2,yes,candidates,,0,0,0,0,20,,,Q788615,,,none,,OSM: no military feature within 3 km
@@ -42,7 +43,7 @@ nas-argentia-newfoundland,Naval Air Station Argentia Newfoundland,CA,US,0,yes,ve
 air-force-301-cameroon,Air Force Base 301,CM,US,0,yes,candidates,,0,0,0,0,5,,,Q55606491,,,confirmed,0.72,
 salak-cameroon,Salak,CM,FR US,0,no,verified,presence nation activity,1,0,0,0,0,,,,,,near,2.32,
 pratas-islands-south-china-sea,"South China Sea, Pratas-Islands",CN,CN,0,yes,candidates,,0,0,0,0,20,,,Q11103595,0.2,,confirmed,0.55,
-money-island-south-chinese-sea,"South Chinese Sea, Money Island",CN,CN,0,yes,verified,presence nation facility,2,1,0,0,5,,,Q1098039,7.4,,none,,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation. | Wikidata position 7.4 km away | OSM: no military feature within 3 km"
+money-island-south-chinese-sea,"South Chinese Sea, Money Island",CN,CN,0,yes,verified,presence nation facility,2,1,0,0,5,,,Q1098039,0.1,,confirmed,0.24,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation."
 pattle-island,"South Chinese Sea, Pattle Island",CN,CN,0,no,verified,presence nation facility,1,0,0,0,0,,,,,,confirmed,0.23,
 apiay-ab,Apiay Air Base,CO,US,0,yes,verified,presence nation,1,0,0,0,10,,,Q5036722,0.4,,confirmed,0.42,
 arauca,Arauca,CO,US,0,yes,candidates,,0,0,0,0,21,,,Q626543,2.1,,confirmed,0.97,Wikidata position 2.1 km away
@@ -59,7 +60,7 @@ davis-monthan-ab-curacao,"Antilles, Curacao: Davis-Monthan Air Force Base",CW,US
 ayios-nikolaos-station,Ayios Nikolaos Station,CY,GB,1,yes,candidates,,0,0,0,0,16,,,Q81522,0.8,,confirmed,0.25,
 dhekelia-military-camp,Dhekelia Military Camp,CY,GB,0,yes,verified,presence nation,1,0,0,0,21,,,Q37362,82.2,,confirmed,0.33,Wikidata position 82.2 km away
 raf-akrotiri,RAF Akrotiri,CY,GB US,0,yes,verified,presence nation,1,0,0,0,21,Raf Akrotiri,,Q60509,0,,confirmed,0.44,
-raf-troodos,RAF Troodos,CY,GB,0,yes,verified,presence nation,1,0,0,0,6,,,,,,confirmed,0.27,
+raf-troodos,RAF Troodos,CY,GB,0,yes,verified,presence nation,1,0,0,0,8,,,,,,confirmed,0.27,
 altmark-training-area,Altmark: Truppenübungsplatz,DE,,1,yes,candidates,,0,0,0,0,20,,,Q2456533,7.2,,near,1.62,Wikidata position 7.2 km away
 freihoelser-training-area-amberg,Amberg: Freihoelser Training Area,DE,US,0,no,verified,presence nation,1,0,0,0,0,Freihoelser Tng Area,Freihoelser Tng Area,,,,confirmed,0.74,
 barton-barracks-ansbach,Ansbach: Barton Barracks,DE,US,0,no,verified,presence nation,1,0,0,0,0,Barton Barracks,Barton Barracks,,,,confirmed,0.23,
@@ -73,7 +74,7 @@ ausenfeuerstellung-205-baumholder,Baumholder: Außenfeuerstellung 205,DE,US,0,no
 smith-barracks-baumholder,Baumholder: Smith Barracks,DE,US,0,yes,verified,presence nation,1,0,0,0,21,Smith Barracks,Smith Barracks,Q541832,1.3,,confirmed,0.27,
 walter-wetzel-kaserne-baumholder,Baumholder: Walter Wetzel Kaserne,DE,US,0,no,verified,presence nation,1,0,0,0,0,Wetzel Kaserne,Wetzel Kaserne,,,,confirmed,0.21,
 deu-bellheim,Bellheim: NATO fuel depot,DE,,1,yes,candidates,,0,0,0,0,21,,,Q872940,,,confirmed,0.52,
-bergen-training-area,Bergen Training Area,DE,,0,yes,verified,presence facility,1,0,0,0,20,,,Q881967,4.3,,near,1.64,Wikidata position 4.3 km away
+bergen-training-area,Bergen Training Area,DE,,0,yes,verified,presence facility,1,0,0,0,20,,,Q881967,2.9,,confirmed,0.47,Wikidata position 2.9 km away
 conversion-area-bitburg,Bitburg: Conversion area / former Air Base,DE,US,0,yes,candidates,,0,0,0,0,21,,,Q323983,0.7,,confirmed,0.75,
 nato-pipeline-station-bitburg,Bitburg: NATO-Pipeline Fuel Depot,DE,,0,yes,verified,presence activity,1,0,0,0,2,,,Q2392845,0.3,,confirmed,0.39,
 bremerhaven,Bremerhaven: Transport Company,DE,US,1,no,none,,0,0,0,0,0,,,,,,confirmed,0.14,
@@ -90,12 +91,12 @@ gruenstadt-aafes-fac,Gruenstadt AAFES Fac,DE,US,0,no,verified,presence nation,1,
 frankfurt-hahn,"Hahn Airport, Hunsrück",DE,US,2,yes,candidates,,0,0,0,0,21,,,Q158211,1,,confirmed,0.19,
 hohenfels-training-area,Hohenfels Training Area,DE,US,0,yes,verified,presence nation,1,0,0,0,21,Hohenfels Training Area,Hohenfels Training Area,Q524364,7.9,,near,1.43,Wikidata position 7.9 km away
 oberdachstetten-training-area,Illesheim: Oberdachstetten Training Area,DE,US,0,no,verified,presence nation,1,0,0,0,0,Oberdachstetten Training Area,Oberdachstetten Training Area,,,,near,2.18,
-stock-barracks-illesheim,Illesheim: Storck Barracks,DE,US,0,yes,verified,presence nation,1,0,0,0,10,Storck Barracks,,Q108337154,,,confirmed,0.32,
+stock-barracks-illesheim,Illesheim: Storck Barracks,DE,US,0,yes,verified,presence nation,1,0,0,0,10,Storck Barracks,Storck Barracks,Q108337154,,,confirmed,0.32,
 eichbuck-illesheim,Illesheim: Unnamed Telecommunication Eichbuck,DE,US,0,no,none,,0,0,0,0,0,,,,,,confirmed,0.74,
 mccully-barracks-wackernheim,Ingelheim: McCully Barracks Wackernheim,DE,US,0,no,verified,presence nation,1,0,0,0,0,McCully Barracks,McCully Barracks,,,,confirmed,0.23,
 kaiserslautern-army-depot,Kaiserslautern Army Depot,DE,US,0,no,verified,presence nation,1,0,0,0,0,Kaiserslautern Army Depot,Kaiserslautern Army Depot,,,,confirmed,0.36,
-de-kl-warrior-preparation-center,Kaiserslautern-Einsiedlehof: Warrior Preparation Center,DE,US,0,no,verified,presence nation status,1,0,0,0,0,,,,,,confirmed,0.22,
 warrior-preparation-center-einsiedlerhof,Kaiserslautern-Einsiedlerhof: USAFE-AFAFRICA Warfare Center (ehem. Warrior Preparation Center),DE,US,0,no,verified,presence nation status,1,0,0,0,0,,,,,,confirmed,0.02,
+de-kl-warrior-preparation-center,Kaiserslautern-Einsiedlerhof: Warrior Preparation Center,DE,US,0,no,verified,presence nation status,1,0,0,0,0,,,,,,confirmed,0.22,
 kapaun-air-station-kaiserslautern,Kaiserslautern-Vogelweh: Kapaun Air Station,DE,US,0,no,verified,presence nation,1,0,0,0,0,Kapaun Administration Annex,Kapaun Administration Annex,,,,confirmed,0.2,
 daenner-kaserne,Kaiserslautern: Daenner Kaserne,DE,US,0,no,verified,presence nation,1,0,0,0,0,Daenner Kaserne,Daenner Kaserne,,,,confirmed,0.22,
 kleber-kaserne-kaiserslautern,Kaiserslautern: Kleber Kaserne,DE,US,0,no,verified,presence nation,1,0,0,0,0,Kleber Kaserne,Kleber Kaserne,,,,confirmed,0.5,
@@ -111,7 +112,7 @@ landstuhl-us-hospital,Landstuhl: US-Hospital,DE,US,0,yes,verified,presence natio
 egelsbach-transmitter-fac,Langen: Egelsbach Transmitter Fac,DE,US,0,yes,verified,presence nation,1,0,0,0,7,Egelsbach Transmitter Fac,Egelsbach Transmitter Fac,Q622212,4.9,,confirmed,0.84,Wikidata position 4.9 km away
 airport-leipzig-halle,Leipzig / Halle Airport,DE,US,1,yes,candidates,,0,0,0,0,22,,,Q668382,1.2,,confirmed,0.87,
 coleman-barracks-mannheim,Mannheim: Coleman Worksite,DE,US,1,yes,candidates,,0,0,0,1,20,Coleman Barracks,Coleman Barracks,Q872084,0.1,,confirmed,0.12,
-munster-training-area,Munster training area,DE,,0,yes,verified,presence facility,1,0,0,0,20,,,Q830816,4.3,,confirmed,0.82,Wikidata position 4.3 km away
+munster-training-area,Munster training area,DE,,0,yes,verified,presence facility,1,0,0,0,20,,,Q830816,1.1,,confirmed,0.2,
 oberauerbach-polygone,Oberauerbach: Communication Site Polygone,DE,US,0,yes,candidates,,0,0,0,0,2,,,Q1952423,,,confirmed,0.01,
 oberlausitz-training-area,Oberlausitz Training Area,DE,,0,yes,verified,presence activity,1,0,0,0,9,,,Q160945,2.8,,confirmed,0.92,Wikidata position 2.8 km away
 husterhoeh-polygone,Pirmasens: Husterhoeh Communication Site,DE,US,0,yes,verified,presence nation,1,0,0,0,2,Husterhoeh Communication Site,Husterhoeh Communication Site,Q1952423,,,confirmed,0.5,
@@ -136,64 +137,73 @@ wiesbaden-military-community,U.S. Army Garrison Wiesbaden,DE,US,1,no,candidates,
 wilhelmsburg-barracks-ulm,Ulm: Wilhelmsburg Barracks,DE,,0,yes,verified,presence facility,1,0,0,0,20,,,Q50709,0.5,,confirmed,0.22,
 usag-bavaria,USAG Bavaria – Grafenwoehr/Vilseck Community,DE,US,2,no,none,,0,0,0,0,0,,,,,,none,,OSM: no military feature within 3 km
 sennelager,"Westfalen Garrison / Training Area, Paderborn-Sennelager",DE,GB,1,yes,candidates,,0,0,0,0,20,,,Q24996973,8.1,,near,2.14,Wikidata position 8.1 km away
-deu-wiesbaden-mainz-kastel,Wiesbaden Mainz-Kastel Storage Station,DE,US,1,yes,candidates,,0,0,0,1,10,Mainz-Kastel Station,Mainz-Kastel Station,Q18149928,0.3,,confirmed,0.17,
+de-wiesbaden-aukamm-housing-area,Wiesbaden Aukamm Housing Area,DE,US,0,no,candidates,,0,0,0,1,0,Aukamm Hsg Area,Aukamm Hsg Area,,,,confirmed,0.3,
+de-wiesbaden-hainerberg-housing-area,Wiesbaden Hainerberg Housing Area,DE,US,0,no,candidates,,0,0,0,1,0,Hainerberg Housing and Shop Ctr,Hainerberg Housing and Shop Ctr,,,,confirmed,0.09,
+deu-wiesbaden-mainz-kastel,Wiesbaden Mainz-Kastel Storage Station,DE,US,1,yes,candidates,,0,0,0,1,9,Mainz-Kastel Station,Mainz-Kastel Station,Q18149928,0.3,,confirmed,0.17,
 wiesbaden-erbenheim-army-airfield,Wiesbaden: Lucius D. Clay Kaserne (Army Airfield Erbenheim),DE,US,2,yes,candidates,,0,0,0,0,21,,,Q327689,0.7,,confirmed,0.36,
 base-aerienne-188-djibouti,Base aérienne 188 Colonel Émile Massart,DJ,FR,0,no,verified,presence,1,1,0,0,0,,,,,,confirmed,0.3,"contradicts (nation): Contradicts the stationing nation: the dataset lists the US, but BA 188 is a French air base. The US presence is the neighbouring Camp Lemonnier."
 base-aerienne-de-chabelley,Base Aerienne de Chabelley,DJ,FR US,0,yes,verified,presence nation,1,0,0,0,16,Csl Chabelley,,Q5066007,0.4,,confirmed,0.17,
-us-camp-lemonnier,Camp Lemonnier,DJ,US,0,yes,verified,presence nation,1,0,0,0,21,Camp Lemonier Djibouti,,Q2935221,25.6,,,,Wikidata position 25.6 km away
-chinese-naval-base,Chinese Naval Base,DJ,CN,0,yes,verified,presence nation facility status,1,0,0,0,20,,,,,,,,
-armed-forces-djibouti,Djibouti / Dschibuti,DJ,CN FR JP US IT,1,yes,candidates,,0,0,0,0,19,,,Q620706,2.4,,,,Wikidata position 2.4 km away
-jsdf-base-djibouti,Japan Self-Defense Force Base,DJ,JP,0,yes,candidates,,0,0,0,0,20,,,Q28154454,1.2,,,,
-boufarik-base,Boufarik Military Base (Algeria),DZ,US,0,yes,candidates,,0,0,0,0,4,,,Q3813457,2.4,,,,Wikidata position 2.4 km away
-amari-air-base,Ämari Air Base,EE,US,0,yes,verified,presence nation facility,1,0,0,0,20,,,Q938047,2.3,,,,Wikidata position 2.3 km away
-nurmsi-airfield-estonia,Nurmsi Airfield (Estonia / Estland),EE,US,0,yes,candidates,,0,0,0,0,7,,,Q3017118,2.1,1990,,,Wikidata: closed/dissolved 1990 | Wikidata position 2.1 km away
-taara-estonia,Taara / Võru (Estonia / Estland),EE,US,1,yes,candidates,,0,0,0,0,3,,,Q7672819,1.4,,,,
-tapa-army-base,Tapa Army Base,EE,GB US,0,yes,verified,presence nation,2,0,1,0,9,,,Q1432999,1.8,,,,
-tapa-training-area,Tapa Training Area,EE,GB US,0,yes,verified,presence nation,2,0,1,0,20,,,Q650577,12.9,,,,Wikidata position 12.9 km away
-cairo-west-ab,Cairo West Air Base,EG,US,1,yes,candidates,,0,0,0,0,12,,,Q18205754,3.4,,,,Wikidata position 3.4 km away
-moron-air-base-spain,"Moron Air Base, Andalusia",ES,US,0,yes,verified,presence nation,1,0,0,0,19,Moron AB,,Q924498,1.5,,,,
-naval-station-rota,Naval Station Rota,ES,US,0,yes,verified,presence nation,1,0,0,0,20,NS Rota,NS Rota,Q729530,2.8,,,,Wikidata position 2.8 km away
-raf-mount-pleasant-falkland,"RAF Mount Pleasant, Falkland Islands",FK,GB,0,yes,verified,presence nation facility,1,0,0,0,21,,,Q2071294,0.9,,,,
-port-gentil-gabon,Port Gentil (Gabon),GA,US,0,no,context,,1,0,1,0,0,,,,,,,,
-raf-bicester,Bicester Airfield,GB,US,0,yes,verified,presence nation,1,0,0,0,20,RAF Bicester,RAF Bicester,Q619674,0.3,1976-01-01,,,Wikidata: closed/dissolved 1976-01-01
-gchq-bude,GCHQ Bude,GB,US,1,yes,candidates,,0,0,0,0,21,,,Q5512985,0.1,,,,
-menwith-hill-air-force-harrogate,Menwith Hill Air Force Harrogate,GB,US,1,yes,candidates,,0,0,0,1,20,RAF Menwith Hill,RAF Menwith Hill,Q3928142,0.4,,,,
-raf-alconbury,RAF Alconbury,GB,US,0,yes,verified,presence nation,1,0,0,0,10,RAF Alconbury,RAF Alconbury,Q564876,1.2,,,,
-raf-barford-st-john,RAF Barford St. John,GB,US,1,yes,candidates,,0,0,0,1,5,RAF Barford St John Transmitter Annex,RAF Barford St John Transmitter Annex,Q7275155,0.4,,,,
-raf-blenheim-crescent,RAF Blenheim Crescent,GB,US,0,yes,verified,presence nation,1,0,0,0,4,Blenheim Crescent,Blenheim Crescent,Q7275181,0.3,,,,
-raf-croughton,RAF Croughton,GB,US,1,yes,candidates,,0,0,0,1,18,RAF Croughton,RAF Croughton,Q7275260,0.3,,,,
-croughton-fairford,RAF Croughton – RAF Fairford,GB,US,1,no,none,,0,0,0,0,0,,,,,,,,
+us-camp-lemonnier,Camp Lemonnier,DJ,US,0,yes,verified,presence nation,1,0,0,0,21,Camp Lemonier Djibouti,,Q2935221,25.6,,confirmed,0.15,Wikidata position 25.6 km away
+chinese-naval-base,Chinese Naval Base,DJ,CN,0,yes,verified,presence nation facility status,1,0,0,0,20,,,,,,near,2.18,
+armed-forces-djibouti,Djibouti / Dschibuti,DJ,CN FR JP US IT,1,yes,candidates,,0,0,0,0,19,,,Q620706,2.4,,confirmed,0.75,Wikidata position 2.4 km away
+jsdf-base-djibouti,Japan Self-Defense Force Base,DJ,JP,0,yes,candidates,,0,0,0,0,20,,,Q28154454,1.2,,confirmed,0.58,
+boufarik-base,Boufarik Military Base (Algeria),DZ,US,0,yes,candidates,,0,0,0,0,4,,,Q3813457,2.4,,near,1.43,Wikidata position 2.4 km away
+amari-air-base,Ämari Air Base,EE,US,0,yes,verified,presence nation facility,1,0,0,0,20,,,Q938047,2.3,,near,1.09,Wikidata position 2.3 km away
+nurmsi-airfield-estonia,Nurmsi Airfield (Estonia / Estland),EE,US,0,yes,candidates,,0,0,0,0,7,,,Q3017118,2.1,1990,near,2.21,Wikidata: closed/dissolved 1990 | Wikidata position 2.1 km away
+taara-estonia,Taara / Võru (Estonia / Estland),EE,US,1,yes,candidates,,0,0,0,0,3,,,Q7672819,1.4,,near,1.31,
+tapa-army-base,Tapa Army Base,EE,GB US,0,yes,verified,presence nation,2,0,1,0,9,,,Q1432999,1.8,,confirmed,0.93,
+tapa-training-area,Tapa Training Area,EE,GB US,0,yes,verified,presence nation,2,0,1,0,20,,,Q650577,13.9,,confirmed,0.1,Wikidata position 13.9 km away
+cairo-west-ab,Cairo West Air Base,EG,US,1,yes,candidates,,0,0,0,0,12,,,Q18205754,3.4,,confirmed,0.24,Wikidata position 3.4 km away
+moron-air-base-spain,"Moron Air Base, Andalusia",ES,US,0,yes,verified,presence nation,1,0,0,0,19,Moron AB,,Q924498,1.5,,confirmed,0.54,
+naval-station-rota,Naval Station Rota,ES,US,0,yes,verified,presence nation,1,0,0,0,20,NS Rota,NS Rota,Q729530,2.8,,near,1.77,Wikidata position 2.8 km away
+raf-mount-pleasant-falkland,"RAF Mount Pleasant, Falkland Islands",FK,GB,0,yes,verified,presence nation facility,1,0,0,0,21,,,Q2071294,0.9,,confirmed,0.04,
+port-gentil-gabon,Port Gentil (Gabon),GA,US,0,no,context,,1,0,1,0,0,,,,,,near,2.55,
+raf-bicester,Bicester Airfield,GB,US,0,yes,verified,presence nation,1,0,0,0,20,RAF Bicester,RAF Bicester,Q619674,0.3,1976-01-01,confirmed,0.03,Wikidata: closed/dissolved 1976-01-01
+uk-cawdor-barracks,Cawdor Barracks,GB,US,0,yes,candidates,,0,0,0,0,16,,,Q17083008,0.7,,confirmed,0.01,
+uk-coulport,"Coulport, Glasgow",GB,,0,yes,candidates,,0,0,0,0,19,,,Q1136990,1.2,,confirmed,0.15,
+uk-devonport-plymouth,"Devonport, Plymouth",GB,US,1,yes,candidates,,0,0,0,0,20,,,Q1245018,1.1,,,,
+gchq-bude,GCHQ Bude,GB,US,1,yes,candidates,,0,0,0,0,21,,,Q5512985,0.1,,confirmed,0.01,
+menwith-hill-air-force-harrogate,Menwith Hill Air Force Harrogate,GB,US,1,yes,candidates,,0,0,0,1,20,RAF Menwith Hill,RAF Menwith Hill,Q3928142,0.4,,confirmed,0.14,
+uk-northwood-headquarters-london,"Northwood Headquarters, London",GB,US,0,yes,candidates,,0,0,0,0,18,,,Q1814214,0.4,,,,
+raf-alconbury,RAF Alconbury,GB,US,0,yes,verified,presence nation,1,0,0,0,10,RAF Alconbury,RAF Alconbury,Q564876,1.2,,confirmed,0.49,
+raf-barford-st-john,RAF Barford St. John,GB,US,1,yes,candidates,,0,0,0,1,5,RAF Barford St John Transmitter Annex,RAF Barford St John Transmitter Annex,Q7275155,0.4,,confirmed,0.42,
+raf-blenheim-crescent,RAF Blenheim Crescent,GB,US,0,yes,verified,presence nation,1,0,0,0,4,Blenheim Crescent,Blenheim Crescent,Q7275181,0.3,,confirmed,0.36,
+raf-croughton,RAF Croughton,GB,US,1,yes,candidates,,0,0,0,1,18,RAF Croughton,RAF Croughton,Q7275260,0.3,,confirmed,0,
+croughton-fairford,RAF Croughton – RAF Fairford,GB,US,1,no,none,,0,0,0,0,0,,,,,,near,2.69,
 raf-digby,RAF Digby,GB,,1,yes,candidates,,0,0,0,0,21,,,Q7275277,0,1953-01-01,,,Wikidata: closed/dissolved 1953-01-01
-raf-fairford,RAF Fairford,GB,US,1,yes,candidates,,0,0,0,1,20,RAF Fairford,RAF Fairford,Q1427413,0.4,,,,
-raf-feltwell,RAF Feltwell,GB,US,0,yes,verified,presence nation,1,0,0,0,11,RAF Feltwell,RAF Feltwell,Q7275312,0.5,,,,
-raf-fylingdales,RAF Fylingdales,GB,US,2,yes,candidates,,0,0,0,0,21,,,Q1126073,0.7,,,,
-raf-lakenheath,RAF Lakenheath,GB,US,0,yes,verified,presence nation,1,0,0,0,21,RAF Lakenheath,RAF Lakenheath,Q285198,1.8,,,,
-raf-mildenhall,RAF Mildenhall,GB,US,0,yes,verified,presence nation,1,0,0,0,21,RAF Mildenhall,RAF Mildenhall,Q772162,3.8,,,,Wikidata position 3.8 km away
-raf-molesworth,RAF Molesworth,GB,US,0,yes,verified,presence nation,1,0,0,0,20,RAF Molesworth,RAF Molesworth,Q7275484,1.1,,,,
-raf-oakhanger,RAF Oakhanger,GB,US,0,yes,verified,presence nation,1,0,0,0,15,RAF Oakhanger,RAF Oakhanger,,,,,,
-raf-welford-ammo-storage-area,RAF Welford Ammo Storage Area,GB,US,0,yes,verified,presence nation,1,0,0,0,20,RAF Welford Ammo Storage Area,RAF Welford Ammo Storage Area,Q7275663,0.5,,,,
-lugar-research-center-georgia,Lugar Research Center,GE,US,0,yes,candidates,,0,0,0,0,11,,,Q60584157,0.3,,,,
-vaziani-military-base-georgia,Vaziani Military Base,GE,US,0,yes,verified,presence nation activity,1,0,0,0,20,,,Q269194,3.2,,,,Wikidata position 3.2 km away
+raf-fairford,RAF Fairford,GB,US,1,yes,candidates,,0,0,0,1,20,RAF Fairford,RAF Fairford,Q1427413,0.4,,confirmed,0.63,
+raf-feltwell,RAF Feltwell,GB,US,0,yes,verified,presence nation,1,0,0,0,11,RAF Feltwell,RAF Feltwell,Q7275312,0.5,,confirmed,0.24,
+raf-fylingdales,RAF Fylingdales,GB,US,2,yes,candidates,,0,0,0,0,21,,,Q1126073,0.7,,confirmed,0.51,
+raf-lakenheath,RAF Lakenheath,GB,US,0,yes,verified,presence nation,1,0,0,0,21,RAF Lakenheath,RAF Lakenheath,Q285198,1.8,,confirmed,0.27,
+uk-raf-lossiemouth,RAF Lossiemouth,GB,US,0,yes,candidates,,0,0,0,0,21,,,Q1164139,1.6,,,,
+raf-mildenhall,RAF Mildenhall,GB,US,0,yes,verified,presence nation,1,0,0,0,21,RAF Mildenhall,RAF Mildenhall,Q772162,3.8,,near,2.18,Wikidata position 3.8 km away
+raf-molesworth,RAF Molesworth,GB,US,0,yes,verified,presence nation,1,0,0,0,20,RAF Molesworth,RAF Molesworth,Q7275484,1.1,,confirmed,0.2,
+raf-oakhanger,RAF Oakhanger,GB,US,0,yes,verified,presence nation,1,0,0,0,15,RAF Oakhanger,RAF Oakhanger,,,,confirmed,0.02,
+raf-welford-ammo-storage-area,RAF Welford Ammo Storage Area,GB,US,0,yes,verified,presence nation,1,0,0,0,20,RAF Welford Ammo Storage Area,RAF Welford Ammo Storage Area,Q7275663,0.5,,confirmed,0.22,
+uk-raf-cambridgeshire,"RAF Wyton, Cambridgeshire",GB,US,0,yes,candidates,,0,0,0,0,20,,,Q7275708,1,,,,
+uk-yeovilton-somerset,"Yeovilton, Somerset",GB,US,0,yes,candidates,,0,0,0,0,21,,,Q1647117,0.9,,,,
+lugar-research-center-georgia,Lugar Research Center,GE,US,0,yes,candidates,,0,0,0,0,11,,,Q60584157,0.3,,confirmed,0.6,
+vaziani-military-base-georgia,Vaziani Military Base,GE,US,0,yes,verified,presence nation activity,1,0,0,0,20,,,Q269194,3.2,,confirmed,0.91,Wikidata position 3.2 km away
 base-nautique-de-stoupan,Guayana: Base nautique de Stoupan,GF,FR,0,no,verified,presence nation,1,0,0,0,0,,,,,,,,
-camp-ayanganna,Guayana: Camp Ayanganna,GY,,0,no,context,,1,1,0,0,0,,,,,,,,"contradicts (position/nation): Contradicts the record: the dataset lists Camp Ayanganna under French Guiana with France as stationing nation. It is the headquarters of Guyana's own armed forces, not a foreign base."
-librevillegabon,Libreville,GA,US,0,yes,context,,1,1,0,0,21,,,Q3825,2.6,,,,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation. | Wikidata position 2.6 km away"
-hm-naval-base-gibraltar,Gibraltar HM Naval Base,GI,GB,0,yes,verified,presence nation,1,0,0,0,21,,,Q1410,1,,,,
-raf-gibraltar,Gibraltar RAF,GI,GB,0,yes,verified,presence nation,1,0,0,0,22,,,Q48374,0.1,,,,
-camp-century-greenland,Camp Century (Greenland),GL,US,0,yes,candidates,,0,0,0,0,20,,,Q2512856,1.6,,,,
+camp-ayanganna,Guayana: Camp Ayanganna,GY,,0,no,context,,1,1,0,0,0,,,,,,near,2.21,"contradicts (position/nation): Contradicts the record: the dataset lists Camp Ayanganna under French Guiana with France as stationing nation. It is the headquarters of Guyana's own armed forces, not a foreign base."
+librevillegabon,Libreville,GA,US,0,yes,context,,1,1,0,0,21,,,Q3825,2.6,,confirmed,0.33,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation. | Wikidata position 2.6 km away"
+hm-naval-base-gibraltar,Gibraltar HM Naval Base,GI,GB,0,yes,verified,presence nation,1,0,0,0,21,,,Q1410,1,,confirmed,0.86,
+raf-gibraltar,Gibraltar RAF,GI,GB,0,yes,verified,presence nation,1,0,0,0,22,,,Q48374,0.1,,confirmed,0.14,
+camp-century-greenland,Camp Century (Greenland),GL,US,0,yes,candidates,,0,0,0,0,20,,,Q2512856,1.6,,near,10.33,
 thule-air-base,Pituffik Air Base,GL,US,0,yes,verified,presence nation,1,0,0,0,21,Thule AB,,Q131520504,0.2,,,,
-camp-dugommier-rsma,Guadeloupe: Camp Dugommier / RSMA,GP,FR,0,no,verified,presence nation,1,0,0,0,0,,,,,,,,
-pae-du-lamentin-guadeloupe,"PAE du Lamentin, Guadeloupe",GP,FR,0,yes,context,,1,0,1,0,17,,,Q16008972,,,,,
-namfi-souda-bay,Crete: NAMFI Radar Station Souda Bay,GR,,1,no,candidates,,0,0,0,1,0,NSA Souda Bay NAMFI Compound,NSA Souda Bay NAMFI Compound,,,,,,
-namfi-souda,Crete: NATO Missile Firing Installation,GR,US,0,yes,verified,presence nation,1,0,0,0,16,NSA Souda Bay NAMFI Compound,,Q1441847,0.5,,,,
-nsa-souda-bay,Crete: Naval Support Activity Souda Bay,GR,US,1,yes,candidates,,0,0,0,1,20,NSA Souda Bay,NSA Souda Bay,Q23302630,4.6,,,,Wikidata position 4.6 km away
-guam-naval-base,Guam,GU,US,0,yes,candidates,,0,0,0,0,21,,,Q16635,6.7,,,,Wikidata position 6.7 km away
-andersen-afb-guam,Guam: Andersen Air Force Base,GU,US,0,yes,verified,presence nation,1,0,0,0,21,Andersen AFB,Andersen AFB,Q491372,2.3,,,,Wikidata position 2.3 km away
-naval-base-guam,Guam: Naval Base,GU,US,0,yes,verified,presence nation,1,0,0,0,13,NAVBASE Guam,,Q6981760,1.9,,,,
+camp-dugommier-rsma,Guadeloupe: Camp Dugommier / RSMA,GP,FR,0,no,verified,presence nation,1,0,0,0,0,,,,,,confirmed,0.64,
+pae-du-lamentin-guadeloupe,"PAE du Lamentin, Guadeloupe",GP,FR,0,yes,context,,1,0,1,0,17,,,Q16008972,,,confirmed,0.85,
+namfi-souda-bay,Crete: NAMFI Radar Station Souda Bay,GR,,1,no,candidates,,0,0,0,1,0,NSA Souda Bay NAMFI Compound,NSA Souda Bay NAMFI Compound,,,,confirmed,0.02,
+namfi-souda,Crete: NATO Missile Firing Installation,GR,US,0,yes,verified,presence nation,1,0,0,0,16,NSA Souda Bay NAMFI Compound,,Q1441847,0.5,,confirmed,0.09,
+nsa-souda-bay,Crete: Naval Support Activity Souda Bay,GR,US,1,yes,candidates,,0,0,0,1,20,NSA Souda Bay,NSA Souda Bay,Q23302630,4.6,,confirmed,0.24,Wikidata position 4.6 km away
+guam-naval-base,Guam,GU,US,0,yes,candidates,,0,0,0,0,21,,,Q16635,6.7,,near,1.48,Wikidata position 6.7 km away
+andersen-afb-guam,Guam: Andersen Air Force Base,GU,US,0,yes,verified,presence nation,1,0,0,0,21,Andersen AFB,Andersen AFB,Q491372,2.3,,near,1.52,Wikidata position 2.3 km away
+naval-base-guam,Guam: Naval Base,GU,US,0,yes,verified,presence nation,1,0,0,0,13,NAVBASE Guam,,Q6981760,1.9,,confirmed,0.64,
 puerto-castilla-honduras,Puerto Castilla (Honduras),HN,US,1,no,context,,1,1,0,0,0,,,,,,,,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation."
 gracias-a-dios-honduras,Gracias a Dios,HN,US,0,yes,candidates,,0,0,0,0,20,,,Q1935172,,,,,
 soto-cano-honduras,Soto Cano Air Base,HN,US,0,yes,verified,presence nation,1,0,0,0,20,Soto Cano,Soto Cano,Q747620,0.5,,,,
 karlovac-croatia-2,Karlovac,HR,US,1,no,context,,1,1,0,0,0,,,,,,,,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation."
-training-area-eugen-kvaternik,Military Training Area „Eugen Kvaternik“,HR,US,0,yes,candidates,,0,0,0,0,7,,,Q2456541,3.6,,,,Wikidata position 3.6 km away
+training-area-eugen-kvaternik,Military Training Area „Eugen Kvaternik“,HR,US,0,yes,candidates,,0,0,0,0,7,,,Q2456541,0,,,,
 sarajevo-military-airport,Sarajevo Military Airport,BA,US,0,no,verified,presence nation,2,0,1,0,0,,,,,,,,
 zadar-gazenica-croatia,Zadar Gazenica (Croatia),HR,US,0,no,context,,1,0,1,0,0,,,,,,,,
 papa-ab-hungary,Pápa Air Base,HU,US,0,yes,verified,presence nation,1,0,0,0,9,,,Q681570,0.2,,,,
@@ -214,12 +224,12 @@ poligono-militare-nato-sardinia-italy,Sardinia: Poligono Militare NATO,IT,,0,no,
 command-ground-system-sigonella,"Sicilia, Sigonella: Distributed Command Ground System",IT,US,0,no,context,,1,0,1,0,0,NAS Sigonella,,,,,,,
 niscemi-radar-station-muos,Sicilia: Niscemi Radar Station,IT,US,1,yes,candidates,,0,0,0,0,20,,,Q3936878,0.9,,,,
 sigonalla-air-base,Sicilia: Sigonella Air Base,IT,US,0,yes,verified,presence nation,1,0,0,0,21,NAS Sigonella,NAS Sigonella,Q938394,1.4,,,,
-camp-darby-tirrenia-livorno,Tirrenia / Livorno: Camp Darby,IT,US,0,yes,verified,presence nation,1,0,0,0,5,Camp Darby,Camp Darby,Q1029796,2.5,,,,Wikidata position 2.5 km away
+camp-darby-tirrenia-livorno,Tirrenia / Livorno: Camp Darby,IT,US,0,yes,verified,presence nation,1,0,0,0,5,Camp Darby,Camp Darby,Q1029796,1.5,,,,
 vicenza-padova,Vicenza – Padova,IT,US,0,no,none,,0,0,0,0,0,,,,,,,,
 camp-ederle-vicenza,Vicenza: Camp Ederle,IT,US,0,yes,verified,presence nation,1,0,0,0,20,Camp Ederle,Camp Ederle,Q3661698,0.7,,,,
 del-din-barracks-vicenza,Vicenza: Del Din Barracks,IT,US,0,yes,verified,presence nation,1,0,0,0,10,Del Din,Del Din,Q1313587,0,2005-12-23,,,Wikidata: closed/dissolved 2005-12-23
 longare-communications-site-pluto-vicenza,Vicenza: Longare Communications Site Pluto,IT,US,0,no,verified,presence nation,1,0,0,0,0,Longare Communications Site,Longare Communications Site,,,,,,
-muwaffaq-salti-air-base-al-azraq-jordan,"Muwaffaq Salti Air Base, Al Azraq",JO,US,0,yes,verified,presence nation,2,1,0,0,20,Muwaffaq Salti Air Base,,Q2886524,17.1,,,,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation. | Wikidata position 17.1 km away"
+muwaffaq-salti-air-base-al-azraq-jordan,"Muwaffaq Salti Air Base, Al Azraq",JO,US,0,yes,verified,presence nation,2,1,0,0,20,Muwaffaq Salti Air Base,,Q2886524,1.5,,,,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation."
 naval-air-facility-atsugi-kanagawa,"Kanagawa, Atsugi: Naval Air Facility",JP,US,0,yes,verified,presence nation,1,0,0,0,21,NAF Atsugi,,Q3016710,3.9,,,,Wikidata position 3.9 km away
 sasebo-naval-base-nagasaki,Nagasaki: Sasebo Naval Base,JP,US,0,yes,verified,presence nation,1,0,0,0,9,COMFLEACT Sasebo,COMFLEACT Sasebo,Q4420953,1.1,,,,
 okinawa,Okinawa,JP,US,0,yes,candidates,,0,0,0,0,21,,,Q766445,31.4,,,,Wikidata position 31.4 km away
@@ -227,7 +237,7 @@ mcas-futenma,"Okinawa, Futenma: Marine Corps Air Station",JP,US,0,yes,verified,p
 henoko-camp-schwab,"Okinawa, Henoko: Camp Schwab",JP,US,1,yes,candidates,,0,0,0,1,11,Camp Schwab,Camp Schwab,Q4419959,0.8,,,,
 jasdf-naha-air-base,"Okinawa, Naha: JASDF Air Base",JP,,0,yes,context,,1,0,1,0,9,Naha Port,Naha Port,Q1529149,2.5,,,,Wikidata position 2.5 km away
 camp-hansen-okinawa,"Okinawa, Onna: Camp Hansen",JP,US,0,yes,verified,presence nation,1,0,0,0,12,Camp Hansen,Camp Hansen,Q4419980,0.5,,,,
-jungle-warfare-training-center,"Okinawa, Takae: Jungle Warfare Training Center",JP,US,2,yes,context,,1,1,0,0,20,,,Q5027202,17.5,,,,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation. | Wikidata position 17.5 km away"
+jungle-warfare-training-center,"Okinawa, Takae: Jungle Warfare Training Center",JP,US,2,yes,context,,1,1,0,0,20,,,Q5027202,3.6,,,,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation. | Wikidata position 3.6 km away"
 tengan-pier-camp-courtney,"Okinawa, Tengan Pier – Camp Courtney",JP,US,0,yes,verified,presence nation,1,0,0,0,5,Camp Courtney,,Q4381152,3.4,,,,Wikidata position 3.4 km away
 camp-kinser-okinawa,"Okinawa, Urasoe: Camp Kinser",JP,US,0,yes,verified,presence nation,1,0,0,0,9,Camp Kinser,Camp Kinser,Q5027315,0.7,,,,
 camp-foster-zukeran,"Okinawa, Zukeran: Camp Foster",JP,US,0,yes,verified,presence nation,1,0,0,0,13,Camp Foster,Camp Foster,Q4419750,0.6,,,,
@@ -243,10 +253,10 @@ kenyan-naval-base,Mombasa: Kenyan Naval Base Mtongwe,KE,US,0,no,context,,1,0,1,0
 camp-henry-daegu,Daegu: Camp Henry,KR,US,0,yes,verified,presence nation,1,0,0,0,3,Camp Henry,Camp Henry,Q12620466,0.4,,,,
 camp-walker-taeku,Daegu: Camp Walker,KR,US,0,yes,verified,presence nation,1,0,0,0,7,Camp Walker,Camp Walker,Q15206997,0.5,,,,
 camp-casy-dongducheon,Dongducheon: Camp Casey,KR,US,0,yes,verified,presence nation,1,0,0,0,7,Camp Casey,Camp Casey,Q483988,0.1,,,,
-jeju-island-naval-base-gangjeong,"Gangjeong, Jeju Island: Naval Base",KR,US,1,yes,candidates,,0,0,0,0,21,,,Q41164,4.8,,,,Wikidata position 4.8 km away
+jeju-island-naval-base-gangjeong,"Gangjeong, Jeju Island: Naval Base",KR,US,2,yes,candidates,,0,0,0,0,21,,,Q41164,4.8,,,,Wikidata position 4.8 km away
 kunsan-ab-gunsan,Gunsan: Kunsan Air Base,KR,US,0,yes,verified,presence nation,1,0,0,0,8,Kunsan AB,Kunsan AB,Q491258,2.3,,,,Wikidata position 2.3 km away
 osan-ab-pyeongtaek,Pyeongtaek / Gyeonggi-do: Osan Air Base,KR,US,0,yes,verified,presence nation,1,0,0,0,21,Osan AFB,Osan AFB,Q492965,1.3,,,,
-usag-humphreys,Pyeongtaek / Gyeonggi-do: U.S. Army Garrison Humphreys,KR,US,1,yes,context,,1,1,0,1,21,Camp Humphreys,Camp Humphreys,Q626752,15.9,,,,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation. | Wikidata position 15.9 km away"
+usag-humphreys,Pyeongtaek / Gyeonggi-do: U.S. Army Garrison Humphreys,KR,US,1,yes,context,,1,1,0,1,21,Camp Humphreys,Camp Humphreys,Q626752,1.8,,,,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation."
 suwon-ab,Suwon Air Base,KR,US,0,yes,verified,presence nation,1,0,0,0,9,Suwon AB,Suwon AB,Q11252889,0.6,,,,
 taegu-region,Taegu Region,KR,US,0,no,context,,1,0,1,0,0,Taegu AB,,,,,,,
 thadd-deployment-base,THADD Deployment Base,KR,US,0,yes,verified,presence nation status,1,0,0,0,21,,,Q523156,,,,,
@@ -256,12 +266,12 @@ us-army-garrison-yongsan,Yongsan: US Army / Navy Garrison,KR,US,0,yes,verified,p
 abdullah-al-mubarak-ab,Abdullah Al-Mubarak Air Base,KW,US,0,yes,verified,presence nation,1,0,0,0,21,Al Mubarak Air Base,,Q527157,2.4,,,,Wikidata position 2.4 km away
 camp-buehring,"Camp Buehring, Udairi Air Field",KW,US,0,no,verified,presence nation,1,0,0,0,0,Camp Buehring,,,,,,,
 pabrades-poligonas-lithuania,Pabrades Poligonas,LT,US,0,yes,verified,presence nation status,1,0,0,0,21,,,Q1004328,19.7,,,,Wikidata position 19.7 km away
-rudninkai-litauen,Rudninkai,LT,DE,0,yes,verified,presence nation facility,1,0,0,0,18,,,Q9323735,0.6,,,,
-gaiziunu-poligonas-rukla-lithuania,Rukla: Gaižiūnų poligonas,LT,DE,1,yes,candidates,,0,0,0,0,20,,,Q1010331,4.9,,,,Wikidata position 4.9 km away
+rudninkai-litauen,Rudninkai,LT,DE,0,yes,verified,presence nation facility,1,0,0,0,19,,,Q9323735,0.6,,,,
+gaiziunu-poligonas-rukla-lithuania,Rukla: Gaižiūnų poligonas,LT,DE,1,yes,candidates,,0,0,0,0,20,,,Q1010331,3.3,,,,Wikidata position 3.3 km away
 siauliai-lithuania,Šiauliai,LT,,0,yes,candidates,,0,0,0,0,21,,,Q134712,6.5,,,,Wikidata position 6.5 km away
 guelmim-airport,Aéroport de Guelmim,MA,US,0,yes,verified,presence nation activity,1,0,0,0,4,,,Q11824510,0.2,,,,
 inezgane-airport,Inezgane Military Airport (Morocco),MA,US,0,yes,candidates,,0,0,0,0,7,,,Q2112559,0.4,1991,,,Wikidata: closed/dissolved 1991
-sinjajevina-montenegro,Sinjajevina,ME,,1,yes,candidates,,0,0,0,0,1,,,Q3047008,9.2,,,,Wikidata position 9.2 km away
+sinjajevina-montenegro,Sinjajevina,ME,,1,yes,candidates,,0,0,0,0,1,,,Q3047008,0.9,,,,
 marshall-islands,Ballistic Missile Defense Test Site,MH,US,1,yes,candidates,,0,0,0,0,21,,,Q709,209.7,,,,Wikidata position 209.7 km away
 krivolak-training-area,Krivolak Training Center / Training Area KTA,MK,US,0,yes,candidates,,0,0,0,0,8,,,Q47456389,3.2,,,,Wikidata position 3.2 km away
 bamako-mali,Bamako (Mali),ML,US,0,yes,candidates,,0,0,0,0,21,,,Q3703,6.6,,,,Wikidata position 6.6 km away
@@ -269,7 +279,7 @@ us-camp-castor,US Camp Castor,ML,DE,0,yes,context,,1,1,0,0,21,,,Q912,432.8,,,,"c
 martinique-france,Martinique,MQ,FR,0,yes,verified,presence nation facility,1,0,0,0,17,,,Q16008972,,,,,
 naval-base-fort-saint-louis,"Martinique, Naval Base Fort Saint Louis",MQ,FR,0,yes,verified,presence nation status facility,2,0,0,0,15,,,Q3078054,2.7,,,,Wikidata position 2.7 km away
 pole-aeronautique-etatique,Martinique: Pôle Aéronautique Etatique du Lamentin,MQ,FR,0,yes,verified,presence nation facility,1,0,0,0,17,,,Q16008972,,,,,
-pemba-naval-base,Pemba Naval Base (Mozambique),MZ,US,0,yes,context,,1,1,0,0,11,,,Q498048,7.6,,,,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation. | Wikidata position 7.6 km away"
+pemba-naval-base,Pemba Naval Base (Mozambique),MZ,US,0,yes,context,,1,1,0,0,11,,,Q498048,2.5,,,,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation. | Wikidata position 2.5 km away"
 windhoek-namibia,Windhoek,NA,US,0,yes,candidates,,0,0,0,0,21,,,Q3935,6.1,,,,Wikidata position 6.1 km away
 rsma-nc,"New Caledonia, Koumac: RSMA-NC Adapted Military Service Regiment,",NC,FR,0,no,verified,presence,1,0,0,0,0,,,,,,,,
 us-air-base-201,"Air Base 201, Agadez",NE,US,0,yes,verified,presence nation,2,1,0,0,20,Csl Agadez,,Q389944,3.5,,,,"contradicts (status): Status: both US bases in Niger are closed since summer 2024; the dataset still shows them as active. (French forces had already left Niamey at the end of 2023 – not covered by this source.) | Wikidata position 3.5 km away"
@@ -292,14 +302,15 @@ iquitos-airport,Iquitos International Airport,PE,US,0,yes,candidates,,0,0,0,0,17
 base-aerienne190,Base aèrienne190 (Tahiti),PF,FR,0,no,verified,presence nation,1,0,0,0,0,,,,,,,,
 tahiti-french-polynesia,Tahiti,PF,FR,0,yes,verified,presence nation,1,0,0,0,20,,,Q42000,16.5,,,,Wikidata position 16.5 km away
 mount-st-rita-naval-link-station,Mount Santa Rita Naval Link Station,PH,US,0,yes,candidates,,0,0,0,0,1,,,Q6923467,0.1,,,,
-secon-thomas-shoal,Spratly Islands: Second Thomas Shoal,PH,US,0,yes,context,,1,1,0,0,20,,,Q6855008,43.9,,,,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation. | Wikidata position 43.9 km away"
+secon-thomas-shoal,Spratly Islands: Second Thomas Shoal,PH,US,0,yes,context,,1,1,0,0,20,,,Q6855008,9.1,,,,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation. | Wikidata position 9.1 km away"
 jacobabad-dalbandin-ab,"Dalbandin Airport, Baloshistan",PK,US,0,yes,verified,presence nation,1,0,0,0,19,,,Q1658016,1,,,,
 makran-pakistan,Naval Station Makran,PK,US,0,yes,candidates,,0,0,0,0,8,,,Q123089623,1.7,,,,
 khalid-ab,"PAF Base Samungli / Khalid / Quetta, Baloshistan",PK,US,0,yes,verified,presence nation,1,0,0,0,4,,,Q3696008,9.6,,,,Wikidata position 9.6 km away
 shahbaz-ab,"PAF Base Shahbaz / Jacobabad Airbase, Sindh",PK,US,0,yes,verified,presence nation,1,0,0,0,12,,,Q3694521,1,,,,
 pasni-base-port,"Pasni Base, Baloshistan",PK,US,0,yes,verified,presence nation,1,0,0,0,4,,,Q7231225,0.5,,,,
 shamsi-airfield-pakistan,"Shamsi Airfield, Washuk / Balochistan",PK,US,1,yes,verified,presence nation,1,1,0,0,20,,,Q775164,0.7,,,,contradicts (status): Status: US use of Shamsi ended in December 2011 – historical. Confirms the former US use (drone servicing).
-bemowo-piskie,Bemowo Piskie: Orzysz military training ground,PL,GB US,0,yes,verified,presence nation,1,0,0,0,9,,,Q4885135,14.8,,,,Wikidata position 14.8 km away
+bemowo-piskie,Bemowo Piskie: Orzysz military training ground,PL,GB US,0,yes,verified,presence nation,1,0,0,0,9,,,Q4885135,1.2,,,,
+pl-camp-kosciuszko,"Camp Kosciuszko, Poznan",PL,DE,2,no,none,,0,0,0,0,0,,,,,,,,
 deblin-irena-air-base,Deblin-Irena Air Base,PL,US,0,no,none,,0,0,0,0,0,,,,,,,,
 training-center-drawsko,Drawsko: Land Forces Training Center,PL,US,0,yes,verified,presence nation,1,0,0,0,15,Drawsko Pomorskie Training Area,,,,,,,
 lask-air-base,Lask Air Base,PL,US,0,no,verified,presence nation,1,0,0,0,0,Lask Air Base,,,,,,,
@@ -311,7 +322,7 @@ redzikowo,Redzikowo: Naval Support Facility,PL,US,1,yes,candidates,,0,0,0,0,20,,
 rzeszow,Rzeszów,PL,DE,0,yes,context,,1,0,1,0,21,,,Q598,1,,,,
 zagan-training-area,Zagan Training Area,PL,US,0,no,verified,presence nation,1,0,0,0,0,,,,,,,,
 naval-transmitter-site-aguada,Aguada: Naval Transmitter Site (Puerto Rico),PR,US,0,yes,verified,presence nation,1,0,0,0,7,Low Frequency Transmitter Site Aguada,Low Frequency Transmitter Site Aguada,,,,,,
-vieques-island-training-area,Vieques Island Training Area,PR,US,0,yes,context,,1,0,1,0,20,Vieques West,,Q737624,13.8,,,,Wikidata position 13.8 km away
+vieques-island-training-area,Vieques Island Training Area,PR,US,0,yes,context,,1,0,1,0,20,Vieques West,,Q737624,2.3,,,,Wikidata position 2.3 km away
 lajes-azores,"Azores: Air Base No 4, Lajes Field",PT,US,1,yes,candidates,,0,0,0,1,21,Lajes Field,Lajes Field,Q1800787,1.1,,,,
 palau,Palau,PW,US,1,yes,candidates,,0,0,0,0,21,,,Q695,5.9,,,,Wikidata position 5.9 km away
 maria-argana-paraguay,Dr. Luis María Argaña International Airport,PY,US,0,yes,candidates,,0,0,0,0,20,,,Q1655907,0.6,,,,
@@ -359,8 +370,8 @@ johnston-atoll,Johnston Atoll Airfield,UM,,0,yes,context,,1,0,1,0,13,Johnston At
 beale-air-force-base-california,"Beale Air Force Base, California",US,US,0,yes,verified,presence nation,1,0,0,0,21,Beale AFB,Beale AFB,Q812921,5.7,,,,Wikidata position 5.7 km away
 cape-cod-air-force-station,"Cape Cod Air Force Station, Massachusetts",US,US,0,yes,verified,presence nation,1,0,0,0,6,Cape Cod AS,Cape Cod AS,,,,,,
 clear-air-force-station-alaska,"Clear Air Force Station, Alaska",US,US,0,yes,verified,presence nation,1,0,0,0,20,Clear AB,Clear AB,,,,,,
-creech-air-force-base,"Creech Air Force Base, Nevada",US,US GB,0,yes,verified,presence nation,2,1,0,0,21,Creech AFB,Creech AFB,Q1658047,26.4,,,,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation. | Wikidata position 26.4 km away"
-fort-greely-alaska,"Fort Greely, Alaska",US,US,0,yes,verified,presence nation,1,0,0,0,9,Fort Greely,Fort Greely,Q5471246,29.7,,,,Wikidata position 29.7 km away
+creech-air-force-base,"Creech Air Force Base, Nevada",US,US GB,0,yes,verified,presence nation,2,1,0,0,21,Creech AFB,Creech AFB,Q1658047,0.6,,,,"contradicts (position): OpenStreetMap data (ODbL); confirms the location only, not the stationing nation."
+fort-greely-alaska,"Fort Greely, Alaska",US,US,0,yes,verified,presence nation,1,0,0,0,9,Fort Greely,Fort Greely,Q5471246,26.9,,,,Wikidata position 26.9 km away
 naval-radio-transmitter-lualualei,Hawaii: Naval Radio Transmitter Facility Lualualei,US,US,0,yes,context,,1,0,1,0,12,Waianae,Waianae,Q984166,1,,,,
-vandenberg-space-force-base,"Vandenberg Space Force Base, California",US,US,1,yes,candidates,,0,0,0,0,22,,,Q461492,2.2,,,,Wikidata position 2.2 km away
+vandenberg-space-force-base,"Vandenberg Space Force Base, California",US,US,1,yes,candidates,,0,0,0,0,22,,,Q461492,3.5,,,,Wikidata position 3.5 km away
 us-camp-bondsteel,Camp Bondsteel (Kosovo),XK,US,1,yes,candidates,,0,0,0,0,15,,,Q138525,0.1,,,,
