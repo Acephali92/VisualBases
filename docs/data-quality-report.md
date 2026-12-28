@@ -1,6 +1,6 @@
 # Datenqualitätsbericht
 
-Automatisch erzeugt von `scripts/validate-data.mjs` am 2026-12-24. Regeln: [DATA-QUALITY.md](DATA-QUALITY.md).
+Automatisch erzeugt von `scripts/validate-data.mjs` am 2026-12-28. Regeln: [DATA-QUALITY.md](DATA-QUALITY.md).
 
 ## Überblick
 
@@ -28,17 +28,17 @@ Automatisch erzeugt von `scripts/validate-data.mjs` am 2026-12-24. Regeln: [DATA
 | **Fehler** (blockieren das Deployment) | **0** |
 | Warnungen (blockieren nicht) | 230 |
 
-## Entwicklung seit 2026-12-19
+## Entwicklung seit 2026-12-24
 
 | Kennzahl | vorher | jetzt | Änderung |
 |---|---|---|---|
 | Fehler | 0 | 0 | ±0 |
-| Warnungen | 216 | 230 | +14 |
-| mit geprüfter oder von visualbases.org genannter Quelle | 274 | 277 | +3 |
-| Belege gesucht | 91 | 99 | +8 |
-| Position unabhängig belegt | 137 | 136 | -1 |
+| Warnungen | 230 | 230 | ±0 |
+| mit geprüfter oder von visualbases.org genannter Quelle | 277 | 277 | ±0 |
+| Belege gesucht | 99 | 99 | ±0 |
+| Position unabhängig belegt | 136 | 136 | ±0 |
 | Position ungefähr | 14 | 14 | ±0 |
-| geografische Warnungen | 8 | 10 | +2 |
+| geografische Warnungen | 10 | 10 | ±0 |
 | ungeklärte Dubletten | 0 | 0 | ±0 |
 | Standorte mit widersprochener Aussage | 2 | 2 | ±0 |
 | offene Vorschläge | 1 | 1 | ±0 |
